@@ -4,7 +4,7 @@ A handheld warehouse-scanner screen and an office back-office view in one HTML f
 
 ![Terminal mode: pick order ЗО-7057, step 2 of 4, the picker has confirmed cell A-05-3-04 and is asked for the product barcode](docs/screenshot.png)
 
-**Live demo:** <https://dominicdamire.github.io/solutions101-demo/warehouse-terminal/> (interface language: Russian)
+**Live demo:** <https://dominicdamire.github.io/solutions101/warehouse-terminal/> (interface language: Russian)
 
 ## What it does
 
@@ -42,7 +42,7 @@ One `index.html`, plain HTML, CSS and JavaScript, no build step. Opened statical
 ## Run locally
 
 ```bash
-git clone https://github.com/DominicDamire/solutions101-demo.git
+git clone https://github.com/DominicDamire/solutions101.git
 cd solutions101/warehouse-terminal
 python3 -m http.server 8000
 ```

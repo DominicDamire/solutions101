@@ -4,7 +4,7 @@ Occupancy calendar, contracts, shifts, payments and per-machine profitability fo
 
 ![Occupancy calendar («Календарь занятости»)](docs/screenshot.png)
 
-**Live demo:** <https://dominicdamire.github.io/solutions101-demo/autopark/> (interface language: Russian)
+**Live demo:** <https://dominicdamire.github.io/solutions101/autopark/> (interface language: Russian)
 
 ## What it does
 
@@ -38,7 +38,7 @@ Plain HTML, CSS and JavaScript in one file (`index.html`, about 330 KB): no buil
 ## Run locally
 
 ```bash
-git clone https://github.com/DominicDamire/solutions101-demo.git
+git clone https://github.com/DominicDamire/solutions101.git
 cd solutions101/autopark
 python3 -m http.server 8000
 ```

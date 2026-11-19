@@ -4,7 +4,7 @@ Find car parts by VIN or by make and model, filter a catalogue, open a part and 
 
 ![VIN decoded on the home page: make, year and region, then the model and engine to pick](docs/screenshot.png)
 
-**[Live demo](https://dominicdamire.github.io/solutions101-demo/auto-parts/)** (the interface is in Russian)
+**[Live demo](https://dominicdamire.github.io/solutions101/auto-parts/)** (the interface is in Russian)
 
 <table>
   <tr>
@@ -45,7 +45,7 @@ Limits of the demo, stated plainly:
 
 ## How to use the demo
 
-1. Open the [live demo](https://dominicdamire.github.io/solutions101-demo/auto-parts/) and click the **По VIN** tab. Enter a 17-character VIN such as `XTAGAB110LY123456`, press **Определить автомобиль**, choose a model and an engine, then press **Подобрать запчасти**. (The **По автомобилю** tab does the same with make → model → year → engine.)
+1. Open the [live demo](https://dominicdamire.github.io/solutions101/auto-parts/) and click the **По VIN** tab. Enter a 17-character VIN such as `XTAGAB110LY123456`, press **Определить автомобиль**, choose a model and an engine, then press **Подобрать запчасти**. (The **По автомобилю** tab does the same with make → model → year → engine.)
 2. In the catalogue use the filters and sort buttons, or type a part name in the search box, and click a part to open it.
 3. Set the quantity with **−** / **+** and press **В корзину** ("add to cart").
 4. Open the cart (icon at the top right), change the quantities, pick pickup or delivery, fill in a name and a phone number and press **Оформить заказ** ("place the order").
@@ -57,7 +57,7 @@ One file, `index.html` (about 970 KB), no build step. The page is an `<x-dc>` HT
 ## Run locally
 
 ```sh
-git clone https://github.com/DominicDamire/solutions101-demo.git
+git clone https://github.com/DominicDamire/solutions101.git
 cd solutions101/auto-parts
 python3 -m http.server
 ```
