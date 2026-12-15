@@ -576,7 +576,7 @@ const ico=(k,sz)=>'<svg width="'+(sz||16)+'" height="'+(sz||16)+'" viewBox="0 0 
 
 const KEY='hirefleet-uk';
 
-const DEMO_VER=1;
+const DEMO_VER=2;
 const BLANK=()=>({version:1,demo:false,demoVer:0,units:[],clients:[],contracts:[],shifts:[],maint:[],payments:[],ui:{}});
 let db=BLANK();
 
@@ -845,21 +845,45 @@ let modalStack=[];
 function modal({title,body,footer,onOpen,wide}){
   const w=$('#modalWrap');
   const m=document.createElement('div');
-  m.className='modal'; if(wide)m.style.maxWidth='860px';
-  m.innerHTML='<header><h2>'+esc(title)+'</h2><span class="spacer" style="flex:1"></span><button class="x" data-close>'+ico('x',18)+'</button></header><div class="body">'+body+'</div>'+(footer?'<footer>'+footer+'</footer>':'');
+  m.className='modal'; m.tabIndex=-1; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-label',title); if(wide)m.style.maxWidth='860px';
+  m.innerHTML='<header><h2>'+esc(title)+'</h2><span class="spacer" style="flex:1"></span><button class="x" data-close aria-label="Close">'+ico('x',18)+'</button></header><div class="body">'+body+'</div>'+(footer?'<footer>'+footer+'</footer>':'');
   w.innerHTML=''; w.appendChild(m); w.hidden=false;
   $$('[data-close]',m).forEach(b=>b.onclick=closeModal);
   w.onclick=e=>{if(e.target===w)closeModal();};
   modalStack=[m];
-  const first=$('input,select,textarea,button.pri',m); if(first&&!('ontouchstart' in window))setTimeout(()=>first.focus(),30);
+  const first='ontouchstart' in window?m:$('input,select,textarea,button.pri',m)||$('footer button',m)||m; // on touch, focus the dialog itself so no keyboard pops up
+  m.focus({preventScroll:true}); setTimeout(()=>{if(m.isConnected)first.focus();},30);
   if(onOpen)onOpen(m);
   return m;
 }
-function closeModal(){ $('#modalWrap').hidden=true; $('#modalWrap').innerHTML=''; modalStack=[]; }
+/* Saving redraws the page, so the control that opened the dialog is remembered by a selector as well as by the element. */
+let opener=null;
+document.addEventListener('click',e=>{
+  if(!e.isTrusted||!e.target.closest||e.target.closest('#modalWrap'))return;
+  const el=e.target.closest('button,a,tr.clk,[data-track]'); if(!el){opener=null;return;}
+  const a=[...el.attributes].find(x=>x.name.startsWith('data-'));
+  opener={el,sel:el.id?'#'+CSS.escape(el.id):(a?el.tagName+'['+a.name+'="'+CSS.escape(a.value)+'"]':null)};
+},true);
+function closeModal(){
+  if(modalStack.length)setTimeout(()=>{
+    if(modalStack.length||!opener)return;
+    const el=opener.el.isConnected?opener.el:(opener.sel?$(opener.sel):null); if(!el)return;
+    if(el.tabIndex<0)el.tabIndex=-1;
+    el.focus({preventScroll:true});
+  });
+  $('#modalWrap').hidden=true; $('#modalWrap').innerHTML=''; modalStack=[];
+}
+function trapTab(e){
+  const m=modalStack[0], els=$$('button,input,select,textarea,a[href]',m).filter(x=>!x.disabled&&x.offsetParent), act=document.activeElement;
+  if(!els.length){e.preventDefault();m.focus();return;}
+  const edge=e.shiftKey?els[0]:els[els.length-1];
+  if(act===edge||act===m&&e.shiftKey||!m.contains(act)){e.preventDefault();(e.shiftKey?els[els.length-1]:els[0]).focus();}
+}
 addEventListener('keydown',e=>{
   if(e.key==='Escape'&&modalStack.length){e.preventDefault();closeModal();}
-  if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){e.preventDefault();$('#search').focus();$('#search').select();}
-  if(e.key==='Enter'&&modalStack.length&&!e.shiftKey&&document.activeElement.tagName!=='TEXTAREA'){
+  if(e.key==='Tab'&&modalStack.length)trapTab(e);
+  if(e.key==='/'&&!modalStack.length&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){e.preventDefault();$('#search').focus();$('#search').select();}
+  if(e.key==='Enter'&&modalStack.length&&!e.shiftKey&&!/^(TEXTAREA|BUTTON|A)$/.test(document.activeElement.tagName)){
     const b=$('button.pri',modalStack[0]); if(b){e.preventDefault();b.click();}
   }
 });
@@ -963,24 +987,37 @@ function unitRevenue(uid,from,to){
 }
 const unitDayRate=u=>u.rateDay||(u.rateShift?u.rateShift*1.4:(u.rateHour?u.rateHour*11:0));
 
+/* Monthly costs sit beside services and repairs. One record covers the 1st of its month up to its own date and is
+   spread evenly over those days, so a day, a week or half a month carries its fair share and the parts add up exactly. */
+const MONTHLY=['Running cost','Depreciation'], isMonthly=m=>MONTHLY.includes(m.kind);
+function monthlyShare(m,from,to){
+  const cost=+m.cost||0, ms=monthStart(m.date), buy=(unit(m.unitId)||{}).purchase||'';
+  const a=buy>ms&&buy<=m.date?buy:ms, n=dayCount(a,m.date);
+  const upTo=d=>d<a?0:(d>=m.date?cost:r2(cost*dayCount(a,d)/n));
+  return upTo(to)-upTo(addDays(from,-1));
+}
+/* The net figure is only as complete as the costs on record, so its label says what is missing. */
+const netL=()=>db.maint.some(isMonthly)?'Net before overheads':'Net before running costs';
 function unitEcon(uid,from,to){
   const u=unit(uid); if(!u)return null;
   const rev=unitRevenue(uid,from,to);
-  const ms=db.maint.filter(m=>m.unitId===uid&&m.date>=from&&m.date<=to);
+  const all=db.maint.filter(m=>m.unitId===uid), ms=all.filter(m=>!isMonthly(m)&&m.date>=from&&m.date<=to);
   const service=r2(ms.filter(m=>m.kind==='Service').reduce((a,m)=>a+(+m.cost||0),0));
   const repair=r2(ms.filter(m=>m.kind!=='Service').reduce((a,m)=>a+(+m.cost||0),0));
+  const monthly=k=>r2(all.filter(m=>m.kind===k).reduce((a,m)=>a+monthlyShare(m,from,to),0));
+  const running=monthly('Running cost'), depr=monthly('Depreciation');
   const ut=utilization(uid,from,to);
   const dayRate=unitDayRate(u);
   const downLoss=r2(ut.repair*dayRate);
-  const net=r2(rev-service-repair-downLoss);
-  return {u,rev,service,repair,downLoss,net,ut,dayRate,
+  const costs=r2(running+depr+service+repair+downLoss), net=r2(rev-costs);
+  return {u,rev,running,depr,service,repair,downLoss,costs,net,ut,dayRate,
           days:dayCount(from,to),from,to,
           maint:ms.slice().sort((a,b)=>a.date<b.date?1:-1)};
 }
 function unitLifetime(uid){
   const u=unit(uid); const from=u.purchase||'2000-01-01', to=today();
   const e=unitEcon(uid,from,to);
-  e.payback=u.cost?e.net/u.cost*100:0;
+  e.payback=u.cost?(e.net+e.depr)/u.cost*100:0; // depreciation is the purchase price itself, so it does not count twice
   return e;
 }
 
@@ -1022,7 +1059,7 @@ function issues(){
     if(t.due)out.push({lvl:'dgr',t:'Service overdue',d:u.name+': now at '+fmt(t.meter,1)+' h, service was due at '+fmt(t.next,0),go:()=>openUnit(u.id)});
     else if(t.soon)out.push({lvl:'wrn',t:'Service due soon',d:u.name+': due in '+fmt(t.left,1)+' h'+(t.etaDate?' (expected '+dmy(t.etaDate)+')':'')+(t.affected.length?', affects '+t.affected.length+' '+plural(t.affected.length,['booking','bookings']):''),go:()=>openUnit(u.id)});
     const e=unitLifetime(u.id);
-    if(e.net<0)out.push({lvl:'dgr',t:'Losing money',d:u.name+': '+money(e.net)+' since purchase',go:()=>openUnit(u.id)});
+    if(e.net<0)out.push({lvl:'dgr',t:'Losing money',d:u.name+': '+money(e.net)+' on record to date',go:()=>openUnit(u.id)});
   });
   db.contracts.filter(c=>c.status==='active'&&c.to<today()).forEach(c=>{
     out.push({lvl:'wrn',t:'Contract not closed',d:uName(c.unitId)+' / '+cName(c.clientId)+', ended '+dmy(c.to),go:()=>openContract(c.id)});
@@ -1052,21 +1089,24 @@ function genDemo(){
   const SPAN=Math.round((new Date(END)-new Date(START))/864e5);
   const TARGET=150;
 
-  const SPEC=[ // type, name, billed by, £/hour, £/shift (or £/day for day hire), purchase price, service interval in engine hours
-    ['Excavator','Excavator 13t no. 1',      'hour',   48, 384,  96000, 250],
-    ['Excavator','Excavator 18t no. 2',      'hour',   58, 464, 135000, 250],
-    ['Loader','Wheel loader 3t',             'hour',   44, 352,  88000, 200],
-    ['Loader','Skid steer loader',           'hour',   32, 256,  38000, 200],
-    ['Mobile crane','Mobile crane 25t',      'shift',  70, 560, 240000, 300],
-    ['Tipper','Tipper 20t no. 1',            'shift',  55, 440, 125000, 400],
-    ['Tipper','Tipper 20t no. 2',            'shift',  55, 440, 125000, 400],
-    ['Dozer','Dozer 14t',                    'hour',   60, 480, 128000, 250],
-    ['Compressor','Compressor 175 cfm',      'day',     6,  48,  14500, 500],
-    ['Concrete pump','Concrete pump 32m',    'day',    80, 640, 285000, 300],
-    ['Plate compactor','Plate compactor 500kg','day',   7,  56,   6800, 500],
-    ['Auger rig','Truck-mounted auger',      'day',    42, 336,  82000, 300]
+  const SPEC=[ // type, name, billed by, £/hour, £/shift (or £/day for day hire), purchase price (bought used), service interval in engine hours
+    ['Excavator','Excavator 13t no. 1',      'hour',   48, 384,  52000, 250],
+    ['Excavator','Excavator 18t no. 2',      'hour',   58, 464,  68000, 250],
+    ['Loader','Wheel loader 3t',             'hour',   44, 352,  41000, 200],
+    ['Loader','Skid steer loader',           'hour',   32, 256,  21000, 200],
+    ['Mobile crane','Mobile crane 25t',      'shift',  70, 560,  95000, 300],
+    ['Tipper','Tipper 20t no. 1',            'shift',  55, 440,  48000, 400],
+    ['Tipper','Tipper 20t no. 2',            'shift',  55, 440,  48000, 400],
+    ['Dozer','Dozer 14t',                    'hour',   60, 480,  62000, 250],
+    ['Compressor','Compressor 175 cfm',      'day',     6,  48,   9500, 500],
+    ['Concrete pump','Concrete pump 32m',    'day',    80, 640,  74000, 300],
+    ['Plate compactor','Plate compactor 500kg','day',   7,  56,   5200, 500],
+    ['Auger rig','Truck-mounted auger',      'day',    42, 336,  44000, 300]
   ];
   const CRANE=4, IDLE=9;
+  const OFFSET=40; // first hires start up to six weeks apart, so the fleet is not all busy and all idle in the same month
+  const NO_OP=new Set(['Compressor','Plate compactor']); // hired out without an operator, the hirer also buys the fuel
+  const PAY=20.5, FUEL=[8,10,8,4,9,11,11,13,0,12,0,3]; // £ per paid hour including employer costs, £ of fuel per engine hour
   SPEC.forEach((s,i)=>{
     const [type,name,mode,rh,rs,cost,iv]=s;
     d.units.push({id:'u'+(i+1),name,inv:'PL-'+String(101+i*3),type,
@@ -1077,7 +1117,7 @@ function genDemo(){
 
   const NAMES=['Nettlewick Builders Ltd','Harrowmere Homes Ltd','Ladlebridge Concrete Ltd','Underhollow Groundworks plc','Quillhaven Paving','Bramblefold Civils Ltd','Warmwick Heating Ltd','Marrowdeep Drilling Ltd','Mossgather Landscapes Ltd','Frontispiece Cladding plc','Puddlewick Pipework Ltd','Fernhollow Borough Council','Timberwhistle Frames Ltd','Larkhollow Highways Ltd','Saltmarrow Estates Ltd','Highlatch Lifting plc','Greenrow Gardens','Thimblewick Builders Merchants Ltd'];
   NAMES.forEach((name,i)=>{
-    for(let k=i===6?0:9;k--;)rnd(); // keeps the two-year history identical to the first edition of this demo
+    for(let k=i===6?0:9;k--;)rnd(); // keeps the random sequence in step with the first edition of this demo
     d.clients.push({id:'c'+(i+1),name,
       vat:i===6?'GB000012345':demoVat(i),        // one number with wrong check digits, for the checker to catch
       phone:[ri(10,89)%2?'01632 960':'07700 900',ri(100,999),ri(10,99),ri(10,99)].slice(0,2).join(''),
@@ -1087,7 +1127,7 @@ function genDemo(){
   });
   d.ui.org={name:'Applethwick Plant Hire Ltd',vat:'GB000010093',acc:'00-00-00 / 00000000',addr:'Unit 1, Example Yard, Demoford, ZZ99 9ZZ'};
 
-  const cur=d.units.map((u,i)=>addDays(START,i===IDLE?ri(20,60):ri(0,16)));
+  const cur=d.units.map((u,i)=>addDays(START,i===IDLE?ri(20,60):ri(0,OFFSET)));
   const done=d.units.map(()=>false);
   const gaps=d.units.map(()=>[]);
   let n=0,guard=0,seq=1;
@@ -1137,7 +1177,7 @@ function genDemo(){
       const hours=u.mode==='day'?ri(8,24):(rnd()<0.22?ri(9,12):ri(6,8));
       const st=meter[c.unitId]; meter[c.unitId]=r2(st+hours);
       d.shifts.push({id:'s'+(si++),contractId:c.id,date:day,hours,
-        operator:OPER[ri(0,OPER.length-1)],meterStart:r2(st),meterEnd:meter[c.unitId]});
+        operator:(o=>NO_OP.has(u.type)?'Hirer’s own':o)(OPER[ri(0,OPER.length-1)]),meterStart:r2(st),meterEnd:meter[c.unitId]});
     });
   });
 
@@ -1170,6 +1210,20 @@ function genDemo(){
   {const u=d.units[IDLE];
    addM(u.id,addDays(START,42),'Service','Scheduled concrete pump service: flushed, pistons replaced',1850,0,null);
    addM(u.id,addDays(START,196),'Service','Scheduled concrete pump service: accumulator and seals',1850,0,null);}
+
+  {const unitOf={}; d.contracts.forEach(c=>{unitOf[c.id]=c.unitId;});
+   const work={}; d.shifts.forEach(s=>{const k=unitOf[s.contractId]+s.date.slice(0,7);(work[k]=work[k]||[]).push(s.hours);});
+   for(let a=monthStart(START);a<=END;a=addDays(monthEnd(a),1)){
+     const date=monthEnd(a)<END?monthEnd(a):END, part=dayCount(a,date)/dayCount(a,monthEnd(a));
+     d.units.forEach((u,i)=>{
+       const hs=work[u.id+a.slice(0,7)]||[];
+       const paid=NO_OP.has(u.type)?0:r2(hs.reduce((t,h)=>t+(u.mode==='day'?8:Math.max(8,h)),0)); // a day is paid as at least 8 hours
+       const wages=Math.round(paid*PAY), fuel=Math.round(hs.reduce((t,h)=>t+h,0)*FUEL[i]), ins=Math.round(u.cost*0.015/12*part);
+       addM(u.id,date,'Running cost',(wages?'Operator wages '+money(wages)+' ('+fmt(paid,0)+' h), ':'')+(fuel?'fuel '+money(fuel)+', ':'')+'insurance '+money(ins),wages+fuel+ins,0,null);
+       addM(u.id,date,'Depreciation','Straight line over 10 years, down to 20% of the purchase price',Math.round(u.cost*0.8/120*part),0,null);
+     });
+   }
+   d.maint.forEach(m=>{m.desc=m.desc[0].toUpperCase()+m.desc.slice(1);});}
 
   const accrOf=c=>r2(d.shifts.filter(s=>s.contractId===c.id).reduce((a,s)=>a+shiftAmount(c,s),0));
   const cand=cid=>d.contracts.filter(c=>c.clientId===cid&&c.to<addDays(END,-45)&&accrOf(c)>0);
@@ -1305,8 +1359,8 @@ function cluster(from,to){
     '</div>'+
     '<div class="clu__gau">'+
       '<div><s>Revenue ex VAT</s><b>'+money(e.rev,0)+'</b></div>'+
-      '<div><s>Net result</s><b class="'+(e.net<0?'dgr':'')+'">'+money(e.net,0)+'</b></div>'+
-      '<div><s>Costs</s><b>'+money(e.service+e.repair,0)+'</b></div>'+
+      '<div><s>'+netL()+'</s><b class="'+(e.net<0?'dgr':'')+'">'+money(e.net,0)+'</b></div>'+
+      '<div><s>Costs</s><b>'+money(e.costs,0)+'</b></div>'+
       '<div><s>Idle</s><b>'+dayN(e.ut.idle)+'</b></div>'+
     '</div>'+
     '<div class="clu__warn">'+warn.map(w=>'<span class="cw cw--'+w.lvl+'">'+
@@ -1325,7 +1379,7 @@ function footStrip(list,from,to){
   return '<div class="foot4">'+
     '<div><s>Utilisation</s><b>'+Math.round(k*100)+'%</b></div>'+
     '<div><s>Revenue ex VAT</s><b>'+money(r2(rev),0)+'</b></div>'+
-    '<div><s>Net result</s><b class="'+(net<0?'dgr':'')+'">'+money(r2(net),0)+'</b></div>'+
+    '<div><s>'+netL()+'</s><b class="'+(net<0?'dgr':'')+'">'+money(r2(net),0)+'</b></div>'+
     '<div><s>Idle</s><b>'+dayN(idle)+'</b></div></div>';
 }
 
@@ -1599,11 +1653,12 @@ function maintForm(id,pre){
   pre=pre||{}; const x=id?byId('maint',id):null; const cur=x||pre;
   const body='<div id="conf"></div><div class="row">'+F('unitId','Machine','<select>'+unitOpts(cur.unitId||'')+'</select>')+
    F('date','Date','<input type="date" value="'+esc(cur.date||today())+'">')+
-   F('kind','Kind','<select><option'+(cur.kind==='Service'?' selected':'')+'>Service</option><option'+(cur.kind&&cur.kind!=='Service'?' selected':'')+'>Repair</option></select>')+'</div>'+
+   F('kind','Kind','<select><option'+(cur.kind==='Service'?' selected':'')+'>Service</option><option'+(cur.kind&&cur.kind!=='Service'&&!isMonthly(cur)?' selected':'')+'>Repair</option>'+
+     (API.on?'':MONTHLY.map(k=>'<option'+(cur.kind===k?' selected':'')+'>'+k+'</option>').join(''))+'</select>',API.on?'':'Running cost and depreciation are monthly: spread from the 1st to this date')+'</div>'+
    F('desc','Work done','<textarea rows="2">'+esc(cur.desc||'')+'</textarea>')+
    '<div class="row">'+numField('cost','Cost, £',cur.cost!=null?cur.cost:'')+numField('down','Downtime, days',cur.down||0,'Downtime is taken off the available days and counted as lost revenue')+
    numField('meter','Meter reading, engine hours',cur.meter!=null?cur.meter:'','For a service, the next one is counted from here')+'</div>';
-  const m=modal({title:x?'Maintenance':'Service / repair',body,
+  const m=modal({title:x?(isMonthly(x)?'Monthly cost':'Maintenance'):'Service, repair or monthly cost',body,
     footer:(x?'<button class="btn dgr" id="del">'+ico('trash',14)+' Delete</button>':'')+'<span style="flex:1"></span><button class="btn" data-close>Cancel</button><button class="btn pri" id="ok">Save</button>'});
   if(x)$('#del',m).onclick=()=>tryDelete('maint',x,'Maintenance record');
   let forced=false;
@@ -1622,7 +1677,7 @@ function maintForm(id,pre){
       }
     }
     const o=x||{id:uid('m')};
-    Object.assign(o,{unitId:uid_,date,kind:V(m,'kind'),desc:V(m,'desc'),cost,down,meter:meter||null});
+    Object.assign(o,{unitId:uid_,date,kind:V(m,'kind'),desc:V(m,'desc'),cost,down:MONTHLY.includes(V(m,'kind'))?0:down,meter:meter||null});
     if(!x)db.maint.push(o);
     closeModal(); commit('Maintenance record saved');
   };
@@ -1726,16 +1781,16 @@ function tryDelete(coll,o,label){
 const PRESETS=[['m','This month'],['m3','3 months'],['m6','6 months'],['m9','9 months'],['y1','Year'],['all','All data'],['c','Custom']];
 
 let preset='m9';
+/* The same day n months earlier, or that month's last day when it is shorter: 31 August less 6 is 28 February. */
+const monthsBack=(s,n)=>{const a=iso(new Date(Date.UTC(+s.slice(0,4),+s.slice(5,7)-1-n,1))); return minStr(a.slice(0,8)+s.slice(8,10),monthEnd(a));};
 function applyPreset(p){
   preset=p;
   const t=today();
   if(p==='m'){periodFrom=monthStart(t);periodTo=monthEnd(t)>t?t:monthEnd(t);}
-  if(p==='m3'){periodFrom=monthStart(addDays(t,-89));periodTo=t;}
-  if(p==='m6'){periodFrom=monthStart(addDays(t,-181));periodTo=t;}
-  if(p==='m9'){periodFrom=monthStart(addDays(t,-273));periodTo=t;}
-  if(p==='y1'){periodFrom=monthStart(addDays(t,-364));periodTo=t;}
+  const n={m3:3,m6:6,m9:9,y1:12}[p];
+  if(n){periodFrom=addDays(monthsBack(t,n),1);periodTo=t;}
   if(p==='all'){
-    const all=db.shifts.map(s=>s.date).concat(db.contracts.map(c=>c.from),db.maint.map(m=>m.date));
+    const all=db.shifts.map(s=>s.date).concat(db.contracts.map(c=>c.from),db.maint.map(m=>isMonthly(m)?monthStart(m.date):m.date));
     periodFrom=all.length?all.reduce((a,b)=>a<b?a:b):monthStart(t); periodTo=t;
   }
 }
@@ -1824,7 +1879,7 @@ function chartTrend(bk,sel){
     let s='';
     if(cost>0.004) s+='<rect x="'+x+'" y="'+yCost+'" width="'+w+'" height="'+Math.max(1,y0-yCost)+'" fill="var(--cost)"/>';
     s+='<rect x="'+x+'" y="'+yTop+'" width="'+w+'" height="'+Math.max(1,yCost-yTop)+'" rx="'+rad+'" fill="var(--ok)"/>';
-    if(b.net<0) s='<rect x="'+x+'" y="'+y0+'" width="'+w+'" height="'+Math.max(1,y(b.net)-y0)+'" fill="var(--danger)"/>';
+    if(b.net<0) s='<rect x="'+x+'" y="'+yTop+'" width="'+w+'" height="'+Math.max(1,y0-yTop)+'" fill="var(--cost)"/><rect x="'+x+'" y="'+y0+'" width="'+w+'" height="'+Math.max(1,y(b.net)-y0)+'" fill="var(--danger)"/>';
 
     const mg=b.rev>0.004?Math.round(b.net/b.rev*100):0;
     s+='<text x="'+(x+w/2)+'" y="'+(yTop-10)+'" text-anchor="middle" class="bl">'+short(b.rev)+'</text>'+
@@ -1841,17 +1896,18 @@ function chartTrend(bk,sel){
     return '<rect class="hz'+(sel===i?' on':'')+'" x="'+(L+i*bw)+'" y="'+T+'" width="'+bw+'" height="'+ih+'" fill="transparent"'+
     ' data-bk="'+b.from+'" role="button" tabindex="0"'+
     ' data-tip="'+esc(b.label+(b.full===false?' · part period'+(b.days?' ('+b.days+' of '+dayN(b.span)+')':''):'')+
-      ' · revenue '+money(b.rev)+' · costs '+money(Math.max(0,b.rev-b.net))+' · net result '+money(b.net)+' ('+m+'%)'+
+      ' · revenue '+money(b.rev)+' · costs '+money(Math.max(0,b.rev-b.net))+' · '+netL().toLowerCase()+' '+money(b.net)+' ('+m+'%)'+
       ' · '+(sel===i?'click to clear the breakdown':'click for a breakdown by machine type'))+'"/>';}).join('');
   const anyPartial=bk.some(b=>b.full===false);
   return '<div class="hd"><h2>Trend over the period</h2><span class="lgs">'+
-      '<i class="lg" style="background:var(--ok)"></i>net result'+
-      '<i class="lg" style="background:var(--cost)"></i>costs'+
+      '<i class="lg" style="background:var(--ok)"></i>'+netL().toLowerCase()+
+      '<i class="lg" style="background:var(--cost)"></i>costs, with lost downtime'+
       '<span class="lgn">bar height is revenue</span></span></div>'+
-    '<div class="card chart"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Revenue, costs and net result by period">'+
+    '<div class="card chart"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Revenue, costs and net by period">'+
     '<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'+
       '<line x1="0" y1="0" x2="0" y2="6" stroke="var(--panel)" stroke-width="3"/></pattern></defs>'+
     grid+bars+labs+'<g class="crosshair"><line y1="'+T+'" y2="'+(T+ih)+'" stroke="var(--dim)" stroke-width="1"/></g>'+hit+'</svg>'+
+    (db.maint.some(isMonthly)&&dayCount(bk[0].from,bk[bk.length-1].to)<=70?'<div class="chnote">wages, fuel, insurance and depreciation are monthly costs, spread evenly over the days</div>':'')+
     (anyPartial?'<div class="chnote">* part period: the hatched bar cannot be compared with full ones</div>':'')+
     '</div>';
 }
@@ -1973,12 +2029,14 @@ function whyBad(e){
     r.push('Utilisation '+Math.round(e.ut.k*100)+'%: on hire for '+e.ut.rent+' of '+e.ut.avail+' available days, idle for '+e.ut.idle+'.');
   if(to.length&&e.service>e.rev*0.3)
     r.push('Scheduled servicing '+money(e.service)+' against revenue of '+money(e.rev)+'. Servicing costs the same however much the machine works.');
-  if(!r.length)r.push('Revenue '+money(e.rev)+' did not cover costs of '+money(e.service+e.repair+e.downLoss)+' over the period.');
+  if(e.running+e.depr>e.rev*0.8)
+    r.push((e.running?'Wages, fuel and insurance '+money(e.running)+(e.depr?', depreciation '+money(e.depr):''):'Depreciation '+money(e.depr))+', against revenue of '+money(e.rev)+'.');
+  if(!r.length)r.push('Revenue '+money(e.rev)+' did not cover costs of '+money(e.costs)+' over the period.');
   return r;
 }
 
 function renderPark(){
-  head('Fleet profitability','revenue less servicing, repairs and downtime',
+  head('Fleet profitability',db.maint.some(isMonthly)?'revenue less running costs, depreciation, servicing, repairs and downtime':'revenue less servicing, repairs and downtime',
     '<button class="btn" id="addM">'+ico('wrench',14)+' Maintenance</button><button class="btn pri" id="addU">'+ico('plus')+' Machine</button>');
   const list=db.units.filter(u=>!q||(u.name+' '+u.inv+' '+u.type).toLowerCase().includes(q));
   if(!db.units.length){
@@ -1987,21 +2045,21 @@ function renderPark(){
   }
   const rows=list.map(u=>({e:unitEcon(u.id,periodFrom,periodTo),l:unitLifetime(u.id),u}))
                  .sort((a,b)=>a.e.net-b.e.net);
-  const T={rev:0,srv:0,rep:0,dl:0,net:0,cost:0,lnet:0};
-  rows.forEach(({e,l,u})=>{T.rev+=e.rev;T.srv+=e.service;T.rep+=e.repair;T.dl+=e.downLoss;T.net+=e.net;T.cost+=u.cost;T.lnet+=l.net;});
+  const T={rev:0,run:0,dep:0,back:0,srv:0,rep:0,dl:0,net:0,cost:0,lnet:0};
+  rows.forEach(({e,l,u})=>{T.rev+=e.rev;T.run+=e.running;T.dep+=e.depr;T.back+=l.net+l.depr;T.srv+=e.service;T.rep+=e.repair;T.dl+=e.downLoss;T.net+=e.net;T.cost+=u.cost;T.lnet+=l.net;});
   $('#view').innerHTML=periodBar()+
-   kpi([['Revenue ex VAT',m0(T.rev)],['Servicing and repairs',m0(T.srv+T.rep),'Service '+m0(T.srv)+' · repair '+m0(T.rep)],
-        ['Lost to downtime',m0(T.dl),'at day rates'],['Net result',m0(T.net),null,T.net<0?'danger':'ok'],
-        ['Fleet cost earned back',(T.cost?fmt(T.lnet/T.cost*100,1):'0')+'%','to date · fleet '+mB(T.cost)]])+
+   kpi([['Revenue ex VAT',m0(T.rev)],['Running and depreciation',m0(T.run+T.dep),'Wages, fuel, insurance '+m0(T.run)+' · depreciation '+m0(T.dep)],['Servicing and repairs',m0(T.srv+T.rep),'Service '+m0(T.srv)+' · repair '+m0(T.rep)],
+        ['Lost to downtime',m0(T.dl),'at day rates'],[netL(),m0(T.net),null,T.net<0?'danger':'ok'],
+        ['Fleet cost earned back',(T.cost?fmt(T.back/T.cost*100,1):'0')+'%','on record to date, before depreciation · fleet '+mB(T.cost)]])+
    '<div class="hd"><h2>By machine</h2><span class="dim">worst first</span></div>'+
-   '<div class="card" style="padding:6px 4px"><table class="resp"><thead><tr><th>Machine</th><th class="n">Utilisation</th><th class="n">Revenue</th><th class="n">Service</th><th class="n">Repair</th><th class="n">Downtime</th><th class="n">Net result</th><th class="n">To date</th><th class="n">Payback</th></tr></thead><tbody>'+
+   '<div class="card" style="padding:6px 4px"><table class="resp"><thead><tr><th>Machine</th><th class="n">Utilisation</th><th class="n">Revenue</th><th class="n">Running and depreciation</th><th class="n">Service</th><th class="n">Repair</th><th class="n">Downtime</th><th class="n">'+netL()+'</th><th class="n">To date</th><th class="n">Payback</th></tr></thead><tbody>'+
    rows.map(({e,l,u})=>'<tr class="clk" data-u="'+u.id+'">'+
      '<td data-l="Machine"><div>'+esc(u.name)+(u.archived?' <span class="tag">archived</span>':'')+'</div><div class="dim" style="font-size:11.5px">'+esc(u.inv+' · '+u.type)+'</div></td>'+
      '<td class="n" data-l="Utilisation"><span class="num">'+Math.round(e.ut.k*100)+'%</span>'+bar(e.ut.k,e.ut.k<0.4?'var(--warn)':'var(--acc)')+'</td>'+
-     '<td class="n num" data-l="Revenue">'+money(e.rev)+'</td><td class="n num dim" data-l="Service">'+money(e.service)+'</td>'+
+     '<td class="n num" data-l="Revenue">'+money(e.rev)+'</td><td class="n num dim" data-l="Running and depreciation">'+money(r2(e.running+e.depr))+'</td><td class="n num dim" data-l="Service">'+money(e.service)+'</td>'+
      '<td class="n num'+(e.repair>0?' warn':' dim')+'" data-l="Repair">'+money(e.repair)+'</td>'+
      '<td class="n num dim" data-l="Downtime">'+money(e.downLoss)+'</td>'+
-     '<td class="n num '+(e.net<0?'danger':'')+'" data-l="Net result"><b>'+money(e.net)+'</b></td>'+
+     '<td class="n num '+(e.net<0?'danger':'')+'" data-l="'+netL()+'"><b>'+money(e.net)+'</b></td>'+
      '<td class="n num '+(l.net<0?'danger':'')+'" data-l="To date">'+money(l.net)+'</td>'+
      '<td class="n num '+(l.payback<0?'danger':(l.payback>=100?'ok':''))+'" data-l="Payback">'+fmt(l.payback,1)+'%</td></tr>').join('')+
    '</tbody></table></div>'+
@@ -2028,10 +2086,10 @@ function renderUnit(){
   const ks=db.contracts.filter(c=>c.unitId===u.id).sort((a,b)=>a.from<b.from?1:-1);
   $('#view').innerHTML=periodBar()+
    kpi([['Revenue ex VAT',m0(e.rev),(n=>n+' '+plural(n,['shift','shifts'])+' · ')(cShiftsCount(u.id,periodFrom,periodTo))+fmt(unitHoursIn(u.id,periodFrom,periodTo),1)+' h'],
-        ['Net result',m0(e.net),'Service '+m0(e.service)+' · repair '+m0(e.repair)+' · downtime '+m0(e.downLoss),e.net<0?'danger':'ok'],
+        [netL(),m0(e.net),'Running '+m0(e.running)+' · depreciation '+m0(e.depr)+' · service '+m0(e.service)+' · repair '+m0(e.repair)+' · downtime '+m0(e.downLoss),e.net<0?'danger':'ok'],
         ['Utilisation',Math.round(e.ut.k*100)+'%','on hire '+e.ut.rent+' of '+dayN(e.ut.avail)+' (repair: '+dayN(e.ut.repair)+' excluded)'],
-        ['To date since purchase',m0(l.net),dlong(u.purchase),l.net<0?'danger':''],
-        ['Payback',fmt(l.payback,1)+'%','cost '+m0(u.cost),l.payback<0?'danger':(l.payback>=100?'ok':'')]])+
+        ['Net on record to date',m0(l.net),'bought '+dlong(u.purchase)+(ks.length?', hires on record from '+dmy(ks[ks.length-1].from):''),l.net<0?'danger':''],
+        ['Payback',fmt(l.payback,1)+'%','of '+m0(u.cost)+', on record, before depreciation',l.payback<0?'danger':(l.payback>=100?'ok':'')]])+
    (e.net<0?'<div class="note dgr" style="margin-top:14px"><b>Why it lost money in this period</b><ul style="margin:6px 0 0 16px;padding:0">'+whyBad(e).map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':'')+
    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));margin-top:16px">'+
     '<div class="card"><h3>Rates and details</h3><table><tbody>'+
@@ -2056,10 +2114,10 @@ function renderUnit(){
      '<td data-l="Period" class="num">'+dmy(c.from)+' – '+dmy(c.to)+'</td><td class="n num" data-l="Shifts">'+cShifts(c.id).length+'</td><td class="n num" data-l="Hours">'+fmt(contractHours(c.id),1)+'</td>'+
      '<td class="n num" data-l="Charged inc VAT">'+money(contractGross(c))+'</td><td class="n num '+(ov?'danger':'')+'" data-l="Owed">'+money(d)+'</td>'+
      '<td data-l="Status">'+statusTag(c)+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="card muted">No bookings yet. Click a free day in the calendar to make the first one.</div>')+
-   '<div class="hd"><h2>Servicing and repairs</h2></div>'+
-   (function(){const ms=db.maint.filter(m=>m.unitId===u.id).sort((a,b)=>a.date<b.date?1:-1);
+   '<div class="hd"><h2>Servicing, repairs and monthly costs</h2><span class="dim">monthly costs are listed for the chosen period</span></div>'+
+   (function(){const ms=db.maint.filter(m=>m.unitId===u.id&&(!isMonthly(m)||(m.date>=periodFrom&&monthStart(m.date)<=periodTo))).sort((a,b)=>a.date<b.date?1:-1);
      return ms.length?'<div class="card" style="padding:6px 4px"><table class="resp"><thead><tr><th>Date</th><th>Kind</th><th>Work</th><th class="n">Cost</th><th class="n">Downtime</th><th class="n">Meter</th></tr></thead><tbody>'+
-     ms.map(m=>'<tr class="clk" data-m="'+m.id+'"><td data-l="Date" class="num">'+dmy(m.date)+'</td><td data-l="Kind">'+(m.kind==='Service'?'<span class="tag">Service</span>':'<span class="tag wrn">Repair</span>')+'</td>'+
+     ms.map(m=>'<tr class="clk" data-m="'+m.id+'"><td data-l="Date" class="num">'+dmy(m.date)+'</td><td data-l="Kind">'+(m.kind==='Service'||isMonthly(m)?'<span class="tag">'+esc(m.kind)+'</span>':'<span class="tag wrn">Repair</span>')+'</td>'+
        '<td data-l="Work">'+esc(m.desc||'')+'</td><td class="n num" data-l="Cost">'+money(m.cost)+'</td><td class="n num" data-l="Downtime">'+(m.down?dayN(m.down)+'':'—')+'</td><td class="n num dim" data-l="Meter">'+(m.meter!=null?fmt(m.meter,0):'—')+'</td></tr>').join('')+
      '</tbody></table></div>':'<div class="card muted">No records yet. Repairs and services affect profit and downtime, so log them straight away.</div>';})();
   $('#bk').onclick=()=>go('park'); $('#ed').onclick=()=>unitForm(u.id);
@@ -2259,16 +2317,16 @@ function renderAnalytics(){
   const is=issues();
   const units=db.units.filter(u=>!u.archived);
   const rows=units.map(u=>({u,e:unitEcon(u.id,periodFrom,periodTo),l:unitLifetime(u.id)}));
-  const T=rows.reduce((a,r)=>({rev:a.rev+r.e.rev,cost:a.cost+r.u.cost,net:a.net+r.e.net,rent:a.rent+r.e.ut.rent,avail:a.avail+r.e.ut.avail,rep:a.rep+r.e.repair+r.e.service}),{rev:0,cost:0,net:0,rent:0,avail:0,rep:0});
+  const T=rows.reduce((a,r)=>({rev:a.rev+r.e.rev,cost:a.cost+r.u.cost,net:a.net+r.e.net,rent:a.rent+r.e.ut.rent,avail:a.avail+r.e.ut.avail,rep:a.rep+r.e.repair+r.e.service,run:a.run+r.e.running,dep:a.dep+r.e.depr,dl:a.dl+r.e.downLoss}),{rev:0,cost:0,net:0,rent:0,avail:0,rep:0,run:0,dep:0,dl:0});
   const byType={};
   rows.forEach(r=>{const t=byType[r.u.type]=byType[r.u.type]||{n:0,rev:0,net:0,rent:0,avail:0,cost:0};
     t.n++;t.rev+=r.e.rev;t.net+=r.e.net;t.rent+=r.e.ut.rent;t.avail+=r.e.ut.avail;t.cost+=r.u.cost;});
   const hrs=r2(db.shifts.filter(s=>s.date>=periodFrom&&s.date<=periodTo).reduce((a,s)=>a+(+s.hours||0),0));
   $('#view').innerHTML=periodBar()+
    kpi([['Revenue ex VAT',m0(T.rev),hrs?fmt(hrs,1)+' engine hours':'no hours logged'],
-        ['Net result',m0(T.net),null,T.net<0?'danger':'ok'],
+        [netL(),m0(T.net),T.rev>0?Math.round(T.net/T.rev*100)+'% of revenue':null,T.net<0?'danger':'ok'],
         ['Fleet utilisation',(T.avail?Math.round(T.rent/T.avail*100):0)+'%',fmt(T.rent)+' of '+fmt(T.avail)+' available machine-days'],
-        ['Machine costs',m0(T.rep)],
+        ['Costs',m0(T.rep+T.run+T.dep+T.dl),'Running '+m0(T.run)+' · depreciation '+m0(T.dep)+' · service and repair '+m0(T.rep)+(T.dl?' · lost downtime '+m0(T.dl):'')],
         ['Fleet purchase cost',mB(T.cost),units.length+' '+plural(units.length,['machine','machines'])],
         ['Average revenue per machine',m0(units.length?T.rev/units.length:0)]])+
    trendChart(periodFrom,periodTo)+
@@ -2277,12 +2335,12 @@ function renderAnalytics(){
      is.map((x,i)=>'<div class="note '+(x.lvl==='dgr'?'dgr':'wrn')+'" style="display:flex;gap:10px;align-items:flex-start"><span style="color:'+(x.lvl==='dgr'?'var(--danger)':'var(--warn)')+'">'+ico('warn',15)+'</span><span><b>'+esc(x.t)+'</b><br>'+esc(x.d)+'</span><span style="flex:1"></span><button class="btn sm" data-i="'+i+'">Open</button></div>').join('')+'</div>'
     :'<div class="card ok">No problems found: no overdue payments, services on schedule, no machines losing money.</div>')+
    '<div class="hd"><h2>By machine type</h2></div>'+
-   '<div class="card" style="padding:6px 4px"><table class="resp"><thead><tr><th>Type</th><th class="n">Machines</th><th class="n">Utilisation</th><th class="n">Revenue</th><th class="n">Net result</th><th class="n">Revenue per £1 of cost</th></tr></thead><tbody>'+
+   '<div class="card" style="padding:6px 4px"><table class="resp"><thead><tr><th>Type</th><th class="n">Machines</th><th class="n">Utilisation</th><th class="n">Revenue</th><th class="n">'+netL()+'</th><th class="n">Revenue per £1 of purchase price</th></tr></thead><tbody>'+
    Object.keys(byType).sort((a,b)=>byType[b].rev-byType[a].rev).map(t=>{const x=byType[t];
      return '<tr><td data-l="Type">'+esc(t)+'</td><td class="n num" data-l="Machines">'+x.n+'</td><td class="n num" data-l="Utilisation">'+(x.avail?Math.round(x.rent/x.avail*100):0)+'%</td>'+
-     '<td class="n num" data-l="Revenue">'+money(x.rev)+'</td><td class="n num '+(x.net<0?'danger':'')+'" data-l="Net result">'+money(x.net)+'</td>'+
+     '<td class="n num" data-l="Revenue">'+money(x.rev)+'</td><td class="n num '+(x.net<0?'danger':'')+'" data-l="'+netL()+'">'+money(x.net)+'</td>'+
      '<td class="n num dim" data-l="Revenue per £1">'+(x.cost?fmt(x.rev/x.cost,3):'—')+'</td></tr>'}).join('')+'</tbody></table></div>'+
-   '<div class="hd"><h2>Machines ranked by net result</h2></div>'+
+   '<div class="hd"><h2>Machines ranked by '+netL().toLowerCase()+'</h2></div>'+
    '<div class="card">'+rows.slice().sort((a,b)=>b.e.net-a.e.net).map(r=>{
      const max=Math.max.apply(null,rows.map(x=>Math.abs(x.e.net)).concat([1]));
      return '<div style="display:flex;align-items:center;gap:10px;padding:5px 0"><div style="flex:0 0 190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="#" data-u="'+r.u.id+'">'+esc(r.u.name)+'</a></div>'+
@@ -2364,7 +2422,7 @@ function renderData(){
      '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="exp">'+ico('dl',14)+' Export JSON</button><button class="btn" id="csv">'+ico('dl',14)+' Export to Excel</button><button class="btn" id="imp">Import JSON</button><input type="file" id="file" accept=".json,application/json" hidden></div>'+
      '<div class="hint">Data size: '+fmt(raw.length/1024,1)+' KB'+(API.on?'':' · storage key <span class="mono">'+KEY+'</span>')+'</div></div>'+
    '<div class="card"><h3>What is stored</h3><table><tbody>'+
-     [['Machines','units'],['Customers','clients'],['Contracts','contracts'],['Shifts','shifts'],['Maintenance','maint'],['Payments','payments']]
+     [['Machines','units'],['Customers','clients'],['Contracts','contracts'],['Shifts','shifts'],['Maintenance and monthly costs','maint'],['Payments','payments']]
       .map(([l,k])=>'<tr><td>'+l+'</td><td class="n num">'+fmt(db[k].length)+'</td></tr>').join('')+
      '</tbody></table></div>'+
    '<div class="card"><h3>Your details for printed documents</h3>'+
@@ -2373,12 +2431,12 @@ function renderData(){
      F('oaddr','Address','<input value="'+esc(org.addr||'')+'">')+
      '<button class="btn pri" id="osave">Save details</button>'+
      '<div class="hint">Empty fields are left blank on the page. Nothing is made up for you.</div></div>'+
-   '<div class="card"><h3>Demo data</h3><p class="muted" style="font-size:13px;margin-top:0">Created when the demo first opens: 12 machines, 18 customers, about 150 contracts over two years, shifts Monday to Saturday, services by engine hours and three repairs with downtime. It contains deliberate problems for the system to catch.</p>'+
+   '<div class="card"><h3>Demo data</h3><p class="muted" style="font-size:13px;margin-top:0">Created when the demo first opens: 12 machines, 18 customers, about 150 contracts over two years, shifts Monday to Saturday, services by engine hours, three repairs with downtime, and monthly wages, fuel, insurance and depreciation. It contains deliberate problems for the system to catch.</p>'+
      '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn'+(db.demo?'':' pri')+'" id="gen">'+(db.demo?'Recreate demo':'Load demo data')+'</button>'+
      (db.demo?'<button class="btn dgr" id="wipe">Delete demo data</button>':'')+'</div></div>'+
    '<div class="card"><h3>Amounts in words</h3><table><tbody>'+
      WORDS_TESTS.map(v=>'<tr><td class="num">'+fmt(v,v%1?2:0)+'</td><td>'+moneyWords(v)+'</td></tr>').join('')+
-     '</tbody></table><div class="hint">Used on printed timesheets and invoices.</div></div>'+
+     '</tbody></table><div class="hint">Used on printed timesheets.</div></div>'+
    '<div class="card"><h3>Danger zone</h3><p class="muted" style="font-size:13px;margin-top:0">This deletes every record from this browser for good. Export the JSON first.</p>'+
      '<button class="btn dgr" id="clr">Delete everything</button></div>'+
    '</div>';
@@ -2572,7 +2630,6 @@ function printInvoice(id){
    (paid>0?sum('Already paid','−'+fmt(paid,2))+sum('Amount due',fmt(debt,2),1):'')+
    '</tbody></table>'+
    '<div class="meta">Amount due: <b>'+money(debt,2)+'</b></div>'+
-   '<div class="meta">In words: '+moneyWords(debt)+'</div>'+
    '<div class="meta">Payment due by: '+dlong(contractDue(c))+(cl&&cl.defer?' ('+cl.defer+' '+plural(cl.defer,['day','days'])+' from the end of the hire)':'')+'</div>'+
    (c.deposit>0?'<div class="meta">Deposit agreed: '+money(c.deposit,2)+', held now '+money(depositPaid(c),2)+' (no VAT).</div>':'')+
    (o.acc?'<div class="meta">Pay by bank transfer to sort code / account '+esc(o.acc)+', quoting '+esc(c.no||c.id)+'.</div>':'')+

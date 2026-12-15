@@ -2511,7 +2511,7 @@ class Component extends DCLogic {
   // server mode = the page was served by server/server.py and the user logged in (see the gate script in <head>)
   srv(){ return !!(window.WMS && window.WMS.mode === 'server' && window.WMS.state); }
   boot(){
-    let raw = null, db = null;
+    let raw = null, db = null, fresh = false;
     if (this.srv()) {
       db = this.dbFromServer(window.WMS.state);
     } else {
@@ -2519,9 +2519,9 @@ class Component extends DCLogic {
     if (raw) { try { db = JSON.parse(raw); } catch(e) { db = null; } }
     // seed ONLY on "nothing is stored". A visitor's own data is never regenerated:
     // the demo seed marks itself with demo:true, so only OUR stale seed is rebuilt.
-    if (!db) { db = this.gen(); this.persist(db); }
-    else if (db.demo === true && db.v !== 3) { db = this.gen(); this.persist(db); }
-    else if (!db.cells || !db.skus || !db.stock) { db = this.gen(); this.persist(db); }
+    if (!db) { db = this.gen(); this.persist(db); fresh = true; }
+    else if (db.demo === true && db.v !== 4) { db = this.gen(); this.persist(db); fresh = true; }
+    else if (!db.cells || !db.skus || !db.stock) { db = this.gen(); this.persist(db); fresh = true; }
     }
     let mute = false;
     try { mute = localStorage.getItem(this.MK) === '1'; } catch(e) {}
@@ -2529,6 +2529,7 @@ class Component extends DCLogic {
     try { const t = localStorage.getItem(this.TK); if (t === 'light' || t === 'dark' || t === 'auto') theme = t; } catch(e) {}
     let ui = {};
     try { ui = JSON.parse(localStorage.getItem('warehouse_uk_ui') || '{}') || {}; } catch(e) { ui = {}; }
+    if (fresh) ui = {}; // a saved screen may point at a task the rebuilt demo has not started
     const staff = db.staff || ['Ellie Marsh'];
     const vw0 = typeof window !== 'undefined' && window.innerWidth ? window.innerWidth : 1440;
     return { db: db, vw: vw0, pane: 'task', mute: mute, theme: theme, tab: 'term', ov: ui.ov || 'map', term: (ui.term && ui.term.mode === 'pick' && ui.term.doc && (!this.srv() || (db.orders.find(o => o.id === ui.term.doc) || {}).plan)) ? ui.term : (this.srv() ? { mode: 'menu' } : { mode: 'pick', doc: 'ORD-0057', step: 'cell' }), buf: '', flash: null, sel: ui.sel || 'A-05-3-04', doc: null, print: null, q: '', jr: [], who: staff.indexOf(ui.who) >= 0 ? ui.who : staff[0] };
@@ -2540,7 +2541,7 @@ class Component extends DCLogic {
     const W = window.WMS;
     const docs = [['order', s.orders], ['receipt', s.receipts], ['act', s.acts], ['move', s.moves]];
     docs.forEach(k => k[1].forEach(d => { W.sent[k[0] + ':' + d.id] = JSON.stringify(d); }));
-    return { v: 3, demo: false, server: true, staff: [s.user.full_name], cells: s.cells, skus: s.skus, batches: s.batches, stock: s.stock, phys: {},
+    return { v: 4, demo: false, server: true, staff: [s.user.full_name], cells: s.cells, skus: s.skus, batches: s.batches, stock: s.stock, phys: {},
       receipts: s.receipts, orders: s.orders, moves: s.moves, acts: s.acts, log: s.log, seq: s.seq };
   }
   syncDocs(db){
@@ -2654,7 +2655,7 @@ class Component extends DCLogic {
     const pk = a => a[Math.floor(R() * a.length)];
     const p2 = n => this.p2(n);
     const t0 = this.today();
-    const D = d => { const x = new Date(t0.getTime() + d * 86400000); return x.getFullYear() + '-' + p2(x.getMonth() + 1) + '-' + p2(x.getDate()); };
+    const D = d => { const x = new Date(t0); x.setDate(x.getDate() + d); return x.getFullYear() + '-' + p2(x.getMonth() + 1) + '-' + p2(x.getDate()); };
 
     const p4 = n => String(10000 + n).slice(1);
 
@@ -2800,7 +2801,8 @@ class Component extends DCLogic {
     skus.forEach(s => {
       if (!s.sh) return;
       const n = s.sh > 200 ? 1 : 2;
-      for (let k = 0; k < n; k++) { bn++; batches.push({ id: 'B' + bn, s: s.id, code: 'BT-' + bn, prod: D(-ri(2, 40)), exp: D(ri(Math.round(s.sh * 0.3), s.sh)) }); }
+      // best before is always the production date plus the shelf life, so no batch has more life left than its product allows
+      for (let k = 0; k < n; k++) { bn++; ri(2, 40); const left = Math.min(s.sh - 1, ri(Math.round(s.sh * 0.3), s.sh)); batches.push({ id: 'B' + bn, s: s.id, code: 'BT-' + bn, prod: D(left - s.sh), exp: D(left) }); }
     });
 
     const stock = [];
@@ -2845,7 +2847,7 @@ class Component extends DCLogic {
     const milk = skus[0];
     const mb = bOf(milk.id);
     mb[0].exp = D(3); mb[0].code = 'BT-3101'; mb[0].prod = D(-11);
-    mb[1].exp = D(16); mb[1].code = 'BT-3102'; mb[1].prod = D(-2);
+    mb[1].exp = D(12); mb[1].code = 'BT-3102'; mb[1].prod = D(-2);
     stock.filter(x => x.s === milk.id).forEach(x => { delete occ[x.c]; });
     for (let i = stock.length - 1; i >= 0; i--) if (stock[i].s === milk.id) stock.splice(i, 1);
     clr('A-05-3-04'); clr('A-01-1-01');
@@ -2925,7 +2927,7 @@ class Component extends DCLogic {
     o59.cli = 'Northwimble Retail Ltd'; o59.prio = 'URGENT'; o59.due = D(0);
 
     const log = [];
-    const db = { v: 3, demo: true, staff: WHO.slice(), cells: cells, skus: skus, batches: batches, stock: stock, phys: phys, receipts: receipts, orders: orders, moves: [], acts: [], log: log, seq: { mv: 1, act: 1 } };
+    const db = { v: 4, demo: true, staff: WHO.slice(), cells: cells, skus: skus, batches: batches, stock: stock, phys: phys, receipts: receipts, orders: orders, moves: [], acts: [], log: log, seq: { mv: 1, act: 1 } };
 
     // history log built from closed documents
     receipts.filter(r => r.st === 'CLOSED').forEach(r => r.lines.forEach(l => {
