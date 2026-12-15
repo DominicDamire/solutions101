@@ -8,7 +8,13 @@ const part = v => v instanceof Safe ? v.s : Array.isArray(v) ? v.map(part).join(
 const html = (t, ...v) => new Safe(t.reduce((a, p, i) => a + p + (i < v.length ? part(v[i]) : ''), ''));
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const put = (el, h) => { el.innerHTML = part(h); };
+// Redrawing part of a page keeps the keyboard where it was, if the same thing is still there.
+const put = (el, h) => {
+  const a = document.activeElement, inside = a && a !== el && el.contains(a), q = s => CSS.escape(s);
+  const same = !inside ? '' : a.id ? '#' + q(a.id) : a.dataset.ref ? `[data-ref="${q(a.dataset.ref)}"]` : a.getAttribute('href') ? `[href="${q(a.getAttribute('href'))}"]` : '';
+  el.innerHTML = part(h);
+  if (same) $(same, el)?.focus({ preventScroll: true });
+};
 const paras = s => s.split(/\n\s*\n/).filter(Boolean).map(p => html`<p>${p}</p>`);
 const param = k => new URLSearchParams(location.search).get(k) || '';
 const url = (page, o = {}) => { const q = new URLSearchParams(Object.entries(o).filter(([, v]) => v)).toString(); return page + '.html' + (q ? '?' + q : ''); };

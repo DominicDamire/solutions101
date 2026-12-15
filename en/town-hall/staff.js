@@ -131,7 +131,6 @@ const pages = {
       const ref = e.target.dataset.ref;
       if (!ref) return;
       await Store.write(db => Hall.arrive(db, ref, e.target.checked));
-      $(`[data-ref="${ref}"]`)?.focus();
     });
     await draw(); Store.watch(draw);
   },

@@ -36,12 +36,23 @@ const pages = {
     await draw(); Store.watch(draw);
   },
 
-  visit() { $('#open').textContent = Hall.openState(now()).text; put($('#hours'), hoursTable(Hall.uk(now()).date)); },
+  visit() {
+    const tick = () => { $('#open').textContent = Hall.openState(now()).text; put($('#hours'), hoursTable(Hall.uk(now()).date)); };
+    tick(); setInterval(tick, 20000);
+  },
   rooms() { put($('#rooms'), Object.values(Hall.ROOMS).map(r => html`<li><h2>${r.name}</h2><p>${r.about}</p><p class="facts">${r.where}. Up to ${r.seats} seats.</p></li>`)); },
 
   async 'whats-on'() {
     const form = $('#filters'), KEYS = ['kind', 'when', 'access', 'free', 'view', 'month'];
-    const state = () => Object.fromEntries(KEYS.map(k => [k, param(k)]));
+    const WHEN = ['week', 'weekend', 'month'];
+    // Anything in the address that isn't a real choice counts as no choice.
+    const state = () => {
+      const s = Object.fromEntries(KEYS.map(k => [k, param(k)]));
+      if (!Object.hasOwn(Hall.KINDS, s.kind)) s.kind = '';
+      if (!Object.hasOwn(Hall.ACCESS, s.access)) s.access = '';
+      if (!WHEN.includes(s.when)) s.when = '';
+      return s;
+    };
     let db = await Store.read();
     put($('#kinds'), [['', 'Everything'], ...Object.entries(Hall.KINDS)].map(([v, label]) => tick({ type: 'radio', id: 'kind-' + (v || 'all'), name: 'kind', value: v, label })));
     put($('#access'), opts([['', 'Any'], ...Object.entries(Hall.ACCESS)], ''));
@@ -53,8 +64,8 @@ const pages = {
     const go = (o, replace) => { const s = { ...state(), ...o }; history[replace ? 'replaceState' : 'pushState'](null, '', url('whats-on', s)); draw(true); };
     const draw = announce => {
       const s = state(), list = match(s), cal = s.view === 'calendar';
-      for (const r of $$('[name=kind]', form)) r.checked = r.value === (s.kind in Hall.KINDS ? s.kind : '');
-      $('#when').value = ['week', 'weekend', 'month'].includes(s.when) ? s.when : ''; $('#access').value = s.access in Hall.ACCESS ? s.access : ''; $('#free').checked = !!s.free;
+      for (const r of $$('[name=kind]', form)) r.checked = r.value === s.kind;
+      $('#when').value = s.when; $('#access').value = s.access; $('#free').checked = !!s.free;
       put($('#views'), [['', 'List'], ['calendar', 'Calendar']].map(([v, t]) => html`<li><a href="${url('whats-on', { ...s, view: v, month: '' })}" data-view="${v}"${(v === 'calendar') === cal ? new Safe(' aria-current="true"') : ''}>${t}</a></li>`));
       const months = [...new Set(list.map(e => e.date.slice(0, 7)))], month = /^\d{4}-(0[1-9]|1[0-2])$/.test(s.month) ? s.month : months[0] || Hall.uk(now()).date.slice(0, 7);
       const shown = cal ? list.filter(e => e.date.startsWith(month)) : list, name = `${Hall.MONTHS[+month.slice(5) - 1]} ${month.slice(0, 4)}`;
@@ -80,6 +91,9 @@ const pages = {
     };
     form.addEventListener('change', () => go({ kind: $('[name=kind]:checked', form).value, when: $('#when').value, access: $('#access').value, free: $('#free').checked ? '1' : '', month: '' }));
     form.addEventListener('submit', e => e.preventDefault());
+    // On a phone the filters fold away so the events come first. With more room they are always open.
+    const roomy = matchMedia('(min-width: 701px)'), fold = () => { const s = state(); $('#fold').open = roomy.matches || !!(s.kind || s.when || s.access || s.free); };
+    roomy.addEventListener('change', fold); fold();
     document.addEventListener('click', e => {
       const a = e.target.closest('[data-view],[data-month],#clear');
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -107,7 +121,7 @@ const pages = {
       const HELP = { relaxed: 'Lights stay half up, sound is softer, and you can move about or leave at any time.', bsl: 'An interpreter signs the whole event in British Sign Language.', captioned: 'The words appear on a screen as they are spoken or sung.', loop: 'Switch your hearing aid to T. Ask at the desk for a neck loop.', quiet: 'There is a quiet room close by if you need a break.' };
       put(main, html`<article class="event"><div class="sheet">${Art.poster(ev)}</div><div class="body">
         <p class="crumb"><a href="whats-on.html">What’s on</a></p><h1>${ev.title}</h1><p class="lead">${ev.strap}</p>
-        <dl class="info"><div><dt>When</dt><dd>${Hall.day(ev.date, true)}<br>${Hall.time(ev.start)} to ${Hall.time(ev.end)}</dd></div><div><dt>Where</dt><dd>${room.name}<br>${room.where}</dd></div>${ev.age ? html`<div><dt>Who for</dt><dd>${ev.age}</dd></div>` : ''}<div><dt>Places</dt><dd>${tag(s)}${s.id === 'open' ? html`<br>${n} of ${ev.capacity}` : ''}</dd></div></dl>
+        <dl class="info"><div><dt>When</dt><dd>${Hall.day(ev.date, true)}<br>${Hall.time(ev.start)} to ${Hall.time(ev.end)}</dd></div><div><dt>Where</dt><dd>${room.name}<br>${room.where}</dd></div><div><dt>Places</dt><dd>${s.id === 'open' ? `${n} of ${ev.capacity} left` : tag(s)}</dd></div>${ev.age ? html`<div><dt>Who for</dt><dd>${ev.age}</dd></div>` : ''}</dl>
         <div class="act">${action}</div>
         ${ev.free ? html`<h2>Price</h2><p>Free, but please book so we know how many chairs to put out.</p>` : html`<h2>Prices</h2><table class="prices"><caption class="vh">Ticket prices</caption><thead class="vh"><tr><th scope="col">Ticket</th><th scope="col">Price</th></tr></thead><tbody>${Hall.prices(ev).map(p => html`<tr><th scope="row">${p.label}${p.note ? html`<span>${p.note}</span>` : ''}</th><td>${p.pence ? Hall.money(p.pence) : 'Free'}</td></tr>`)}</tbody></table><p>There is no booking fee. You can cancel for a full refund until the event starts.</p>`}
         <h2>About this event</h2>${paras(ev.about)}

@@ -299,3 +299,26 @@ test('words: dates, times and money read the British way', () => {
   assert.equal(H.pence('12.5'), 1250);
   for (const x of ['', '1.234', '-1', 'abc', '1e3']) assert.equal(H.pence(x), null);
 });
+
+test('A1 the opening line follows UK time, the opening days and the clock change', () => {
+  for (const [at, text, when] of [
+    ['2026-12-15T09:59:00Z', 'Opens today at 10am', 'Tuesday, a minute before opening'],
+    ['2026-12-15T10:00:00Z', 'Open now until 5pm', 'Tuesday, on opening'],
+    ['2026-12-15T16:59:00Z', 'Open now until 5pm', 'Tuesday, a minute before closing'],
+    ['2026-12-15T17:00:00Z', 'Closed now. Open tomorrow from 10am', 'Tuesday, on closing'],
+    ['2026-12-15T22:44:00Z', 'Closed now. Open tomorrow from 10am', 'Tuesday night'],
+    ['2026-12-14T12:00:00Z', 'Closed today. Open tomorrow from 10am', 'Monday'],
+    ['2026-12-20T10:30:00Z', 'Opens today at 11am', 'Sunday opens later'],
+    ['2026-12-20T15:30:00Z', 'Open now until 4pm', 'Sunday closes earlier'],
+    ['2026-12-20T16:30:00Z', 'Closed now. Open again on Tuesday 22 December from 10am', 'Sunday evening skips Monday'],
+    ['2026-12-25T12:00:00Z', 'Closed today. Open again on Tuesday 29 December from 10am', 'Christmas Day'],
+    ['2027-03-27T09:30:00Z', 'Opens today at 10am', 'the day before the clocks go forward'],
+    ['2027-03-28T09:30:00Z', 'Opens today at 11am', 'the clocks go forward: 10.30am'],
+    ['2027-03-28T10:30:00Z', 'Open now until 4pm', 'the clocks go forward: 11.30am'],
+    ['2027-03-30T09:30:00Z', 'Open now until 5pm', 'summer time: 10.30am'],
+    ['2027-03-30T16:30:00Z', 'Closed now. Open tomorrow from 10am', 'summer time: 5.30pm'],
+    ['2027-10-30T09:30:00Z', 'Open now until 5pm', 'the day before the clocks go back'],
+    ['2027-10-31T10:30:00Z', 'Opens today at 11am', 'the clocks go back: 10.30am'],
+    ['2027-11-02T16:30:00Z', 'Open now until 5pm', 'winter time: 4.30pm'],
+  ]) assert.equal(H.openState(Date.parse(at)).text, text, when);
+});

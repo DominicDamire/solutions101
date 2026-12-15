@@ -152,7 +152,7 @@ def listing(r):
     ok('A5 nothing matches', 'Nothing matches' in g.inner_text('#results'))
     g.click('#clear'); ok('A5 cleared', g.inner_text('#count').startswith(f'{n} '))
     r.go(g, 'whats-on.html?view=calendar&month=1999-99&kind=<b>')
-    ok('A4 silly address is harmless', g.locator('.cal').is_visible())
+    ok('A4 silly address is harmless', g.locator('.cal').is_visible() and g.is_checked('#kind-all') and g.inner_text('#count')[0] != '0', g.inner_text('#count'))
     total = 0
     r.go(g, 'whats-on.html?view=calendar')
     for _ in range(6):
@@ -163,7 +163,7 @@ def listing(r):
     r.go(g, f'book.html?id={d}'); ok('A7 draft not bookable', 'can’t find' in g.inner_text('h1'))
     for rule, word in [("e.status==='cancelled'", 'cancelled'), ("Hall.ended(e,n)&&e.date", 'already started')]:
         i = find(g, rule)
-        r.go(g, f'event.html?id={i}'); ok(f'A7 {word} event has no booking', g.locator('a[href^=book]').count() == 0)
+        r.go(g, f'event.html?id={i}'); ok(f'A7 {word} event has no booking', g.locator('main a[href^="book.html"]').count() == 0)
         r.go(g, f'book.html?id={i}'); ok(f'A7 {word} booking page', word in g.inner_text('main'))
     c.close()
 
@@ -287,7 +287,7 @@ def staff(r):
     g.fill('#capacity', '3'); g.click('text=Save changes'); g.wait_for_selector('#done p'); ok('C5 more places', 'Changes saved' in g.inner_text('#done'))
     r.go(g, f'staff-door.html?id={new}'); g.click('[data-ref]'); until(g, "document.querySelector('#here').textContent === '2'")
     ok('C9 arrivals, focus kept', g.evaluate("document.activeElement.dataset.ref?.startsWith('TH-')") and '=cmd()' in g.inner_text('.door'))
-    r.go(g, f'staff-event.html?id={new}'); g.click('#cancel'); ok('C7 says what it costs', '£15' in g.inner_text('#ask')); g.click('#ask [value=yes]'); g.wait_for_selector('#done p'); ok('C7 cancelled', 'refunds made' in g.inner_text('#done'))
+    r.go(g, f'staff-event.html?id={new}'); g.click('#cancel'); g.wait_for_selector('#ask[open]'); ok('C7 says what it costs', '£15' in g.inner_text('#ask')); g.click('#ask [value=yes]'); g.wait_for_selector('#done p'); ok('C7 cancelled', 'refunds made' in g.inner_text('#done'))
     until(v, "[...document.querySelectorAll('.row')].some(r => /Owl Night/.test(r.textContent) && /Cancelled/.test(r.textContent))")
     r.go(g, f'staff-event.html?copy={new}'); ok('C2 copy', g.input_value('#title').startswith('Owl Night') and g.input_value('#date') == '')
     g.evaluate("window.onbeforeunload = null"); g.click('#reset'); g.click('#ask [value=yes]'); g.wait_for_url('**/staff.html'); r.ready(g)
@@ -327,7 +327,31 @@ def keyboard(r):
     c.close()
 
 
-GROUPS = {'pages': pages, 'listing': listing, 'booking': booking, 'clash': clash, 'staff': staff, 'keyboard': keyboard}
+def opening(r):
+    """The opening line on the real pages at fixed times, on a computer set to New York time."""
+    for at_time, text in [
+        ('2026-12-15T09:59:00Z', 'Opens today at 10am'),
+        ('2026-12-15T10:00:00Z', 'Open now until 5pm'),
+        ('2026-12-15T22:44:00Z', 'Closed now. Open tomorrow from 10am'),
+        ('2026-12-14T12:00:00Z', 'Closed today. Open tomorrow from 10am'),
+        ('2026-12-20T16:30:00Z', 'Closed now. Open again on Tuesday 22 December from 10am'),
+        ('2027-03-28T09:30:00Z', 'Opens today at 11am'),
+        ('2027-03-28T10:30:00Z', 'Open now until 4pm'),
+        ('2027-03-30T09:30:00Z', 'Open now until 5pm'),
+        ('2027-03-30T16:30:00Z', 'Closed now. Open tomorrow from 10am'),
+        ('2027-10-31T10:30:00Z', 'Opens today at 11am'),
+    ]:
+        c = r.ctx(timezone_id='America/New_York'); g = c.new_page(); g.clock.set_fixed_time(at_time)
+        for p in ['index', 'visit']:
+            r.go(g, p); ok(f'A1 {p} at {at_time}', g.inner_text('#open') == text, g.inner_text('#open'))
+        c.close()
+    c = r.ctx(); g = c.new_page(); g.clock.install(time='2026-12-15T16:59:50Z'); r.go(g, 'index')
+    ok('A1 open just before five', g.inner_text('#open') == 'Open now until 5pm')
+    g.clock.run_for(30000); ok('A1 turns to closed while the page is open', g.inner_text('#open').startswith('Closed now'), g.inner_text('#open'))
+    c.close()
+
+
+GROUPS = {'opening': opening, 'pages': pages, 'listing': listing, 'booking': booking, 'clash': clash, 'staff': staff, 'keyboard': keyboard}
 with sync_playwright() as p:
     br = p.chromium.launch()
     r = Run(br)

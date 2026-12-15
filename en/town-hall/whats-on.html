@@ -17,10 +17,10 @@
 <script src="ui.js"></script>
 <main id="main" tabindex="-1">
 <div class="wide"><h1>What’s on</h1>
-<form id="filters" aria-label="Filter events"><fieldset><legend>Kind of event</legend><div id="kinds"></div></fieldset>
+<form id="filters" aria-label="Filter events"><details id="fold" open><summary>Filter events</summary><fieldset><legend>Kind of event</legend><div id="kinds"></div></fieldset>
 <div class="picks"><div class="field"><label for="when">Date</label><select id="when" name="when"><option value="">Any date</option><option value="week">Next 7 days</option><option value="weekend">This weekend</option><option value="month">Next 30 days</option></select></div>
 <div class="field"><label for="access">Access</label><select id="access" name="access"><option value="">Any</option></select></div>
-<div class="tick"><input type="checkbox" id="free" name="free" value="1"><label for="free">Free events only</label></div></div></form>
+<div class="tick"><input type="checkbox" id="free" name="free" value="1"><label for="free">Free events only</label></div></div></details></form>
 <div class="bar"><h2 id="count">Loading events</h2><nav aria-label="Show events as"><ul id="views"></ul></nav></div>
 <div id="results"></div></div>
 </main>

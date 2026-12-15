@@ -66,7 +66,7 @@ const Hall = (() => {
     if (h && n.time < h[0]) return { open: false, text: `Opens today at ${time(h[0])}` };
     let d = addDays(n.date, 1);
     while (!hours(d)) d = addDays(d, 1);
-    return { open: false, text: `Closed now. Open ${d === addDays(n.date, 1) ? 'tomorrow' : 'again on ' + day(d)} from ${time(hours(d)[0])}` };
+    return { open: false, text: `Closed ${h ? 'now' : 'today'}. Open ${d === addDays(n.date, 1) ? 'tomorrow' : 'again on ' + day(d)} from ${time(hours(d)[0])}` };
   };
 
   // Looking things up.
