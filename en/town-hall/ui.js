@@ -95,7 +95,7 @@ const Art = (() => {
   // The whole sheet with its lettering. Hidden from screen readers: the same words are always beside it.
   const poster = ev => {
     const t = ev.title || 'Your title', size = t.length < 15 ? 19 : t.length < 23 ? 15.5 : t.length < 34 ? 13 : t.length < 52 ? 10 : 8;
-    return html`<div class="poster ink-${ev.inks in Hall.INKS ? ev.inks : 'gold'}" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMax slice" focusable="false">${new Safe((draw[ev.art] || draw.tiles)())}</svg><p class="poster-title${low.has(ev.art) ? ' narrow' : ''}" style="font-size:${size}cqw">${t}</p><p class="poster-date">${ev.date && Hall.isDate(ev.date) ? html`${Hall.DAYS[Hall.dow(ev.date)].slice(0, 3)} ${+ev.date.slice(8)} ${Hall.MONTHS[+ev.date.slice(5, 7) - 1].slice(0, 3)}` : 'Date'}</p></div>`;
+    return html`<div class="poster ink-${ev.inks in Hall.INKS ? ev.inks : 'gold'}" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMax slice" focusable="false">${new Safe((draw[ev.art] || draw.tiles)())}</svg><p class="poster-title${low.has(ev.art) ? ' narrow' : ''}" style="font-size:${size}cqw">${t}</p><p class="poster-date"><span>${ev.date && Hall.isDate(ev.date) ? html`${Hall.DAYS[Hall.dow(ev.date)].slice(0, 3)} ${+ev.date.slice(8)} ${Hall.MONTHS[+ev.date.slice(5, 7) - 1].slice(0, 3)}` : 'Date'}</span><span>${ev.start ? Hall.time(ev.start) : ''}</span></p></div>`;
   };
   return { poster, crop };
 })();

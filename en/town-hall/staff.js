@@ -89,7 +89,7 @@ const pages = {
       const r = await Store.write(d => Hall.saveEvent(d, read(status), now()));
       if (Object.keys(r.errors).length) { if (r.errors.vat || r.errors.code || r.errors.full) $('#priced').hidden = false; return showErrors(form, r.errors); }
       dirty = false;
-      location.href = url('staff-event', { id: r.event.id, saved: id ? 'changes' : status });
+      location.href = url('staff-event', { id: r.event.id, saved: live ? 'changes' : status });
     };
     if ($('#cancel')) $('#cancel').onclick = async () => {
       const t = Hall.sales(await Store.read(), from);
@@ -100,7 +100,7 @@ const pages = {
     };
     preview();
     if (id && param('saved')) {
-      const text = { published: 'Published. Visitors can see it now.', draft: 'Draft saved. Visitors can’t see it.', changes: live ? 'Changes saved. Visitors can see them now.' : 'Draft saved. Visitors can’t see it.', cancelled: 'Event cancelled and refunds made.' }[param('saved')] || 'Saved.';
+      const text = { published: 'Published. Visitors can see it now.', draft: 'Draft saved. Visitors can’t see it.', changes: 'Changes saved. Visitors can see them now.', cancelled: 'Event cancelled and refunds made.' }[param('saved')] || 'Saved.';
       put($('#done'), html`<p>${text} ${ev.status === 'draft' ? '' : html`<a href="${url('event', { id })}">See it on the visitor side</a>`}</p>`);
       $('#done').hidden = false; $('#done').focus();
       history.replaceState(null, '', url('staff-event', { id }));

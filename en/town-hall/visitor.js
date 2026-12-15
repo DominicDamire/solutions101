@@ -17,7 +17,7 @@ const ticketErrors = (form, types, message, more) => {
 };
 
 const pages = {
-  async home() {
+  async index() {
     const draw = async () => {
       const db = await Store.read(), list = coming(db).filter(e => e.status === 'published'), seen = new Set();
       // Four different things, soonest first, so a weekly class doesn't fill the row.
@@ -67,10 +67,11 @@ const pages = {
     };
     const calendar = (list, month, name, s) => {
       const first = month + '-01', start = Hall.addDays(first, -((Hall.dow(first) + 6) % 7)), today = Hall.uk(now()).date, weeks = [];
-      for (let d = start; d.slice(0, 7) <= month; d = Hall.addDays(d, 7)) weeks.push(Array.from({ length: 7 }, (_, i) => Hall.addDays(d, i)));
+      // Weeks that have gone are left out, so this month starts with this week.
+      for (let d = start; d.slice(0, 7) <= month; d = Hall.addDays(d, 7)) if (!month.startsWith(today.slice(0, 7)) || Hall.addDays(d, 6) >= today) weeks.push(Array.from({ length: 7 }, (_, i) => Hall.addDays(d, i)));
       const step = n => { const [y, m] = month.split('-').map(Number); return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7); };
-      const nav = (n, t) => html`<a href="${url('whats-on', { ...s, month: step(n) })}" data-month="${step(n)}">${t}<span class="vh"> month, ${Hall.MONTHS[+step(n).slice(5) - 1]}</span></a>`;
-      return html`<div class="month"><h2 id="month">${name}</h2><p>${nav(-1, 'Previous')} ${nav(1, 'Next')}</p></div>
+      const nav = (n, t) => html`<a href="${url('whats-on', { ...s, month: step(n) })}" data-month="${step(n)}"><span class="vh">${t} month, </span>${Hall.MONTHS[+step(n).slice(5) - 1]}</a>`;
+      return html`<h2 id="month" class="vh">${name}</h2><div class="month">${nav(-1, 'Previous')}${nav(1, 'Next')}</div>
         <table class="cal" aria-labelledby="month"><thead><tr>${[1, 2, 3, 4, 5, 6, 0].map(d => html`<th scope="col"><abbr title="${Hall.DAYS[d]}">${Hall.DAYS[d].slice(0, 3)}</abbr></th>`)}</tr></thead>
         <tbody>${weeks.map(w => html`<tr>${w.map(d => {
         const on = list.filter(e => e.date === d);
@@ -230,7 +231,7 @@ const pages = {
     };
     const show = first => {
       let step = location.hash.slice(1) || 'tickets', bad = '';
-      if (!(step in steps)) return; // a link to a field or to the main content
+      if (!(step in steps)) { if (!first) return; step = 'tickets'; } // the skip link also changes the address
       if (step !== 'tickets' && (bad = check(draft.qty))) step = 'tickets';
       if (step === 'check' && (!draft.name.trim() || !Hall.isEmail(draft.email.trim()))) step = 'details';
       steps[step](parties(draft.qty) ? bad : '');
