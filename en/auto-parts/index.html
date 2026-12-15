@@ -2245,7 +2245,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
             <div>
               <span style="display:block;font:700 10.5px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6b6b75;margin-bottom:6px">Vehicle identification number (VIN)</span>
               <div style="position:relative">
-                <input value="{{ vin }}" onChange="{{ onVin }}" placeholder="WBA3A5C55CF256987" maxLength="17" style="width:100%;height:52px;padding:0 92px 0 14px;border:1px solid #E4E4E8;border-radius:2px;font:500 17px 'JetBrains Mono',monospace;white-space:nowrap;letter-spacing:.12em;text-transform:uppercase;color:#141414">
+                <input value="{{ vin }}" onChange="{{ onVin }}" placeholder="WBA3A5C55CF256987" maxLength="17" style="width:100%;height:52px;padding:0 78px 0 14px;border:1px solid #E4E4E8;border-radius:2px;font:500 17px 'JetBrains Mono',monospace;white-space:nowrap;letter-spacing:clamp(0px,calc((100vw - 353px) / 17),.12em);text-transform:uppercase;color:#141414">
                 <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font:500 13px 'JetBrains Mono',monospace;white-space:nowrap;color:{{ vinCountColor }}">{{ vinCount }} / 17</span>
               </div>
               <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:9px">
@@ -2534,9 +2534,6 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
               <div onClick="{{ p.open }}" style="cursor:pointer;position:relative;background:#F4F4F6;border-bottom:1px solid #E4E4E8;height:158px;display:grid;place-items:center">
                 {{ p.photo }}<sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="58" height="58" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ p.icon }}"></path></svg></sc-if>
                 <span style="position:absolute;left:0;top:0;background:#141414;color:#fff;font:700 9px 'Manrope',sans-serif;letter-spacing:.1em;padding:5px 7px;text-transform:uppercase">{{ p.catName }}</span>
-                <label style="position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:5px;background:#fff;border:1px solid #E4E4E8;padding:4px 7px;cursor:pointer;font:600 10.5px 'Manrope',sans-serif;color:#6b6b75">
-                  <input type="checkbox" checked="{{ p.cmp }}" onChange="{{ p.toggleCmp }}" style="width:13px;height:13px;accent-color:#E01F26;cursor:pointer">Compare
-                </label>
               </div>
               <div style="padding:12px 13px 14px;display:flex;flex-direction:column;gap:7px;flex:1">
                 <div style="display:flex;justify-content:space-between;gap:8px"><span style="font:700 11px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8b8b95">{{ p.brand }}</span><span style="font:700 10px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9a9aa4">{{ p.orig }}</span></div>
@@ -2607,7 +2604,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
       </div>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px">
         <sc-for list="{{ pr.thumbs }}" as="t" hint-placeholder-count="4">
-          <div style="border:1px solid {{ t.bd }};background:#F4F4F6;aspect-ratio:1;display:grid;place-items:center;cursor:pointer">{{ t.photo }}<sc-if value="{{ t.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ t.icon }}"></path></svg></sc-if></div>
+          <div style="border:1px solid {{ t.bd }};background:#F4F4F6;aspect-ratio:1;display:grid;place-items:center">{{ t.photo }}<sc-if value="{{ t.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ t.icon }}"></path></svg></sc-if></div>
         </sc-for>
       </div>
     </div>
@@ -2862,45 +2859,6 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
 </div>
 </sc-if>
 
-<sc-if value="{{ isGarage }}" hint-placeholder-val="{{ false }}">
-<div style="max-width:1320px;margin:0 auto;padding:26px 20px 60px">
-  <div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Manrope',sans-serif;color:#8b8b95;margin-bottom:16px">
-    <span onClick="{{ goHome }}" style="cursor:pointer;color:#6b6b75">Home</span><span>/</span><span style="color:#141414;font-weight:700">My garage</span>
-  </div>
-  <h1 style="font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(28px,4vw,44px);text-transform:uppercase;margin:0 0 12px;border-bottom:3px solid #141414;padding-bottom:12px">My garage</h1>
-
-  <sc-if value="{{ garageEmpty }}" hint-placeholder-val="{{ true }}">
-    <div style="border:1px solid #E4E4E8;background:#fff;padding:56px 24px;text-align:center;margin-top:24px">
-      <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#c9c9d0" stroke-width="1.3" style="margin-bottom:14px"><path d="M3 16l2-6h14l2 6zM6 16v3M18 16v3M8 10l1-4h6l1 4"></path></svg>
-      <div style="font-family:'Oswald',sans-serif;font-size:24px;text-transform:uppercase;margin-bottom:8px">Your garage is empty</div>
-      <div style="font:500 14px/1.6 'Manrope',sans-serif;color:#6b6b75;max-width:440px;margin:0 auto 18px">Add your car and we’ll mark the parts that fit it.</div>
-      <button onClick="{{ goHomeSearch }}" style="height:48px;padding:0 26px;background:#E01F26;color:#fff;border:none;cursor:pointer;font:700 12.5px 'Manrope',sans-serif;letter-spacing:.11em;text-transform:uppercase" style-hover="background:#B3161C">Add a car</button>
-    </div>
-  </sc-if>
-
-  <sc-for list="{{ garageCars }}" as="g" hint-placeholder-count="0">
-    <div style="border:1px solid #E4E4E8;border-top:4px solid #E01F26;background:#fff;padding:24px;margin-top:24px;display:flex;gap:26px;flex-wrap:wrap;align-items:center">
-      <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#E01F26" stroke-width="1.3" style="flex:none"><path d="M3 16l2-6h14l2 6zM6 16v3M18 16v3M8 10l1-4h6l1 4"></path></svg>
-      <div style="flex:1 1 260px">
-        <div style="font-family:'Oswald',sans-serif;font-size:28px;text-transform:uppercase;line-height:1.1">{{ g.brand }} {{ g.model }}</div>
-        <div style="display:flex;gap:22px;flex-wrap:wrap;margin-top:12px">
-          <div><div style="font:600 10.5px 'Manrope',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#8b8b95">Year</div><div style="font:700 14px 'JetBrains Mono',monospace;margin-top:3px;white-space:nowrap">{{ g.year }}</div></div>
-          <div><div style="font:600 10.5px 'Manrope',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#8b8b95">Engine</div><div style="font:700 14px 'Manrope',sans-serif;margin-top:3px">{{ g.engine }}</div></div>
-        </div>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button onClick="{{ g.openParts }}" style="height:46px;padding:0 20px;background:#E01F26;color:#fff;border:none;cursor:pointer;font:700 12px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap" style-hover="background:#B3161C">Parts for this car</button>
-        <button onClick="{{ resetCar }}" style="height:46px;padding:0 20px;background:#fff;border:1px solid #141414;color:#141414;cursor:pointer;font:700 12px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap" style-hover="background:#141414;color:#fff">Change car</button>
-      </div>
-    </div>
-    <div style="margin-top:14px;background:#F4F4F6;border-left:4px solid #1E9E5A;padding:16px 18px">
-      <div style="font:800 13.5px 'Manrope',sans-serif;margin-bottom:5px">We check the fit for you</div>
-      <div style="font:500 13px/1.55 'Manrope',sans-serif;color:#4a4a54">Parts that fit have a green “Fits your car” mark in the catalogue. On the part page, your car is highlighted in the fitment table.</div>
-    </div>
-  </sc-for>
-</div>
-</sc-if>
-
 <sc-if value="{{ isCart }}" hint-placeholder-val="{{ false }}">
 <div style="max-width:1320px;margin:0 auto;padding:26px 20px 60px">
   <div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Manrope',sans-serif;color:#8b8b95;margin-bottom:16px">
@@ -2984,7 +2942,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
             <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span style="font:500 13.5px 'Manrope',sans-serif;color:#6b6b75">Delivery</span><span style="font:700 13.5px 'Manrope',sans-serif;white-space:nowrap">{{ cartDeliveryFmt }}</span></div>
             <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:700 12px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase">Total inc. VAT</span><span style="font-family:'Oswald',sans-serif;font-size:30px;white-space:nowrap">{{ cartTotalFmt }}</span></div>
           </div>
-          <button onClick="{{ submitOrder }}" disabled="{{ cartEmpty }}" style="min-height:54px;padding:10px;background:{{ orderBg }};color:#fff;border:none;cursor:pointer;font:800 13.5px 'Manrope',sans-serif;letter-spacing:.11em;text-transform:uppercase" style-hover="background:#B3161C">Place order</button>
+          <button onClick="{{ submitOrder }}" disabled="{{ orderBlocked }}" style="min-height:54px;padding:10px;background:{{ orderBg }};color:#fff;border:none;cursor:pointer;font:800 13.5px 'Manrope',sans-serif;letter-spacing:.11em;text-transform:uppercase" style-hover="background:#B3161C">Place order</button>
           <div style="font:500 12px/1.55 'Manrope',sans-serif;color:#8b8b95">Add your name and phone number to place the order. Nothing to pay now: we’ll call first to check the part numbers and take payment.</div>
         </div>
       </aside>
@@ -3188,7 +3146,7 @@ class Component extends DCLogic {
     cat:'tormoz', catQ:'', catFocus:false, sort:'pop', view:'grid', limit:12,
     fBrands:[], fAvail:[], fSide:[], fType:[], fWarr:[], fOrig:[],
     pMin:0, pMax:PMAX,
-    productId:'p1', qty:1, cmp:[]
+    productId:'p1', qty:1
   };
 
   // ——— navigation
@@ -3259,8 +3217,6 @@ class Component extends DCLogic {
       inStock:p.qty>0, onOrder:p.qty===0,
       stockLabel: p.qty>0 ? (p.qty+' in stock') : ('To order: '+p.days+'–'+(p.days+1)+' days'),
       fitsCar:this.fitsCar(p),
-      cmp:this.state.cmp.indexOf(p.id)>=0,
-      toggleCmp:function(){ self.toggle('cmp',p.id); },
       open:function(){ self.openProduct(p.id); },
       add:function(e){ if(e&&e.stopPropagation) e.stopPropagation(); self.add(p.id,1); }
     };
@@ -3420,9 +3376,8 @@ class Component extends DCLogic {
       goDelivery:function(){ self.go('delivery'); },
       goContacts:function(){ self.go('contacts'); },
       goCart:function(){ self.setState({screen:'cart',ordered:false}); if(typeof window!=='undefined') window.scrollTo(0,0); },
-      goGarage:function(){ self.go('garage'); },
       isHome:s.screen==='home', isCatalog:s.screen==='catalog', isProduct:s.screen==='product',
-      isDelivery:s.screen==='delivery', isContacts:s.screen==='contacts', isCart:s.screen==='cart', isGarage:s.screen==='garage',
+      isDelivery:s.screen==='delivery', isContacts:s.screen==='contacts', isCart:s.screen==='cart',
       navCatalogBd:s.screen==='catalog'?'#E01F26':'transparent',
       navDeliveryBd:s.screen==='delivery'?'#E01F26':'transparent',
       navContactsBd:s.screen==='contacts'?'#E01F26':'transparent',
@@ -3453,6 +3408,7 @@ class Component extends DCLogic {
       pickupBg:s.orderWay==='pickup'?'#141414':'#fff', pickupFg:s.orderWay==='pickup'?'#fff':'#141414',
       deliveryBg:s.orderWay==='standard'?'#141414':'#fff', deliveryFg:s.orderWay==='standard'?'#fff':'#141414',
       nextDayBg:s.orderWay==='nextday'?'#141414':'#fff', nextDayFg:s.orderWay==='nextday'?'#fff':'#141414',
+      orderBlocked:!(s.items.length>0 && s.orderName.trim().length>1 && s.orderPhone.replace(/\D/g,'').length>=10),
       canOrder:s.items.length>0 && s.orderName.trim().length>1 && s.orderPhone.replace(/\D/g,'').length>=10,
       orderBg:(s.items.length>0 && s.orderName.trim().length>1 && s.orderPhone.replace(/\D/g,'').length>=10)?'#E01F26':'#c9c9d0',
       ordered:s.ordered,
@@ -3594,10 +3550,7 @@ class Component extends DCLogic {
       incQty:function(){ self.setState(function(st){ return {qty:Math.min(99,st.qty+1)}; }); },
       decQty:function(){ self.setState(function(st){ return {qty:Math.max(1,st.qty-1)}; }); },
       addCurrent:function(){ self.add(p.id,s.qty); },
-      buyNow:function(){ self.add(p.id,s.qty); self.setState({ordered:false}); self.go('cart'); },
-      garageCars:s.car ? [{label:this.carLabelOf(s.car),brand:s.car.brand,model:s.car.model,year:s.car.year,engine:s.car.engine,
-        openParts:function(){ self.openCat('rashod'); }}] : [],
-      garageEmpty:!s.car
+      buyNow:function(){ self.add(p.id,s.qty); self.setState({ordered:false}); self.go('cart'); }
     };
   }
 }
