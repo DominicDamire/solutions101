@@ -112,6 +112,8 @@ header .sep{width:1px;height:24px;background:var(--border)}
 .wrap{padding:32px 24px 56px;max-width:1600px;width:100%}
 h1{font-size:28px;font-weight:600;letter-spacing:-.02em;margin:0 0 6px}
 h1+.sub{color:var(--mut);margin:0 0 32px;font-size:15px}
+.linkline{color:var(--mut);margin:0 0 20px;font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
+.herohead+.linkline{margin:6px 0 -8px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;
   border:1px solid var(--border);background:var(--card);color:var(--ink);font:500 14px/1.2 inherit;
   cursor:pointer;text-decoration:none;white-space:nowrap}
@@ -573,7 +575,8 @@ const round4=x=>Math.round((x+Number.EPSILON)*10000)/10000;
 function todayISO(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
 function nowStamp(){const d=new Date(),p=n=>String(n).padStart(2,"0");
   return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`}
-// invented ledger export: 48 customers, balances on nominal codes 1100 / 2110 / 2100
+// invented ledger export: 48 customers, today's balances on nominal codes 1100 / 2110 / 2100.
+// cur marks the few companies that trade abroad; everyone else is in pounds
 const CUSTOMERS=[
  {name:"Exampleton Borough Council",bin:"DEMO-1001",acc_1100_dt:18640.50},
  {name:"Samplebury Parish Council",bin:"DEMO-1002",acc_1100_dt:2252.20},
@@ -605,15 +608,15 @@ const CUSTOMERS=[
  {name:"Testerly Storage Ltd",bin:"DEMO-1028",acc_2110_kt:1344.68},
  {name:"Nowhereby Academy Trust",bin:"DEMO-1029",acc_2110_kt:6505.58},
  {name:"Fictonshire Freight Ltd",bin:"DEMO-1030",acc_2110_kt:709.72},
- {name:"Placeholder Cargo Ltd",bin:"DEMO-1031",acc_2110_kt:618.77},
+ {name:"Placeholder Cargo BV",bin:"DEMO-1031",cur:"EUR",acc_2110_kt:618.77},
  {name:"T. Ester Flooring",bin:"DEMO-1032",acc_2110_kt:346.42},
  {name:"Ms P. Holder",bin:"DEMO-1033",acc_2110_kt:612.81},
  {name:"Samplebury Rowing Club",bin:"DEMO-1034",acc_2110_kt:803.66},
  {name:"Exampleton Builders Ltd",bin:"DEMO-1035",acc_1100_dt:5952.50,acc_2110_kt:2401.52},
  {name:"Demoham Shopfitters Ltd",bin:"DEMO-1036",acc_1100_dt:5127.60,acc_2110_kt:2389.72},
- {name:"Imagineford Systems Ltd",bin:"DEMO-1037",acc_1100_dt:6190.26,acc_2110_kt:4896.32},
+ {name:"Imagineford Systems Inc.",bin:"DEMO-1037",cur:"USD",acc_1100_dt:6190.26,acc_2110_kt:4896.32},
  {name:"N. O. Body Decorating",bin:"DEMO-1038",acc_1100_dt:3540.22,acc_2110_kt:2637.83},
- {name:"Makebelieve Hotels Ltd",bin:"DEMO-1039",acc_1100_dt:17169.82,acc_2110_kt:18690.25},
+ {name:"Makebelieve Hotels AG",bin:"DEMO-1039",cur:"CHF",acc_1100_dt:17169.82,acc_2110_kt:18690.25},
  {name:"Fictonshire Energy Ltd",bin:"DEMO-1040",acc_1100_dt:13940.34,acc_2110_kt:16167.79},
  {name:"Pretendle Properties Ltd",bin:"DEMO-1041",acc_1100_dt:926.99,acc_2110_kt:926.99},
  {name:"R. Andom Repairs",bin:"DEMO-1042",acc_1100_dt:384.74,acc_2110_kt:384.74},
@@ -627,12 +630,12 @@ const CUSTOMERS=[
 // suppliers: balances on nominal codes 2100 / 1103
 const SUPPLIERS=[
  {name:"Exampleton Cement Supplies Ltd",bin:"DEMO-2001",acc_2100_kt:22258.73,acc_1103_dt:5871.35},
- {name:"Demoham Metals Ltd",bin:"DEMO-2002",acc_2100_kt:19332.47},
- {name:"Samplebury Timber Ltd",bin:"DEMO-2003",acc_2100_kt:11070.15,acc_1103_dt:2475.08},
+ {name:"Demoham Metals GmbH",bin:"DEMO-2002",cur:"EUR",acc_2100_kt:19332.47},
+ {name:"Samplebury Timber Imports Ltd",bin:"DEMO-2003",cur:"EUR",acc_2100_kt:11070.15,acc_1103_dt:2475.08},
  {name:"Fictonshire Haulage Ltd",bin:"DEMO-2004",acc_1103_dt:7299.49},
  {name:"Testerly Plant Hire Ltd",bin:"DEMO-2005",acc_2100_kt:6195.33,acc_1103_dt:8947.99},
  {name:"D. Emo Plumbing",bin:"DEMO-2006",acc_2100_kt:3600.31},
- {name:"Pretendle Electrical Wholesale Ltd",bin:"DEMO-2007",acc_1103_dt:3502.52},
+ {name:"Pretendle Electrical Imports Ltd",bin:"DEMO-2007",cur:"USD",acc_1103_dt:3502.52},
  {name:"Nowhereby Fixings Ltd",bin:"DEMO-2008",acc_2100_kt:8188.36,acc_1103_dt:1608.75}
 ];
 const ORGS=[
@@ -640,7 +643,7 @@ const ORGS=[
  {id:"org-dev",name:"Madeupton Maintenance Ltd",bin:"DEMO-0002"},
  {id:"org-eng",name:"Madeupton Electrical Ltd",bin:"DEMO-0003"},
 ];
-const RATES={USD:0.75,EUR:0.86,CHF:0.92};   // demo rates: pounds per unit, not market data
+const RATES={USD:0.75,EUR:0.86,CHF:0.92};   // fixed demo rates: pounds per unit, not market data
 const ACCOUNT_DEF={"1100":["asset","acc_1100_dt"],"2110":["liability","acc_2110_kt"],
   "2100":["liability","acc_2100_kt"],"1103":["asset","acc_1103_dt"]};
 const DEBT_SIDE_ACCOUNTS=new Set(["1100","2100"]);
@@ -650,35 +653,22 @@ function hash32(str){
   for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)}
   return h>>>0;
 }
-function scale(date,account){
-  // past balances shrink steadily, each nominal code with its own small wobble; today and later = 1.0
-  if(date>=TODAY) return 1.0;
-  const days=Math.round((Date.parse(TODAY+"T00:00:00Z")-Date.parse(date+"T00:00:00Z"))/86400000);
-  const base=Math.max(0.3,1.0-days*0.0009);
-  const factor=0.98+(hash32("scale|"+account+"|"+date)%41)/1000;
-  return round4(base*factor);
-}
-function rateOf(currency,date){
-  if(currency==="GBP") return 1.0;
-  const base=RATES[currency];
-  return round4(base*(1+((hash32("rate|"+currency+"|"+date)%61)-30)/1000));
-}
+const addDays=(iso,n)=>new Date(Date.parse(iso+"T00:00:00Z")+n*86400000).toISOString().slice(0,10);
+const daysBetween=(a,b)=>Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/86400000);
+const HIST_WEEKS=104, LEDGER_FROM=addDays(TODAY,-HIST_WEEKS*7);
 function orgOf(bin_){
   const r=hash32("org|"+bin_)%10;
   return r<7?ORGS[0].id:r<9?ORGS[1].id:ORGS[2].id;
 }
 function contractsOf(cp,hasDebt,hasAdvance){
-  const seed=hash32("ctr|"+cp.bin);
-  let n=1+seed%3;
+  let n=1+hash32("ctr|"+cp.bin)%3;
   if(hasDebt&&hasAdvance) n=Math.max(n,2);
-  const curs=["GBP","GBP","GBP","GBP","USD","EUR","CHF"];
+  const signed=+LEDGER_FROM.slice(0,4)-1;   // contracts are older than any document in the ledger
   const out=[];
   for(let i=0;i<n;i++){
     const s=hash32("ctr|"+cp.bin+"|"+i);
-    const cur=i?curs[s%7]:"GBP";
     out.push({id:`dg-${cp.bin}-${i+1}`,
-      name:`Contract C-${s%400+100}, ${String(s%28+1).padStart(2,"0")}/${String(s%12+1).padStart(2,"0")}/${2023+s%3}`,
-      currency:cur});
+      name:`Contract C-${s%400+100}, ${String(s%28+1).padStart(2,"0")}/${String(s%12+1).padStart(2,"0")}/${signed-s%3}`});
   }
   return out;
 }
@@ -692,55 +682,75 @@ function splitAmount(amount,k,seed){
   parts.push(left);
   return parts;
 }
-function documentsFor(cp,account,contract,amount,date){
-  const seed=hash32(`doc|${cp.bin}|${account}|${contract.id}`);
-  const n=1+seed%3;
-  const parts=splitAmount(amount,n,seed);
-  const base=Date.parse(date+"T00:00:00Z");
-  const debt=DEBT_SIDE_ACCOUNTS.has(account);
-  const out=[];
-  for(let i=0;i<parts.length;i++){
+// Documents for one contract: those open today, and before each of them the ones that have since been
+// paid or matched. A document counts on a date if it is dated by then and not cleared by then.
+function documentsFor(cp,account,contract,amount){
+  const key=`${cp.bin}|${account}|${contract.id}`, seed=hash32("doc|"+key), out=[];
+  splitAmount(amount,1+seed%3,seed).forEach((part,i)=>{
     // about half the documents are under 30 days old, with a thin tail past 90
     const r=(seed>>>(8*i))%100, j=(seed>>>(4*i+3))%28;
     const age=r<50?3+j:r<75?31+j:r<90?61+j:95+3*j;
-    const no=seed%9000+1000+i;
-    out.push({id:`doc-${cp.bin}-${account}-${contract.id}-${i+1}`,
-      name:!debt?`BACS payment BP-${no}`:parts[i]<0?`Credit note CN-${no}`:`Invoice INV-${no}`,
-      date:new Date(base-age*86400000).toISOString().slice(0,10),
-      amount:parts[i]});
-  }
+    let date=addDays(TODAY,-age);
+    out.push({date,amount:part,cleared:null});
+    if(part<0) return;   // a credit note is a one-off
+    for(let k=1;date>LEDGER_FROM;k++){
+      const s=hash32(`past|${k}|${key}|${i}`), u=s%100, v=(s>>>8)%28;
+      const cleared=date;   // paid the day the next one is raised, so nothing is missed or counted twice
+      date=addDays(cleared,-(u<45?25+v:u<85?52+v:100+2*v));
+      const growth=Math.max(0.3,1-daysBetween(date,TODAY)*0.0009);   // the business was smaller then
+      out.push({date,amount:round2(part*growth*(0.93+(s>>>20)%15/100)),cleared});
+    }
+  });
   return out;
 }
-function balances(accounts,date,withDocs,orgsFilter){
+// The one ledger, written once per visit. Every screen, statement and export reads it through balances().
+function buildLedger(){
   const rows=[];
   for(const cp of CUSTOMERS.concat(SUPPLIERS)){
-    const org=orgOf(cp.bin);
-    if(orgsFilter&&orgsFilter.length&&!orgsFilter.includes(org)) continue;
-    const amounts={};
-    for(const a of accounts) amounts[a]=round2((cp[ACCOUNT_DEF[a][1]]||0)*scale(date,a));
-    const hasDebt=accounts.some(a=>DEBT_SIDE_ACCOUNTS.has(a)&&amounts[a]);
-    const hasAdv=accounts.some(a=>ADVANCE_SIDE_ACCOUNTS.has(a)&&amounts[a]);
-    const ctrs=contractsOf(cp,hasDebt,hasAdv);
-    for(const acc of accounts){
-      const amount=amounts[acc]||0;
-      if(!amount) continue;
-      const kind=ACCOUNT_DEF[acc][0];
-      const picked=(DEBT_SIDE_ACCOUNTS.has(acc)&&ctrs.length>1)?ctrs.slice(0,-1):[ctrs[ctrs.length-1]];
-      const splitSeed=hash32(`spl|${cp.bin}|${acc}`);
-      const parts=splitAmount(amount,picked.length,splitSeed);
-      picked.forEach((ctr,idx)=>{
-        const part=parts[idx], cur=ctr.currency, r=rateOf(cur,date);
-        const row={org,counterparty:{id:`cp-${cp.bin}`,name:cp.name,bin:cp.bin},
-          contract:{id:ctr.id,name:ctr.name},account:acc,account_kind:kind,currency:cur,
-          dt:kind==="asset"?part:0, kt:kind==="liability"?part:0};
-        if(cur!=="GBP"){
-          const cval=round2(part/r);
-          row.dt_cur=kind==="asset"?cval:0; row.kt_cur=kind==="liability"?cval:0; row.rate=r;
-        }
-        if(withDocs) row.documents=documentsFor(cp,acc,ctr,part,date);
-        rows.push(row);
+    const accounts=Object.keys(ACCOUNT_DEF).filter(a=>cp[ACCOUNT_DEF[a][1]]);
+    const ctrs=contractsOf(cp,accounts.some(a=>DEBT_SIDE_ACCOUNTS.has(a)),
+      accounts.some(a=>ADVANCE_SIDE_ACCOUNTS.has(a)));
+    const currency=cp.cur||"GBP", rate=RATES[currency];
+    for(const account of accounts){
+      const picked=(DEBT_SIDE_ACCOUNTS.has(account)&&ctrs.length>1)?ctrs.slice(0,-1):[ctrs[ctrs.length-1]];
+      const parts=splitAmount(cp[ACCOUNT_DEF[account][1]],picked.length,hash32(`spl|${cp.bin}|${account}`));
+      picked.forEach((contract,i)=>{
+        const documents=documentsFor(cp,account,contract,parts[i]);
+        if(rate) documents.forEach(doc=>{doc.amount_cur=round2(doc.amount/rate)});
+        rows.push({org:orgOf(cp.bin),counterparty:{id:`cp-${cp.bin}`,name:cp.name,bin:cp.bin},
+          contract,account,account_kind:ACCOUNT_DEF[account][0],currency,rate,documents});
       });
     }
+  }
+  // document numbers run in date order, one sequence for each kind of document
+  const next={};
+  rows.flatMap(row=>row.documents.map(doc=>({doc,account:row.account})))
+    .sort((a,b)=>a.doc.date<b.doc.date?-1:a.doc.date>b.doc.date?1:0)
+    .forEach(({doc,account})=>{
+      const kind=ADVANCE_SIDE_ACCOUNTS.has(account)?"BACS payment BP":doc.amount<0?"Credit note CN"
+        :account==="2100"?"Purchase invoice PI":"Invoice INV";
+      next[kind]=(next[kind]||1000)+1;
+      doc.name=`${kind}-${next[kind]}`;
+    });
+  return rows;
+}
+const LEDGER=buildLedger();
+function balances(accounts,date,withDocs,orgsFilter){
+  const rows=[], sum=(docs,k)=>round2(docs.reduce((s,d)=>s+d[k],0));
+  for(const entry of LEDGER){
+    if(!accounts.includes(entry.account)) continue;
+    if(orgsFilter&&orgsFilter.length&&!orgsFilter.includes(entry.org)) continue;
+    const documents=entry.documents.filter(d=>d.date<=date&&!(d.cleared&&d.cleared<=date));
+    if(!documents.length) continue;
+    const asset=entry.account_kind==="asset", amount=sum(documents,"amount");
+    const row={...entry,dt:asset?amount:0,kt:asset?0:amount};
+    delete row.documents;
+    if(entry.rate){
+      const cval=sum(documents,"amount_cur");
+      row.dt_cur=asset?cval:0; row.kt_cur=asset?0:cval;
+    }
+    if(withDocs) row.documents=documents;
+    rows.push(row);
   }
   return rows;
 }
@@ -811,14 +821,14 @@ function defaultRules(){
     {id:5,rule_set:"suppliers",account:"1103",sign:-1,side:"advance",enabled:1,analytics:"document"},
   ];
 }
-let RULES=[], nextRuleId=6, histCache=null;
+let RULES=[], nextRuleId=6, histCache={};
 function loadRules(){
   try{const raw=JSON.parse(localStorage.getItem(LS_RULES)||"null");
     RULES=(Array.isArray(raw)&&raw.length)?raw:defaultRules();
   }catch(e){RULES=defaultRules()}
   nextRuleId=1+Math.max(0,...RULES.map(r=>r.id));
 }
-function saveRules(){localStorage.setItem(LS_RULES,JSON.stringify(RULES));histCache=null}
+function saveRules(){localStorage.setItem(LS_RULES,JSON.stringify(RULES));histCache={}}
 function ruleTuples(ruleSet){
   return RULES.filter(r=>r.rule_set===ruleSet&&r.enabled)
     .map(r=>({account:r.account,sign:r.sign,side:r.side,analytics:r.analytics||"document"}));
@@ -838,25 +848,25 @@ function validateRuleFields(b){
   return {account,rule_set:b.rule_set,sign,side:b.side,analytics,enabled:b.enabled?1:0};
 }
 let lastSyncAt=nowStamp();
+const asAt=()=>state.date||TODAY;
 function buildReport(ruleSet,date,q,hideZero,onlyDebtors,org){
-  const d=date||todayISO();
+  const d=date||TODAY;
   const accounts=allAccounts();
   const rows=balances(accounts,d,true,org?[org]:null);
   const rls=ruleTuples(ruleSet);
   let result=calcCalculate(rows,rls,POSITIVE_MEANS[ruleSet]||"owes_us");
   const total=result.length;
   if(q){const qq=q.toLowerCase();
-    result=result.filter(r=>r.counterparty.name.toLowerCase().includes(qq)||r.counterparty.bin.includes(qq));}
+    result=result.filter(r=>r.counterparty.name.toLowerCase().includes(qq)||r.counterparty.bin.toLowerCase().includes(qq));}
   if(hideZero) result=result.filter(r=>r.net!==0);
   if(onlyDebtors) result=result.filter(r=>r.status==="owes_us");
   return {as_of:lastSyncAt, report_date:d, source:"demo", org:org||null, orgs:ORGS,
     total, direction:ruleSet, rows:result, totals:calcTotals(result)};
 }
 function buildAging(ruleSet,date){
-  const d=date||todayISO();
+  const d=date||TODAY;
   const rows=balances(allAccounts(),d,true,null);
   const debtAccounts=new Set(RULES.filter(r=>r.rule_set===ruleSet&&r.enabled&&r.side==="debt").map(r=>r.account));
-  const todayMs=Date.parse(d+"T00:00:00Z");
   const buckets=["0-30","31-60","61-90","90+"];
   const out={};
   for(const row of rows){
@@ -865,7 +875,7 @@ function buildAging(ruleSet,date){
     let agg=out[cp.id];
     if(!agg){agg={counterparty:cp};buckets.forEach(b=>agg[b]=0);agg.total=0;out[cp.id]=agg}
     for(const doc of (row.documents||[])){
-      const age=Math.round((todayMs-Date.parse(doc.date+"T00:00:00Z"))/86400000);
+      const age=daysBetween(doc.date,d);
       const b=age<=30?"0-30":age<=60?"31-60":age<=90?"61-90":"90+";
       agg[b]=round2(agg[b]+doc.amount); agg.total=round2(agg.total+doc.amount);
     }
@@ -876,39 +886,61 @@ function buildAging(ruleSet,date){
   tot.overdue=round2(result.reduce((s,r)=>s+r["31-60"]+r["61-90"]+r["90+"],0));
   return {report_date:d, rows:result, totals:tot, overdue_days:OVERDUE_DAYS};
 }
-const HIST_WEEKS=104;
-function buildHistory(){
-  const points=[]; const today=new Date(todayISO()+"T00:00:00Z");
-  for(let w=HIST_WEEKS;w>=0;w--){
-    const dt=new Date(today.getTime()-w*7*86400000);
-    const date=dt.toISOString().slice(0,10);
-    const rows=balances(allAccounts(),date,false,null);
-    // contra rows are left out here: they move money between the two ledgers and would count it twice
-    const own=set=>ruleTuples(set).filter(r=>r.side!=="offset");
-    const cust=calcTotals(calcCalculate(rows,own("customers"),"owes_us"));
-    const supp=calcTotals(calcCalculate(rows,own("suppliers"),"we_owe"));
-    // both ledgers: a supplier we have overpaid owes us, a customer in credit is owed by us
-    points.push({date, owed_to_us:round2(cust.owed_to_us+supp.owed_to_us), we_owe:round2(cust.we_owe+supp.we_owe),
-      net:round2(cust.net+supp.net), customers:cust, suppliers:supp});
-  }
-  return points;
+function snapshot(date){
+  const rows=balances(allAccounts(),date,false,null);
+  // contra rows are left out here: they move money between the two ledgers and would count it twice
+  const own=set=>ruleTuples(set).filter(r=>r.side!=="offset");
+  const cust=calcTotals(calcCalculate(rows,own("customers"),"owes_us"));
+  const supp=calcTotals(calcCalculate(rows,own("suppliers"),"we_owe"));
+  // both ledgers: a supplier we have overpaid owes us, a customer in credit is owed by us
+  return {date, owed_to_us:round2(cust.owed_to_us+supp.owed_to_us), we_owe:round2(cust.we_owe+supp.we_owe),
+    net:round2(cust.net+supp.net), customers:cust, suppliers:supp};
 }
-function getHistory(){if(!histCache) histCache=buildHistory(); return histCache}
+function getHistory(){
+  const d=asAt();
+  if(histCache.date!==d){
+    const points=[];
+    for(let day=d;day>=LEDGER_FROM;day=addDays(day,-7)) points.unshift(snapshot(day));
+    histCache={date:d,points};
+  }
+  return histCache.points;
+}
+// One visible line that ties the totals on the dashboard, the reports and aged debt together.
+// Always the whole ledger on the chosen date, whatever the search and filters say.
+function linkLine(where,set){
+  const p=snapshot(asAt());
+  if(where==="dashboard"){
+    const contra=RULES.some(r=>r.enabled&&r.side==="offset")?", before contra":"";
+    return `${gbp(p.owed_to_us)} owed to us = customers ${gbp(p.customers.owed_to_us)} + suppliers we have overpaid ${gbp(p.suppliers.owed_to_us)}.
+      ${gbp(p.we_owe)} we owe = suppliers ${gbp(p.suppliers.we_owe)} + customers in credit ${gbp(p.customers.we_owe)}${contra}.`;
+  }
+  const cust=set==="customers", main=cust?"owed_to_us":"we_owe", other=cust?"we_owe":"owed_to_us";
+  const rep=buildReport(set,asAt(),"",false,false,null), t=rep.totals, part={debt:0,advance:0,offset:0};
+  rep.rows.forEach(r=>r.detail.forEach(d=>{part[d.side]+=d.sign*d.folded}));
+  const term=(v,label)=>round2(v)?` ${v<0?"−":"+"} ${gbp(Math.abs(round2(v)))} ${label}`:"";
+  const sum=`All ${set}: ${gbp(round2(part.debt))} unpaid${where==="aging"?"":" (Aged debt)"}`+
+    term(part.advance,"on account")+term(part.offset,"contra")+
+    term(t[other],cust?"owed to customers in credit":"due from suppliers we have overpaid")+
+    ` = ${gbp(t[main])} ${cust?"owed to us":"we owe"}`;
+  if(where==="aging") return `${sum} (${cust?"Customers":"Suppliers"}).`;
+  const add=cust?p.suppliers.owed_to_us:p.customers.we_owe, contra=p[set][main]-t[main];
+  return `${sum}. Plus ${gbp(add)} ${cust?"from suppliers we have overpaid":"owed to customers in credit"}${
+    term(contra,"contra put back")} = ${gbp(p[main])} on the Dashboard.`;
+}
 function buildCalendar(){
-  const d=todayISO();
+  const d=asAt();
   const rows=balances(allAccounts(),d,true,null);
-  const todayMs=Date.parse(d+"T00:00:00Z");
   const items=[];
   for(const [ruleSet,direction] of [["customers","in"],["suppliers","out"]]){
     const debtAccounts=new Set(RULES.filter(r=>r.rule_set===ruleSet&&r.enabled&&r.side==="debt").map(r=>r.account));
     for(const row of rows){
       if(!debtAccounts.has(row.account)) continue;
       for(const doc of (row.documents||[])){
-        const dueMs=Date.parse(doc.date+"T00:00:00Z")+PAY_TERM_DAYS*86400000;
+        const due=addDays(doc.date,PAY_TERM_DAYS);
         const dDir=doc.amount>=0?direction:(direction==="in"?"out":"in");
-        items.push({due:new Date(dueMs).toISOString().slice(0,10), direction:dDir, set:ruleSet,
+        items.push({due, direction:dDir, set:ruleSet,
           counterparty:row.counterparty.name, doc:doc.name, doc_date:doc.date,
-          amount:Math.abs(doc.amount), overdue_days:Math.max(0,Math.round((todayMs-dueMs)/86400000))});
+          amount:Math.abs(doc.amount), overdue_days:Math.max(0,daysBetween(due,d))});
       }
     }
   }
@@ -918,9 +950,9 @@ function buildCalendar(){
 function buildNotifications(){
   const notesOut=[];
   for(const [ruleSet,word,need] of [["customers","owed to us","owes_us"],["suppliers","owed by us","we_owe"]]){
-    const rep=buildReport(ruleSet,null,"",false,false,null);
+    const rep=buildReport(ruleSet,asAt(),"",false,false,null);
     const netByName={}; rep.rows.forEach(r=>netByName[r.counterparty.name]=r);
-    const ag=buildAging(ruleSet,null);
+    const ag=buildAging(ruleSet,asAt());
     for(const r of ag.rows){
       const overdue=round2(r["31-60"]+r["61-90"]+r["90+"]);
       if(overdue<=0) continue;
@@ -931,9 +963,8 @@ function buildNotifications(){
     }
   }
   notesOut.sort((a,b)=>(b.amount||0)-(a.amount||0));
-  const hist=getHistory();
-  if(hist.length>=2){
-    const curDate=hist[hist.length-1].date, prevDate=hist[hist.length-2].date;
+  const curDate=asAt(), prevDate=addDays(curDate,-7);
+  if(prevDate>=LEDGER_FROM){
     for(const ruleSet of ["customers","suppliers"]){
       const rls=ruleTuples(ruleSet), pm=POSITIVE_MEANS[ruleSet];
       const cur=calcCalculate(balances(allAccounts(),curDate,false,null),rls,pm);
@@ -951,7 +982,7 @@ function buildNotifications(){
   return notesOut;
 }
 function buildActHtml(ruleSet,cpId){
-  const d=state.date||todayISO();
+  const d=asAt();
   const allRows=balances(allAccounts(),d,true,null);
   const rows=allRows.filter(r=>r.counterparty.id===cpId);
   const rls=ruleTuples(ruleSet);
@@ -962,7 +993,7 @@ function buildActHtml(ruleSet,cpId){
   const docs=[];
   for(const row of rows){
     if(!accounts.has(row.account)) continue;
-    for(const doc of (row.documents||[])) docs.push([doc.date,doc.name,row.account,row.dt?doc.amount:0,row.kt?doc.amount:0]);
+    for(const doc of (row.documents||[])) docs.push([doc.date,doc.name,row.account,row.account_kind==="asset"?doc.amount:0,row.account_kind==="asset"?0:doc.amount]);
   }
   docs.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
   const net=res[0].net, our=orgName(ORGS,res[0].orgs[0]);   // the group company that holds this account
@@ -988,7 +1019,7 @@ as at ${esc(dmy(d))}. Prepared from the records of ${esc(our)}.</p>
 ${rowsHtml}</table></div>
 <p><b>${esc(who)}: ${gbp(Math.abs(net))}</b></p>
 <p style="color:#666">Please check this against your own records and tell us about any difference.
-Documents are listed as they stood in the ledger on the statement date. Demo data: all companies are invented.</p>
+These are the documents still open on the statement date, with their original numbers, dates and amounts. Demo data: all companies are invented.</p>
 <div class=sign><span>${esc(our)} ____________</span><span>${esc(cp.name)} ____________</span></div>`;
 }
 function openAct(ruleSet,cpId){
@@ -1085,7 +1116,8 @@ function paintBadge(){
   const seen=seenNotes(), fresh=notes.filter(x=>!seen.has(noteKey(x))).length;
   $("#ncount").hidden=!fresh;$("#ncount").textContent=fresh;
 }
-function loadNotes(){notes=buildNotifications();paintBadge();drawNav()}
+let notesAt="";
+function loadNotes(){notesAt=asAt();notes=buildNotifications();paintBadge();drawNav()}
 function toggleNotes(){
   closeMenu();
   const n=$("#notes");n.hidden=!n.hidden;
@@ -1098,13 +1130,21 @@ function toggleNotes(){
     `</span></div>`).join("")
     :'<div class="empty">No notifications</div>';
 }
+function setDate(el){
+  const v=el.value;
+  if(v&&v<"1900") return;   // the year is still being typed
+  state.date=v&&(v<LEDGER_FROM?LEDGER_FROM:v>TODAY?TODAY:v);
+  if(state.date!==v) toast(`The demo ledger runs from ${dmy(LEDGER_FROM)} to ${dmy(TODAY)}. Showing ${dmy(state.date)}.`);
+  render();
+}
 function toolbar(showExport){
   $("#tools").innerHTML=`
     <button class="btn icon" onclick="refresh()" data-tip="Refresh from the ledger">${svg("refresh","i sm")}</button>${hint("In this demo it only updates the sync time. Balances are always worked out on the spot.")}
-    <input type="date" value="${state.date}" onchange="state.date=this.value;render()">${hint("See the report as at any date. For past dates the demo estimates balances with a simple formula.")}
+    <input type="date" value="${state.date}" min="${LEDGER_FROM}" max="${TODAY}" onchange="setDate(this)">${hint("See every screen as at any date in the last two years. The documents never change: the date only decides which of them were still open then, and how old they were.")}
     ${showExport?`<button class="btn dark" onclick="exportCsv('${view}')">${svg("excel","i sm")}Export to Excel</button>${hint("Exports exactly what is on screen, including the search, filters and date. The CSV file opens straight in Excel.")}`:""}`;
 }
 function render(){
+  if(notesAt!==asAt())loadNotes();
   $("#htitle").textContent=(TABS.find(t=>t[0]===view)||[,"Balances"])[1];
   $("#back").hidden=!nav.length;
   if(view==="customers"||view==="suppliers")return renderReport();
@@ -1149,6 +1189,7 @@ function renderReport(){
       <div class="v num ${t.net>0?"pos":t.net<0?"neg":"zero"}">${gbp(t.net)}</div>
       <div class="trend mut">${t.net<0?"In their favour":t.net>0?"In our favour":"All settled"}</div></div>
   </div>
+  <p class="linkline">${linkLine("report",view)}</p>
   <div class="toolbar">
     <span class="search">${svg("search","i sm")}
       <input placeholder="Company or reg. no." value="${esc(state.q)}"
@@ -1169,7 +1210,7 @@ function renderReport(){
       <th style="width:40px"></th>
       <th class="s" onclick="sortBy('name')">Company${ar("name")}</th>
       <th>Reg. no.</th>
-      <th>Currency${hint("The currency of the contracts. Amounts in the table are always in pounds, at the demo rate for the report date.")}</th>
+      <th>Currency${hint("The currency of the contracts. Amounts in the table are always in pounds, at a fixed demo rate.")}</th>
       <th class="r">Contracts${hint("How many contracts this company has. Open the row to see the balance on each one.")}</th>
       <th class="r s" onclick="sortBy('debt')">Unpaid (£)${hint("Invoices not yet paid. Nominal code 1100 for customers, 2100 for suppliers.")}${ar("debt")}</th>
       <th class="r s" onclick="sortBy('advance')">On account (£)${hint("Money paid ahead that has not been matched to work or deliveries yet. Nominal code 2110 for customers, 1103 for suppliers.")}${ar("advance")}</th>
@@ -1188,7 +1229,7 @@ function renderReport(){
         <td class="mut num">${esc(r.counterparty.bin)}</td>
         <td><span class="pill cur ${r.currency==="GBP"?"":"fx"}"${tip(r.currency==="GBP"
           ?"All of this company's contracts are in pounds, so nothing needs converting."
-          :"This company has contracts in another currency ("+r.currency+"). Amounts here are in pounds at the demo rate for the report date. Open the row for details.")}
+          :"This company has contracts in another currency ("+r.currency+"). Amounts here are in pounds at a fixed demo rate. Open the row for details.")}
           >${esc(r.currency)}</span></td>
         <td class="r num mut">${r.contracts}</td>
         <td class="r num">${fmt(r.sides.debt||0)}</td>
@@ -1228,7 +1269,7 @@ function renderReport(){
       <td colspan="5">Report total${sorted.length>rows.length?" (all rows, not just this page)":""}</td>
       <td class="r num">${fmt(t.sum_debt)}</td>
       <td class="r num">${fmt(t.sum_advance)}</td>
-      <td class="r num ${t.net>0?"pos":t.net<0?"neg":"zero"}">${fmt(t.net)}</td><td colspan="2"></td>
+      <td class="r num ${t.net>0?"pos":t.net<0?"neg":"zero"}">${fmt(Math.abs(t.net))}</td><td colspan="2"></td>
     </tr></tfoot></table></div>
     <div class="tblfoot"><span>${svg("info","i sm")} Balance = unpaid invoices − payments on account</span>
       ${hint("Unpaid invoices and payments on account are shown separately for each company, so you can see who to chase and who to pay. They are only set against each other within one company, in the Balance column.")}
@@ -1277,7 +1318,7 @@ function renderAging(){
   </div>
   <div class="kpis">
     <div class="kpi"><span class="caps">${agingSet==="customers"?"Total unpaid by customers (£)":"Total we have not paid (£)"}${hint(agingSet==="customers"
-        ?"All unpaid customer invoices, split below by age. Payments on account are not taken off here, so this can differ from the Customers report."
+        ?"All unpaid customer invoices, split below by age. Payments on account are not taken off here, so this is more than the Customers report shows. The line below gives the link."
         :"All supplier invoices we have not paid, split below by age. Payments on account are not taken off here.")}</span>
       <div class="v num ${agingSet==="customers"?"pos":"neg"}">${fmt(T.total)}</div>
       <div class="trend mut">Overdue means over ${ag.overdue_days} days old</div></div>
@@ -1288,6 +1329,7 @@ function renderAging(){
       <div class="v neg num">${fmt(T["90+"])}</div>
       <div class="trend mut">Needs action now</div></div>
   </div>
+  <p class="linkline">${linkLine("aging",agingSet)}</p>
   <div class="card"><div class="tblwrap"><table class="agt">
     <thead><tr><th>Company</th>
       ${B.map(b=>`<th class="r">${b.replace("-","–")} days</th>`).join("")}<th class="r">Total (£)</th></tr></thead>
@@ -1312,9 +1354,10 @@ function renderDash(){
   const H=getHistory();
   const [rLabel,rN,rWord]=RANGES[histRange];
   const h=H.slice(Math.max(0,H.length-rN));
-  const rep=buildReport("customers",null,"",false,false,null);
-  const repS=buildReport("suppliers",null,"",false,false,null);
-  $("#stamp").innerHTML=`<span class="dot"></span>Data: ${esc(dmy(rep.as_of))}`;
+  const rep=buildReport("customers",asAt(),"",false,false,null);
+  const repS=buildReport("suppliers",asAt(),"",false,false,null);
+  $("#stamp").innerHTML=`<span class="dot"></span>Data: ${esc(dmy(rep.as_of))}
+    &nbsp;·&nbsp; as at ${esc(dmy(rep.report_date))}`;
   const last=H[H.length-1]||{owed_to_us:0,we_owe:0,net:0}, prev=H[H.length-2]||last;
   const first=h[0]||last;
   const dlt=(a,b)=>b?((a-b)/Math.abs(b)*100):0;
@@ -1385,7 +1428,7 @@ function renderDash(){
   <div class="hero">
     <div class="herohead">
       <div>
-        <div class="hlabel">Net position · ${esc(OUR_GROUP)}${hint("What customers and suppliers owe us, less what we owe them, as at today. A minus means we owe more than we are owed.")}</div>
+        <div class="hlabel">Net position · ${esc(OUR_GROUP)}${hint("What customers and suppliers owe us, less what we owe them, on the date shown at the top. A minus means we owe more than we are owed.")}</div>
         <div class="hrow">
           <span class="hnum num ${cls(last.net)}">${gbp(last.net)}</span>
           <span class="hdelta ${chg>=0?"pos":"neg"}"${tip("How much the net position has changed over the chosen period.")}>${svg(chg>=0?"up":"down","i sm")}<span class="num">${chg>=0?"+":"−"}${ru1(chgPct)}%</span> over ${rLabel}<span class="mut" style="font-size:13px"> (${rWord}, since ${dmy(first.date)})</span></span>
@@ -1398,6 +1441,7 @@ function renderDash(){
         `<button class="${i===histRange?"on":""}" onclick="histRange=${i};renderDash()"
           data-tip="Chart period: ${lb}">${lb}</button>`).join("")}</div>
     </div>
+    <p class="linkline">${linkLine("dashboard")}</p>
     <div class="chartbox"><div id="chtip"></div>${chart}</div>
     <div class="clegend"><span><i style="background:${lead}"></i>Net position: owed to us less what we owe</span>
       <span>Point at the chart to see receivables, payables and the net figure on that date</span></div>
