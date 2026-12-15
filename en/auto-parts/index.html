@@ -1923,61 +1923,291 @@ window.CATS = [["dvig", "Engine parts", "M3 12h3V9h3V7h6v3h3l3 3v5H3zM9 7V5h6v2"
 window.CATNAME = {}; window.CATICON = {};
 window.CATS.forEach(function(c){ window.CATNAME[c[0]]=c[1]; window.CATICON[c[0]]=c[2]; });
 
-// [id,cat,brand,name,oem,price (GBP inc. VAT),old,stock,days,side,type,warranty,orig,pop,desc,specs]
-window.RAW = [
- ["p1", "dvig", "TRIALLI", "Multi-rib auxiliary belt TRIALLI 6PK1548", "6PK1548", 14.95, 0, 12, 0, "Not side-specific", "Auxiliary belts", "12 months", "Aftermarket", 96, "A ribbed rubber belt that takes drive from the crankshaft to the alternator, air-con compressor and power steering pump.", [["Ribs", "6"], ["Length", "1,548 mm"], ["Material", "EPDM rubber"], ["Range", "Black"]]],
- ["p2", "dvig", "MANN-FILTER", "Oil filter MANN-FILTER W92021", "W92021", 8.49, 0, 5, 0, "Not side-specific", "Oil filters", "12 months", "Aftermarket", 92, "Spin-on oil filter. Deep, closely spaced pleats give a large filter area, so it holds more dirt between oil changes.", [["Vehicle type", "Cars"], ["Filter element", "Filter paper"], ["Bypass valve opens at", "0.8 bar"], ["Inner diameter 1", "62 mm"], ["Inner diameter 2", "71 mm"]]],
- ["p3", "dvig", "MASUMA", "Air filter for Hyundai and Kia MASUMA MFA-K345", "MFA-K345", 11.95, 13.95, 24, 0, "Not side-specific", "Air filters", "24 months", "Aftermarket", 88, "Panel air filter made to the vehicle maker’s dimensions. Keeps dust and grit out of the engine.", [["Length", "256 mm"], ["Width", "145 mm"], ["Height", "53 mm"], ["Filter element", "Filter paper"]]],
- ["p4", "dvig", "BIG FILTER", "Air filter for Mitsubishi BIG FILTER GB931", "GB931", 12.75, 0, 3, 0, "Not side-specific", "Air filters", "12 months", "Aftermarket", 84, "Panel air filter with a pleated paper element. Check the size against your old filter before fitting.", [["Length", "250 mm"], ["Height", "57 mm"], ["Filter element", "Filter paper"], ["Filter type", "Panel"]]],
- ["p5", "dvig", "LADA", "Piston set with pins and rings, class A LADA 11194100401557", "11194100401557", 148, 169, 12, 0, "Not side-specific", "Pistons", "12 months", "Genuine", 80, "Full set of pistons with gudgeon pins and piston rings, size class A, for the 16-valve engine.", [["Product", "Piston set"], ["Includes", "Pistons, pins, rings"]]],
- ["p6", "rashod", "Nissan", "Circlip Nissan 0092213500", "0092213500", 2.95, 0, 15, 0, "Not side-specific", "Fixings", "12 months", "Genuine", 96, "Genuine Nissan retaining ring. Replace it whenever it is removed.", [["Product", "Circlip"]]],
- ["p7", "rashod", "Nissan", "Self-tapping screw Nissan 0145100Q0M", "0145100Q0M", 1.85, 0, 8, 0, "Not side-specific", "Fixings", "24 months", "Genuine", 92, "Genuine Nissan self-tapping screw. Sold singly.", [["Product", "Self-tapping screw"], ["Pack size", "1"]]],
- ["p8", "rashod", "Syzran-Plastik", "Headlining trim clip Syzran-Plastik 21035004028", "21035004028", 0.45, 0, 0, 3, "Not side-specific", "Fixings", "12 months", "Aftermarket", 88, "Plastic push-in clip that holds the headlining in place. Matches the original part. Sold singly.", [["Product", "Trim clip"], ["Pack size", "1"]]],
- ["p9", "rashod", "Nissan", "Bolt Nissan 876N91LB5A", "876N91LB5A", 3.6, 0, 6, 0, "Not side-specific", "Fixings", "12 months", "Genuine", 84, "Genuine Nissan bolt. Sold singly.", [["Product", "Bolt"], ["Pack size", "1"]]],
- ["p10", "rashod", "LADA", "Roof rail end cover, rear nearside LADA 8450038062", "8450038062", 13.5, 0, 0, 3, "Rear left (nearside)", "Caps and covers", "24 months", "Genuine", 80, "Plastic cover for the rear left roof rail mounting.", [["Product", "Cover"], ["Material", "Plastic"]]],
- ["p11", "podvesk", "CTR", "Front anti-roll bar link, left or right CTR CLSU4", "CLSU4", 17.95, 0, 6, 0, "Front, either side", "Anti-roll bar links", "12 months", "Aftermarket", 96, "Joins the anti-roll bar to the suspension and keeps the car level in bends. Fits either side at the front.", [["Product", "Anti-roll bar link"], ["Pack size", "1"]]],
- ["p12", "podvesk", "MARSHALL", "Rear shock absorber MARSHALL M8011610", "M8011610", 34.95, 0, 2, 0, "Rear", "Shock absorbers", "24 months", "Aftermarket", 92, "Damps the movement of the rear suspension over bumps. We recommend replacing shock absorbers in pairs.", [["Product", "Shock absorber"], ["Pack size", "1"]]],
- ["p13", "podvesk", "LECAR", "Rear anti-roll bar link LECAR LECAR000727802", "LECAR000727802", 9.95, 0, 12, 0, "Rear", "Anti-roll bar links", "12 months", "Aftermarket", 88, "Passes load from the anti-roll bar to the suspension, which reduces body roll in bends.", [["Length", "150 mm"], ["Thread 1", "M10 x 1.25"], ["Thread 2", "M10 x 1.25"], ["Fixing", "Ball joint with threaded stud"], ["Axle", "Rear"]]],
- ["p14", "podvesk", "TRIALLI", "Rear gas shock absorber TRIALLI AG 08515", "AG 08515", 36.5, 41.95, 0, 3, "Rear", "Shock absorbers", "12 months", "Aftermarket", 84, "Twin-tube oil shock absorber with low-pressure gas. Supplied with a fixing nut. We recommend replacing shock absorbers in pairs.", [["Rod thread", "M10 x 1.25"], ["Position", "Rear, left or right"], ["Range", "Black"]]],
- ["p15", "podvesk", "TRT", "Anti-roll bar link TRT R4078F", "R4078F", 13.25, 14.95, 24, 0, "Not side-specific", "Anti-roll bar links", "12 months", "Aftermarket", 80, "Replacement link between the anti-roll bar and the suspension.", [["Product", "Anti-roll bar link"], ["Pack size", "1"]]],
- ["p16", "kuzov", "RIVAL", "Fuel tank guard for Toyota Hilux, 6 mm aluminium RIVAL", "2333950516", 289, 0, 2, 0, "Not side-specific", "Underbody guards", "6 months", "Aftermarket", 96, "Pressed 6 mm aluminium plate that protects the fuel tank off road. Supplied with fixings.", [["Material", "Aluminium"], ["Thickness", "6 mm"], ["Fixings", "Included"]]],
- ["p17", "kuzov", "O.E.M.", "Rear wheel arch liner, nearside, Toyota Camry OEM0027PKZL", "OEM0027PKZL", 24.95, 0, 3, 0, "Rear left (nearside)", "Wheel arch liners", "12 months", "Aftermarket", 92, "Felt-faced arch liner that keeps water, salt and stones off the bodywork and cuts road noise.", [["Axle", "Rear"], ["Side", "Left (nearside)"], ["Material", "Plastic with felt facing"]]],
- ["p18", "kuzov", "LADA", "Bonnet hinge, left LADA 8450008287", "8450008287", 21.5, 0, 12, 0, "Left (nearside)", "Bonnet hinges", "12 months", "Genuine", 88, "Complete left-hand bonnet hinge.", [["Product", "Bonnet hinge"]]],
- ["p19", "kuzov", "RIVAL", "Underbody guard set for Porsche Cayenne, 4 mm aluminium RIVAL", "K33346151", 745, 0, 4, 0, "Not side-specific", "Underbody guards", "12 months", "Aftermarket", 84, "Three-piece pressed aluminium set that protects the sump, gearbox and transfer box. Black finish, supplied with fixings.", [["Material", "Aluminium"], ["Thickness", "4 mm"], ["Pieces", "3"], ["Fixings", "Included"]]],
- ["p20", "kuzov", "LADA", "Front bumper trim, left LADA 21920280305100", "21920280305100", 16.95, 0, 12, 0, "Left (nearside)", "Bumpers", "12 months", "Genuine", 80, "Left-hand trim panel for the front bumper. Covers the edge and protects it from stone chips.", [["Product", "Bumper trim"]]],
- ["p21", "elektr", "STARTVOLT", "Alternator voltage regulator STARTVOLT VRR08L5", "VRR08L5", 29.95, 0, 0, 4, "Not side-specific", "Alternator parts", "24 months", "Aftermarket", 96, "Controls alternator output. It cuts the field current once the system reaches 14.2 to 14.6 V, so the battery isn’t overcharged.", [["Regulated voltage", "14.2–14.6 V"]]],
- ["p22", "elektr", "AIRLINE", "Mini blade fuses, 15 A, pack AIRLINE AFUM15", "AFUM15", 3.49, 3.99, 24, 0, "Not side-specific", "Fuses and relays", "6 months", "Aftermarket", 92, "Spare mini blade fuses to protect the wiring from overload and short circuits.", [["Product", "Fuse pack"], ["Rating", "15 A"]]],
- ["p23", "elektr", "PORSCHE", "Battery Porsche 12 V, 60 Ah, 580 A 9Y0915107RY", "9Y0915107RY", 1695, 0, 3, 0, "Not side-specific", "Batteries", "12 months", "Genuine", 88, "Genuine Porsche starter battery. Give us your VIN and we’ll confirm that it suits your car.", [["Capacity", "60 Ah"], ["Cold cranking current", "580 A"], ["Voltage", "12 V"], ["Terminal layout", "Positive on the right"], ["Case", "European"]]],
- ["p24", "elektr", "MASUMA", "Lambda sensor for Toyota MASUMA MOE1008", "MOE1008", 38.95, 0, 12, 0, "Not side-specific", "Lambda sensors", "12 months", "Aftermarket", 84, "Measures oxygen in the exhaust so that the engine can set the right fuel mixture.", [["Product", "Oxygen (lambda) sensor"]]],
- ["p25", "elektr", "AVS", "Flat wiper blade, 25 in / 630 mm AVS Maximal Line", "A07784S", 7.95, 0, 0, 3, "Not side-specific", "Wiper blades", "12 months", "Aftermarket", 80, "Frameless windscreen wiper blade with a graphite-coated edge. Comes with 10 adaptors for different wiper arms.", [["Length", "630 mm (25 in)"], ["Pack size", "1"], ["Edge coating", "Graphite"], ["Wear indicator", "No"], ["Range", "Maximal Line"]]],
- ["p26", "tormoz", "MASUMA", "Front brake hose MASUMA BH-223", "BH-223", 16.5, 0, 12, 0, "Front", "Brake hoses", "12 months", "Aftermarket", 96, "Flexible hose that carries brake fluid to the front caliper. Bleed the brakes after fitting.", [["Length", "510 mm"], ["Position", "Front"]]],
- ["p27", "tormoz", "CHERY", "Handbrake shoe set CHERY M113502210", "M113502210", 22.95, 25.95, 4, 0, "Rear", "Brake pads and shoes", "12 months", "Aftermarket", 92, "Set of four drum-type shoes for the parking brake on the rear axle.", [["Axle", "Rear"], ["Shoes in set", "4"], ["Type", "Drum"], ["Material", "Semi-metallic"]]],
- ["p28", "tormoz", "TRW", "Front brake disc TRW DF6108S", "DF6108S", 42.95, 0, 5, 0, "Front", "Brake discs", "12 months", "Aftermarket", 88, "Vented front brake disc. Sold singly: replace discs in pairs, with new pads.", [["Thickness", "28 mm"], ["Type", "Vented"], ["Position", "Front"], ["Pack size", "1"]]],
- ["p29", "tormoz", "MASUMA", "Rear brake hose MASUMA BH-243", "BH-243", 13.95, 0, 3, 0, "Rear", "Brake hoses", "12 months", "Aftermarket", 84, "Three-layer rear brake hose: sealed inner tube, double nylon braid and rubber outer. The stripe along its length shows if it’s twisted.", [["Length", "340 mm"], ["Position", "Rear"]]],
- ["p30", "tormoz", "K&K", "Rear brake hose for VW Touareg K&K FT0360", "FT0360", 14.5, 0, 12, 0, "Rear", "Brake hoses", "24 months", "Aftermarket", 80, "Flexible hose that carries brake fluid to the rear caliper. Bleed the brakes after fitting.", [["Position", "Rear"]]],
- ["p31", "instr", "Servis Klyuch", "Combination spanner set, 6-piece Servis Klyuch 70011", "70011", 11.95, 0, 0, 4, "Not side-specific", "Spanners", "12 months", "Aftermarket", 96, "Six chrome vanadium spanners for the most common hex sizes.", [["Sizes", "8, 10, 12, 13, 14 and 17 mm"], ["Material", "Chrome vanadium steel"], ["Pieces", "6"]]],
- ["p32", "instr", "ROSSVIK", "Deep socket, 1/2 in drive, 15 mm ROSSVIK SD061215", "SD061215", 4.25, 0, 15, 0, "Not side-specific", "Sockets", "12 months", "Aftermarket", 92, "Six-point deep socket for nuts on long studs and recessed bolts.", [["Drive", "1/2 in"], ["Size", "15 mm"], ["Points", "6"]]],
- ["p33", "instr", "Russkiy Master", "Flap disc, 125 mm, 40 grit Russkiy Master PM90320", "PM90320", 2.95, 0, 8, 0, "Not side-specific", "Abrasives", "6 months", "Aftermarket", 88, "Zirconia flap disc on a fibreglass backing, for removing rust, paint and weld.", [["Diameter", "125 mm"], ["Bore", "22 mm"], ["Grit", "P40"], ["Abrasive", "Zirconia"]]],
- ["p34", "instr", "AIRLINE", "Trolley jack, 2.3 tonne AIRLINE AJ23F350PK", "AJ23F350PK", 64.95, 0, 4, 0, "Not side-specific", "Jacks", "6 months", "Aftermarket", 84, "Hydraulic trolley jack in a carry case, with spare piston seals. Always use axle stands before working under a car.", [["Capacity", "2.3 tonnes"], ["Lifting range", "140–350 mm"], ["Weight", "9.56 kg"], ["Packaging", "Carry case"]]],
- ["p35", "instr", "SPARTA", "Scraper, 51 mm fixed blade SPARTA 795405", "795405", 2.49, 2.95, 0, 3, "Not side-specific", "Hand tools", "6 months", "Aftermarket", 80, "Lifts old stickers, paint and sealant from glass and other smooth, hard surfaces.", [["Blade", "Fixed"], ["Blade width", "51 mm"], ["Handle", "Plastic"]]],
- ["p36", "kpp", "Avtodetalservis", "Clutch master cylinder ADS 42000496284000175", "42000496284000175", 36.95, 0, 8, 0, "Not side-specific", "Clutch master cylinders", "6 months", "Aftermarket", 96, "Turns the push of the clutch pedal into hydraulic pressure. Bleed the clutch after fitting.", [["Product", "Clutch master cylinder"]]],
- ["p37", "kpp", "Riginal", "Gearbox gear cluster Riginal RG31101701310", "RG31101701310", 96, 0, 0, 2, "Not side-specific", "Gearbox gears", "12 months", "Aftermarket", 92, "Replacement gear cluster for a manual gearbox, 35 teeth.", [["Teeth", "35"]]],
- ["p38", "kpp", "TRIALLI", "Front driveshaft, right TRIALLI AR 0811", "AR 0811", 129, 0, 2, 0, "Front right (offside)", "Driveshafts", "24 months", "Aftermarket", 88, "Complete right-hand front driveshaft with joints, for the 6-speed automatic. Hub nut included.", [["Outer splines, hub end", "27"], ["Outer splines, gearbox end", "25"], ["Gearbox", "6-speed automatic"], ["Range", "Black"]]],
- ["p39", "kpp", "LADA", "Clutch release bearing LADA", "30", 23.95, 0, 24, 0, "Not side-specific", "Clutch release bearings", "6 months", "Genuine", 84, "Presses on the clutch fingers when you push the pedal. Usually replaced with the clutch.", [["Product", "Release bearing"]]],
- ["p40", "kpp", "LADA", "Front differential assembly LADA 21800230301020", "21800230301020", 84.5, 0, 8, 0, "Front", "Differentials", "12 months", "Genuine", 80, "Complete front differential assembly.", [["Product", "Differential"]]],
- ["p41", "svet", "LECAR", "LED bulb, BAU15s, 3 W LECAR000471301", "LECAR000471301", 2.95, 0, 15, 0, "Not side-specific", "Bulbs", "12 months", "Aftermarket", 96, "Single-LED bulb for signal lights. Check that LED bulbs are allowed in your lamp before you fit one for road use.", [["LEDs", "1"], ["Cap", "BAU15s"], ["Power", "3 W"], ["Type", "LED"]]],
- ["p42", "svet", "SkyWay", "LED bulb, T5 W1.2W, 12 V SkyWay S08201382", "S08201382", 0.95, 0, 2, 0, "Not side-specific", "Bulbs", "24 months", "Aftermarket", 92, "Small LED bulb for dashboard and switch lighting. Uses less power and lasts longer than a filament bulb.", [["Voltage", "12 V"], ["Type", "LED"]]],
- ["p43", "svet", "KRAFT", "LED interior bulb, C10W, 12 V KRAFT KT700058", "KT700058", 3.95, 0, 0, 3, "Not side-specific", "Bulbs", "12 months", "Aftermarket", 88, "White LED festoon bulb for interior lights. Uses less power than a filament bulb.", [["Use", "Interior light"], ["Cap", "SV8.5"], ["LEDs", "2"], ["Type", "LED"]]],
- ["p44", "svet", "LECAR", "C5W bulb, 12 V, 5 W, SV8.5 LECAR000071301", "LECAR000071301", 0.85, 0, 4, 0, "Not side-specific", "Bulbs", "6 months", "Aftermarket", 84, "Festoon filament bulb for interior, glovebox, boot and number plate lights.", [["Power", "5 W"], ["Light output", "45 ± 20 lm"], ["Colour temperature", "2,800 K"], ["Cap", "SV8.5"]]],
- ["p45", "svet", "OSRAM", "H1 halogen bulbs for trucks, 24 V 70 W, twin pack OSRAM TRUCKSTAR PRO", "64155TSPHCB", 15.95, 0, 4, 0, "Not side-specific", "Bulbs", "6 months", "Aftermarket", 80, "Pair of 24 V headlight bulbs for trucks and other commercial vehicles. Not for 12 V cars.", [["Type", "Halogen, H1"], ["Cap", "P14.5s"], ["Power", "70 W"], ["Voltage", "24 V"], ["Pack size", "2"]]],
- ["p46", "masla", "ARNEZI", "Summer screenwash, bubblegum, 5 litres ARNEZI AR1501", "AR1501", 5.95, 0, 3, 0, "Not side-specific", "Screenwash", "12 months", "Aftermarket", 96, "Clears flies, tar, bird droppings and pollen from the windscreen without smears. Not for use in freezing weather.", [["Volume", "5 litres"], ["Season", "Summer"]]],
- ["p47", "masla", "DEVON", "Semi-synthetic engine oil 10W-40, 1 litre Devon Classic", "338661356", 8.95, 0, 2, 0, "Not side-specific", "Engine oils", "12 months", "Aftermarket", 92, "Semi-synthetic engine oil for older petrol and diesel engines. Check your handbook for the right grade.", [["Viscosity", "10W-40"], ["Base", "Semi-synthetic"], ["API", "SG/CD"], ["Shelf life", "5 years"], ["Volume", "1 litre"]]],
- ["p48", "masla", "AIRLINE", "Plastic fuel can, 10 litres, child-resistant cap AIRLINE ACF10S", "ACF10S", 14.95, 0, 8, 0, "Not side-specific", "Fuel cans and funnels", "12 months", "Aftermarket", 88, "Red plastic can with a child-resistant cap, for petrol or oil.", [["Volume", "10 litres"], ["Colour", "Red"], ["Material", "Plastic"]]],
- ["p49", "masla", "LADA", "Semi-synthetic gear oil 75W-90 GL-4, 4 litres LADA G-Box Expert", "8888GB47590004", 29.95, 33.95, 3, 0, "Not side-specific", "Gear oils", "12 months", "Genuine", 84, "For manual gearboxes, axles and transfer boxes that need a GL-4 oil. Reduces wear and keeps gear changes smooth.", [["Viscosity", "75W-90"], ["API", "GL-4"], ["Use", "Gearbox, axle, transfer box"], ["Volume", "4 litres"]]],
- ["p50", "masla", "NORD OIL", "Semi-synthetic engine oil 10W-40, 4 litres Nord Oil Super", "NRL038", 22.95, 0, 4, 0, "Not side-specific", "Engine oils", "24 months", "Aftermarket", 80, "All-season semi-synthetic oil for petrol and diesel engines. Check your handbook for the right grade.", [["Viscosity", "10W-40"], ["Base", "Semi-synthetic"], ["API", "SG/CD"], ["Season", "All year"], ["Volume", "4 litres"]]]
+// Cars in the picker: make -> model -> [first year, last year, [engine, first year, last year], ...]. Years on an engine are optional.
+window.CARS = {
+ 'Vauxhall':{
+  'Corsa':[2008,2024,['1.2 petrol (85 PS)',2008,2014],['1.4 petrol (90 PS)',2008,2019],['1.3 CDTi diesel (95 PS)',2008,2017],['1.2 Turbo petrol (100 PS)',2020]],
+  'Astra':[2008,2021,['1.4 petrol (100 PS)',2010,2015],['1.6 petrol (115 PS)',2008,2015],['1.7 CDTi diesel (110 PS)',2008,2014],['1.4 Turbo petrol (150 PS)',2016,2019],['1.6 CDTi diesel (110 PS)',2014,2019],['1.2 Turbo petrol (130 PS)',2019]],
+  'Insignia':[2009,2017,['1.8 petrol (140 PS)'],['2.0 CDTi diesel (160 PS)']],
+  'Mokka':[2013,2024,['1.4 Turbo petrol (140 PS)',2013,2019],['1.6 CDTi diesel (110 PS)',2015,2019],['1.2 Turbo petrol (130 PS)',2020]]},
+ 'Ford':{
+  'Fiesta':[2008,2023,['1.25 petrol (82 PS)',2008,2017],['1.4 TDCi diesel (70 PS)',2008,2012],['1.0 EcoBoost petrol (100 PS)',2013],['1.5 TDCi diesel (85 PS)',2015,2019]],
+  'Focus':[2008,2024,['1.6 petrol (105 PS)',2008,2018],['1.6 TDCi diesel (115 PS)',2008,2015],['1.0 EcoBoost petrol (125 PS)',2012],['1.5 TDCi diesel (120 PS)',2015,2022]],
+  'Puma':[2020,2024,['1.0 EcoBoost petrol (125 PS)']],
+  'Kuga':[2013,2024,['1.5 EcoBoost petrol (150 PS)'],['2.0 TDCi diesel (150 PS)',2013,2023]]},
+ 'Volkswagen':{
+  'Polo':[2010,2024,['1.2 petrol (70 PS)',2010,2014],['1.0 petrol (75 PS)',2014,2021],['1.0 TSI petrol (95 PS)',2018],['1.6 TDI diesel (75 PS)',2010,2019]],
+  'Golf':[2009,2024,['1.4 TSI petrol (122 PS)',2009,2017],['1.6 TDI diesel (105 PS)',2009,2020],['2.0 TDI diesel (150 PS)',2013],['1.5 TSI petrol (150 PS)',2017]],
+  'Tiguan':[2008,2024,['1.4 TSI petrol (150 PS)',2008,2018],['2.0 TDI diesel (150 PS)'],['1.5 TSI petrol (150 PS)',2019]]},
+ 'BMW':{
+  '1 Series':[2008,2019,['118i 2.0 petrol (143 PS)',2008,2011],['118d 2.0 diesel (143 PS)'],['118i 1.5 petrol (136 PS)',2015]],
+  '3 Series':[2008,2024,['320i 2.0 petrol (184 PS)'],['320d 2.0 diesel (184 PS)']]},
+ 'Audi':{
+  'A1':[2011,2024,['1.4 TFSI petrol (122 PS)',2011,2018],['1.6 TDI diesel (105 PS)',2011,2018],['1.0 TFSI petrol (95 PS)',2015]],
+  'A3':[2008,2024,['1.4 TFSI petrol (125 PS)',2008,2017],['2.0 TDI diesel (150 PS)'],['1.5 TFSI petrol (150 PS)',2017]],
+  'A4':[2008,2024,['2.0 TFSI petrol (190 PS)'],['2.0 TDI diesel (150 PS)']]},
+ 'Mercedes-Benz':{
+  'A-Class':[2013,2024,['A 180 1.6 petrol (122 PS)',2013,2018],['A 180 d 1.5 diesel (109 PS)'],['A 200 1.3 petrol (163 PS)',2018]],
+  'C-Class':[2008,2021,['C 180 1.6 petrol (156 PS)'],['C 220 d 2.1 diesel (170 PS)']]},
+ 'Toyota':{
+  'Aygo':[2008,2021,['1.0 petrol (68 PS)']],
+  'Yaris':[2008,2024,['1.33 petrol (99 PS)',2008,2017],['1.5 petrol (111 PS)',2017],['1.5 hybrid (100 PS)',2012]],
+  'Auris':[2013,2018,['1.6 petrol (132 PS)'],['1.8 hybrid (136 PS)']],
+  'Corolla':[2019,2024,['1.8 hybrid (122 PS)']]},
+ 'Nissan':{
+  'Juke':[2010,2024,['1.6 petrol (117 PS)',2010,2019],['1.5 dCi diesel (110 PS)',2010,2018],['1.0 DIG-T petrol (114 PS)',2019]],
+  'Qashqai':[2008,2024,['1.6 petrol (115 PS)',2008,2013],['1.5 dCi diesel (110 PS)',2008,2020],['1.2 DIG-T petrol (115 PS)',2014,2018],['1.3 DIG-T petrol (140 PS)',2018]]},
+ 'Kia':{
+  'Picanto':[2011,2024,['1.0 petrol (67 PS)']],
+  'Ceed':[2012,2024,['1.4 petrol (100 PS)',2012,2018],['1.6 CRDi diesel (115 PS)',2012,2021],['1.0 T-GDi petrol (120 PS)',2015]],
+  'Sportage':[2011,2024,['1.6 GDi petrol (132 PS)',2011,2021],['1.7 CRDi diesel (115 PS)',2011,2018],['1.6 T-GDi petrol (150 PS)',2021]]},
+ 'Hyundai':{
+  'i10':[2014,2024,['1.0 petrol (67 PS)']],
+  'i20':[2009,2024,['1.2 petrol (84 PS)'],['1.0 T-GDi petrol (100 PS)',2016]],
+  'i30':[2012,2024,['1.4 petrol (100 PS)',2012,2018],['1.6 CRDi diesel (110 PS)',2012,2021],['1.0 T-GDi petrol (120 PS)',2017]],
+  'Tucson':[2016,2024,['1.6 GDi petrol (132 PS)',2016,2020],['1.7 CRDi diesel (115 PS)',2016,2018],['1.6 T-GDi petrol (150 PS)',2021]]},
+ 'Peugeot':{
+  '208':[2012,2024,['1.2 PureTech petrol (82 PS)'],['1.6 HDi diesel (92 PS)',2012,2019],['1.5 BlueHDi diesel (100 PS)',2020,2022]],
+  '308':[2014,2021,['1.2 PureTech petrol (130 PS)'],['1.6 BlueHDi diesel (120 PS)',2014,2018],['1.5 BlueHDi diesel (130 PS)',2018]],
+  '3008':[2017,2023,['1.2 PureTech petrol (130 PS)'],['1.5 BlueHDi diesel (130 PS)']]},
+ 'Renault':{
+  'Clio':[2013,2024,['0.9 TCe petrol (90 PS)',2013,2019],['1.5 dCi diesel (90 PS)',2013,2020],['1.0 TCe petrol (90 PS)',2019]],
+  'Captur':[2013,2024,['0.9 TCe petrol (90 PS)',2013,2019],['1.5 dCi diesel (90 PS)',2013,2020],['1.0 TCe petrol (90 PS)',2019]]},
+ 'Citroën':{
+  'C1':[2008,2021,['1.0 petrol (68 PS)']],
+  'C3':[2010,2023,['1.4 petrol (75 PS)',2010,2013],['1.2 PureTech petrol (82 PS)',2013],['1.6 HDi diesel (92 PS)',2010,2018]]},
+ 'Dacia':{
+  'Duster':[2013,2024,['1.6 petrol (105 PS)',2013,2017],['1.5 dCi diesel (110 PS)',2013,2020],['1.0 TCe petrol (90 PS)',2019],['1.3 TCe petrol (130 PS)',2018]],
+  'Sandero':[2013,2024,['1.2 petrol (75 PS)',2013,2016],['0.9 TCe petrol (90 PS)',2013,2020],['1.0 TCe petrol (90 PS)',2020]]},
+ 'Fiat':{
+  '500':[2008,2024,['1.2 petrol (69 PS)',2008,2020],['1.0 mild hybrid petrol (70 PS)',2020]],
+  'Panda':[2012,2024,['1.2 petrol (69 PS)',2012,2020],['1.0 mild hybrid petrol (70 PS)',2020]]},
+ 'Honda':{
+  'Civic':[2012,2021,['1.8 petrol (142 PS)',2012,2016],['1.6 i-DTEC diesel (120 PS)',2013,2020],['1.0 VTEC Turbo petrol (126 PS)',2017]],
+  'Jazz':[2009,2020,['1.4 petrol (100 PS)',2009,2015],['1.3 petrol (102 PS)',2015]]},
+ 'Jaguar':{
+  'XE':[2015,2024,['2.0 petrol (200 PS)'],['2.0 diesel (180 PS)']],
+  'XF':[2016,2024,['2.0 petrol (250 PS)'],['2.0 diesel (180 PS)']]},
+ 'Land Rover':{
+  'Discovery Sport':[2015,2024,['2.0 TD4 diesel (150 PS)'],['2.0 petrol (240 PS)',2016]],
+  'Range Rover Evoque':[2012,2024,['2.2 TD4 diesel (150 PS)',2012,2015],['2.0 TD4 diesel (150 PS)',2015],['2.0 petrol (240 PS)']]},
+ 'Mazda':{
+  '2':[2015,2024,['1.5 petrol (90 PS)']],
+  '3':[2014,2024,['2.0 petrol (120 PS)'],['2.2 diesel (150 PS)',2014,2018]],
+  'CX-5':[2013,2024,['2.0 petrol (165 PS)'],['2.2 diesel (150 PS)',2013,2023]]},
+ 'MG':{
+  'MG3':[2014,2023,['1.5 petrol (106 PS)']],
+  'ZS':[2018,2024,['1.5 petrol (106 PS)'],['1.0 T-GDI petrol (111 PS)',2018,2023]]},
+ 'MINI':{
+  'Hatch':[2008,2024,['Cooper 1.6 petrol (122 PS)',2008,2013],['Cooper D 1.6 diesel (112 PS)',2008,2013],['Cooper 1.5 petrol (136 PS)',2014],['Cooper D 1.5 diesel (116 PS)',2014,2019]]},
+ 'SEAT':{
+  'Ibiza':[2009,2024,['1.2 petrol (70 PS)',2009,2015],['1.6 TDI diesel (105 PS)',2009,2015],['1.0 TSI petrol (95 PS)',2015]],
+  'Leon':[2008,2024,['1.4 TSI petrol (125 PS)',2008,2018],['1.6 TDI diesel (105 PS)',2009,2020],['2.0 TDI diesel (150 PS)',2013],['1.5 TSI petrol (130 PS)',2018]],
+  'Ateca':[2017,2024,['1.4 TSI petrol (150 PS)',2017,2018],['2.0 TDI diesel (150 PS)'],['1.5 TSI petrol (150 PS)',2018]]},
+ 'Škoda':{
+  'Fabia':[2008,2024,['1.2 petrol (70 PS)',2008,2014],['1.4 TDI diesel (90 PS)',2008,2018],['1.0 petrol (75 PS)',2015],['1.0 TSI petrol (95 PS)',2017]],
+  'Octavia':[2008,2024,['1.4 TSI petrol (122 PS)',2008,2017],['1.6 TDI diesel (105 PS)',2009,2020],['2.0 TDI diesel (150 PS)',2013],['1.5 TSI petrol (150 PS)',2017]]},
+ 'Suzuki':{
+  'Swift':[2011,2024,['1.2 petrol (94 PS)',2011,2017],['1.2 Dualjet petrol (90 PS)',2017]],
+  'Vitara':[2015,2024,['1.6 petrol (120 PS)',2015,2018],['1.4 Boosterjet petrol (129 PS)',2018]]},
+ 'Volvo':{
+  'V40':[2013,2019,['2.0 petrol (122 PS)'],['2.0 D2 diesel (120 PS)']],
+  'XC40':[2018,2024,['1.5 T3 petrol (163 PS)'],['2.0 D3 diesel (150 PS)',2018,2020]],
+  'XC60':[2009,2024,['2.4 D5 diesel (205 PS)',2009,2015],['2.0 D4 diesel (190 PS)',2014,2022],['2.0 T5 petrol (250 PS)']]}
+};
+window.POPULAR_MAKES = ['Audi','BMW','Ford','Hyundai','Kia','Mercedes-Benz','Nissan','Peugeot','Toyota','Vauxhall','Volkswagen'];
+const LAST_YEAR = 2024;
+const word = function(text,w){ return (' '+text+' ').indexOf(' '+w+' ')>=0; };
+
+// Does this fitment row cover this car? Every "fits your car" answer in the shop comes from here.
+// row: [make, text shown, model, first year, last year (0 = still current), fuels or null]
+window.fitsRow = function(r,c){
+  return !!c && r[0]===c.brand && r[2]===c.model && +c.year>=r[3] && (!r[4] || +c.year<=r[4])
+    && (!r[5] || r[5].some(function(f){ return word(c.engine.split(' (')[0],f); }));
+};
+window.yearsOf = function(make,model){
+  const m = (window.CARS[make]||{})[model], out = [];
+  if(m) for(let y=m[1];y>=m[0];y--) out.push(String(y));
+  return out;
+};
+window.enginesOf = function(make,model,year){
+  const m = (window.CARS[make]||{})[model];
+  if(!m || !(+year>=m[0] && +year<=m[1])) return [];
+  return m.slice(2).filter(function(e){ return (!e[1] || +year>=e[1]) && (!e[2] || +year<=e[2]); }).map(function(e){ return e[0]; });
+};
+
+// Cars that take the same parts: [range 1-3, manual gearbox, battery, wipers (mm), front disc (mm), rear brakes D disc / S shoes / - not stocked, "Make|Model|first|last; ..."]
+const PLATFORMS = [
+ [3,1,0,'650/400','257 x 22','S','Vauxhall|Corsa|2008|2019'],
+ [3,1,1,'650/400','283 x 26','D','Vauxhall|Corsa|2020|2024;Vauxhall|Mokka|2020|2024;Peugeot|208|2020|2024'],
+ [2,1,1,'600/475','280 x 25','D','Vauxhall|Astra|2008|2009'],
+ [3,1,1,'700/630','276 x 26','D','Vauxhall|Astra|2010|2015'],
+ [3,1,1,'700/650','276 x 24','D','Vauxhall|Astra|2016|2021'],
+ [2,1,2,'600/450','296 x 28','D','Vauxhall|Insignia|2009|2017'],
+ [2,1,1,'650/350','300 x 26','D','Vauxhall|Mokka|2013|2019'],
+ [3,1,0,'650/380','258 x 23','S','Ford|Fiesta|2008|2017'],
+ [3,1,1,'650/400','262 x 23','-','Ford|Fiesta|2018|2023;Ford|Puma|2020|2024'],
+ [2,1,1,'650/430','278 x 25','D','Ford|Focus|2008|2010'],
+ [3,1,1,'700/700','278 x 25','D','Ford|Focus|2011|2018'],
+ [3,1,2,'650/650','300 x 25','D','Ford|Focus|2019|2024;Ford|Kuga|2020|2024'],
+ [2,1,2,'700/700','320 x 25','D','Ford|Kuga|2013|2019'],
+ [3,1,1,'600/475','280 x 22','D','Volkswagen|Golf|2009|2012;Audi|A3|2008|2012;SEAT|Leon|2008|2012;Škoda|Octavia|2008|2012'],
+ [3,1,1,'650/450','288 x 25','D','Volkswagen|Golf|2013|2020;Audi|A3|2013|2020;SEAT|Leon|2013|2020;Škoda|Octavia|2013|2020'],
+ [2,1,2,'650/450','312 x 25','D','Volkswagen|Golf|2021|2024;Audi|A3|2021|2024;SEAT|Leon|2021|2024;Škoda|Octavia|2021|2024'],
+ [3,1,0,'600/400','256 x 22','S','Volkswagen|Polo|2010|2017;Audi|A1|2011|2018;SEAT|Ibiza|2009|2017;Škoda|Fabia|2008|2021'],
+ [2,1,0,'650/400','276 x 24','D','Volkswagen|Polo|2018|2024;Audi|A1|2019|2024;SEAT|Ibiza|2018|2024;Škoda|Fabia|2022|2024'],
+ [2,1,2,'600/530','314 x 25','D','Volkswagen|Tiguan|2008|2015'],
+ [3,1,2,'650/530','312 x 25','D','Volkswagen|Tiguan|2016|2024;SEAT|Ateca|2017|2024'],
+ [2,1,2,'600/500','314 x 30','D','Audi|A4|2008|2015'],
+ [2,1,2,'600/500','318 x 30','D','Audi|A4|2016|2024'],
+ [2,1,2,'600/475','300 x 24','D','BMW|1 Series|2008|2011;BMW|3 Series|2008|2011'],
+ [3,1,3,'600/475','312 x 24','D','BMW|1 Series|2012|2019;BMW|3 Series|2012|2018'],
+ [2,0,3,'650/475','330 x 24','D','BMW|3 Series|2019|2024'],
+ [2,1,2,'650/480','276 x 22','D','Mercedes-Benz|A-Class|2013|2018'],
+ [2,1,2,'650/530','295 x 28','D','Mercedes-Benz|A-Class|2019|2024'],
+ [2,1,3,'600/600','288 x 25','D','Mercedes-Benz|C-Class|2008|2014'],
+ [2,1,3,'550/550','295 x 28','D','Mercedes-Benz|C-Class|2015|2021'],
+ [2,1,0,'480/480','280 x 22','D','MINI|Hatch|2008|2013'],
+ [2,1,2,'475/450','294 x 22','D','MINI|Hatch|2014|2024'],
+ [3,1,4,'650','247 x 20','S','Toyota|Aygo|2008|2021;Citroën|C1|2008|2021'],
+ [2,1,4,'600/350','258 x 22','S','Toyota|Yaris|2008|2011'],
+ [3,1,4,'650/350','275 x 22','D','Toyota|Yaris|2012|2020'],
+ [1,1,4,'650/350','282 x 22','-','Toyota|Yaris|2021|2024'],
+ [2,1,4,'650/400','273 x 26','D','Toyota|Auris|2013|2018'],
+ [2,0,4,'650/350','282 x 22','D','Toyota|Corolla|2019|2024'],
+ [2,1,1,'600/350','280 x 24','D','Nissan|Juke|2010|2019'],
+ [1,1,1,'650/350','280 x 24','-','Nissan|Juke|2020|2024'],
+ [2,1,1,'600/380','280 x 24','D','Nissan|Qashqai|2008|2013'],
+ [3,1,2,'650/430','296 x 26','D','Nissan|Qashqai|2014|2021'],
+ [1,1,2,'650/400','296 x 26','-','Nissan|Qashqai|2022|2024'],
+ [2,1,4,'600/400','252 x 19','S','Kia|Picanto|2011|2017;Hyundai|i10|2014|2019'],
+ [2,1,4,'600/400','252 x 19','D','Kia|Picanto|2018|2024;Hyundai|i10|2020|2024'],
+ [3,1,1,'650/400','280 x 23','D','Kia|Ceed|2012|2018;Hyundai|i30|2012|2016'],
+ [2,1,1,'650/350','288 x 25','D','Kia|Ceed|2019|2024;Hyundai|i30|2017|2024'],
+ [2,1,1,'600/400','300 x 28','D','Kia|Sportage|2011|2015'],
+ [3,1,2,'600/400','305 x 25','D','Kia|Sportage|2016|2021;Hyundai|Tucson|2016|2020'],
+ [1,1,2,'650/400','305 x 25','-','Kia|Sportage|2022|2024;Hyundai|Tucson|2021|2024'],
+ [2,1,0,'600/400','256 x 22','D','Hyundai|i20|2009|2014'],
+ [2,1,0,'650/400','256 x 22','D','Hyundai|i20|2015|2024'],
+ [3,1,0,'650/400','266 x 22','S','Peugeot|208|2012|2019;Citroën|C3|2010|2023'],
+ [3,1,2,'700/400','283 x 26','D','Peugeot|308|2014|2021;Peugeot|3008|2017|2023'],
+ [3,1,1,'650/350','258 x 22','S','Renault|Clio|2013|2019;Renault|Captur|2013|2019'],
+ [2,1,1,'650/350','260 x 22','-','Renault|Clio|2020|2024;Renault|Captur|2020|2024'],
+ [2,1,1,'550/500','258 x 22','S','Dacia|Sandero|2013|2020'],
+ [2,1,1,'500/500','280 x 24','S','Dacia|Duster|2013|2024'],
+ [1,1,1,'600/400','258 x 22','-','Dacia|Sandero|2021|2024'],
+ [3,1,0,'600/350','257 x 22','S','Fiat|500|2008|2024;Fiat|Panda|2012|2024'],
+ [2,1,4,'650/450','262 x 21','D','Honda|Civic|2012|2016'],
+ [1,1,4,'650/450','282 x 23','-','Honda|Civic|2017|2021'],
+ [2,1,4,'650/350','262 x 21','S','Honda|Jazz|2009|2020'],
+ [1,0,3,'650/450','325 x 30','-','Jaguar|XE|2015|2024;Jaguar|XF|2016|2024'],
+ [2,0,3,'600/500','317 x 28','D','Land Rover|Discovery Sport|2015|2024;Land Rover|Range Rover Evoque|2012|2024'],
+ [1,1,4,'600/400','258 x 23','-','Mazda|2|2015|2024'],
+ [2,1,4,'600/450','280 x 25','D','Mazda|3|2014|2024'],
+ [2,1,4,'600/450','297 x 28','D','Mazda|CX-5|2013|2024'],
+ [1,1,0,'600/350','256 x 22','-','MG|MG3|2014|2023'],
+ [1,1,1,'650/400','280 x 25','-','MG|ZS|2018|2024'],
+ [2,1,4,'550/480','252 x 20','D','Suzuki|Swift|2011|2024'],
+ [1,1,4,'600/400','280 x 22','-','Suzuki|Vitara|2015|2024'],
+ [2,1,2,'650/450','278 x 25','D','Volvo|V40|2013|2019'],
+ [1,1,3,'650/500','322 x 28','-','Volvo|XC40|2018|2024'],
+ [2,0,3,'650/500','328 x 28','D','Volvo|XC60|2009|2024']
 ];
-// fitment per part: [make, text shown, model in the car picker, first year, last year]; 0 = no limit
-window.FITS = {"p1": [["Alpina", "B7 (E65) 4.4, 2003–2008"], ["BMW", "1 Series (E81) 116d, 2008–2011"], ["BMW", "1 Series (E81) 118d, 2006–2011"], ["BMW", "1 Series (E81) 120d, 2006–2011"]], "p2": [["Lada", "2101 to 2107, 21213"], ["UAZ", "31512 to 31625"], ["Nissan", "Trade"]], "p3": [["Hyundai", "Solaris, 2010–2017", "Solaris", 2010, 2017], ["Kia", "Rio, 2011–2017", "Rio", 2011, 2017], ["Kia", "Soul, 2009 onwards"]], "p4": [["Mitsubishi", "Colt (Z30)"], ["Smart", "Forfour (454)"]], "p5": [["Lada", "Kalina, 16-valve engine"]], "p6": [["Nissan", "Check by part number or VIN"]], "p7": [["Nissan", "Almera (G15)", "Almera", 0, 0], ["Nissan", "Terrano (D10)"]], "p8": [["Lada", "2103"]], "p9": [["Nissan", "Check by part number or VIN"]], "p10": [["Lada", "Vesta", "Vesta", 0, 0]], "p11": [["Subaru", "Outback, 2010 onwards"]], "p12": [["Škoda", "Octavia I estate, 1998 onwards"], ["Škoda", "Roomster, 2006 onwards"], ["Volkswagen", "Bora estate, 1999 onwards"], ["Volkswagen", "Golf IV estate, 1999 onwards"]], "p13": [["Mazda", "CX-5, 2011 onwards", "CX-5", 2011, 0]], "p14": [["Kia", "Picanto (BA) 1.0, 2004 onwards"], ["Kia", "Picanto (BA) 1.1, 2004 onwards"], ["Kia", "Picanto (BA) 1.1 CRDi, 2005 onwards"]], "p15": [["Toyota", "Avensis (T27), 2009 onwards"], ["Toyota", "RAV4, 2005 onwards", "RAV4", 2005, 0], ["Toyota", "Auris, 2006 onwards"]], "p16": [["Toyota", "Hilux VIII 2.4D and 2.8D 4WD, 2015 onwards"]], "p17": [["Toyota", "Camry, 2011–2018", "Camry", 2011, 2018]], "p18": [["Lada", "Vesta", "Vesta", 0, 0]], "p19": [["Porsche", "Cayenne III 2.9T, 3.0 and 4.0T, 2017 onwards"]], "p20": [["Lada", "Kalina II"]], "p21": [["Hyundai", "Solaris 1.4 and 1.6, 2010 onwards", "Solaris", 2010, 0], ["Kia", "Rio 1.4 and 1.6, 2011 onwards", "Rio", 2011, 0]], "p22": [["Universal", "Fits most vehicles"]], "p23": [["Porsche", "Check by part number or VIN"]], "p24": [["Toyota", "4Runner"], ["Toyota", "Land Cruiser Prado"]], "p25": [["Universal", "Fits most vehicles"]], "p26": [["Toyota", "Chaser"]], "p27": [["Chery", "Indis, 2011–2013"], ["Chery", "M11 and M12, 2010–2013"]], "p28": [["Hyundai", "ix35"], ["Hyundai", "Sonata V"], ["Hyundai", "Tucson", "Tucson", 0, 0], ["Kia", "Sportage", "Sportage", 0, 0]], "p29": [["Toyota", "Land Cruiser"]], "p30": [["Volkswagen", "Touareg (7P5, 7P6), 2010 onwards"]], "p31": [["Universal", "Not vehicle-specific"]], "p32": [["Universal", "Not vehicle-specific"]], "p33": [["Universal", "Not vehicle-specific"]], "p34": [["Universal", "Not vehicle-specific"]], "p35": [["Universal", "Not vehicle-specific"]], "p36": [["GAZ", "GAZelle Business (3302)", "GAZelle Business", 0, 0]], "p37": [["GAZ", "3110"], ["GAZ", "31105"], ["GAZ", "3302 with Cummins engine"]], "p38": [["Kia", "Rio III (UB) 1.6 CVVT, 2012 onwards", "Rio", 2012, 0]], "p39": [["Lada", "Check by part number or VIN"]], "p40": [["Lada", "Granta", "Granta", 0, 0], ["Lada", "Largus", "Largus", 0, 0], ["Lada", "Vesta", "Vesta", 0, 0], ["Lada", "XRAY", "XRAY", 0, 0]], "p41": [["Universal", "Fits most vehicles"]], "p42": [["Universal", "Fits most vehicles"]], "p43": [["Universal", "Fits most vehicles"]], "p44": [["Universal", "Fits most vehicles"]], "p45": [["Universal", "Commercial vehicles with 24 V electrics"]], "p46": [["Universal", "Fits most vehicles"]], "p47": [["Universal", "Fits most vehicles"]], "p48": [["Universal", "Not vehicle-specific"]], "p49": [["Universal", "Fits most vehicles"]], "p50": [["Universal", "Fits most vehicles"]]};
+const BATTERIES = [['44 Ah','440 A','Standard',58.95],['60 Ah','540 A','Standard',74.95],['70 Ah','720 A','AGM, for stop-start cars',129.95],['80 Ah','800 A','AGM, for stop-start cars',154.95],['45 Ah','400 A','Standard, Asian layout',66.95]];
+
+// [id,cat,brand,name,part number,price (GBP inc. VAT),old price,stock,days,side,type,warranty,orig,pop,desc,specs]
+window.RAW = [];
+// fitment per part: rows as described above fitsRow, or ["Universal", note] for parts that aren't car-specific
+window.FITS = {};
+(function(){
+  let n = 0;
+  const STOCK = [12,5,8,0,24,3,6,15,2,0,9,4,18], NONE = 'Not side-specific';
+  function put(cat,brand,name,code,price,side,type,warranty,orig,desc,specs,fits){
+    const id = 'p'+(++n), qty = STOCK[n*5%13], off = n%17===0;
+    const now = Math.round(price*100)/100;
+    window.RAW.push([id,cat,brand,name,code,now,off?Math.round(now*115)/100:0,qty,qty?0:2+n%3,side,type,warranty,orig,fits[0][0]==='Universal'?n%10:20+n*37%80,desc,specs]);
+    window.FITS[id] = fits;
+  }
+  // one row per car that really has a matching engine in those years, with the text built from the same data
+  function rows(list,fuels,note){
+    return list.map(function(c){
+      const last = c[3]>=LAST_YEAR ? 0 : c[3];
+      return [c[0],c[1]+', '+c[2]+(last?'–'+last:' onwards')+(fuels?', '+fuels.join(' or '):'')+(note?', '+note:''),c[1],c[2],last,fuels||null];
+    }).filter(function(r){
+      return window.yearsOf(r[0],r[2]).some(function(y){
+        return window.enginesOf(r[0],r[2],y).some(function(e){ return window.fitsRow(r,{brand:r[0],model:r[2],year:y,engine:e}); });
+      });
+    });
+  }
+  function names(list){
+    const seen = [];
+    list.forEach(function(r){ const t = r[0]+' '+r[2]+' '+r[3]+(r[4]?'–'+r[4]:' onwards'); if(seen.indexOf(t)<0) seen.push(t); });
+    return seen.length<3 ? seen.join(' and ') : seen[0]+', '+seen[1]+' and others';
+  }
+  const batteryCars = BATTERIES.map(function(){ return []; }), wiperCars = {};
+  PLATFORMS.forEach(function(p,i){
+    const range = p[0], disc = p[4], mm = disc.split(' x ')[0], no = 1001+i;
+    const cars = p[6].split(';').map(function(s){ const a = s.split('|'); return [a[0],a[1],+a[2],+a[3]]; });
+    const hybrid = rows(cars,['hybrid']).length>0;
+    const alt = function(a,b){ return i%2 ? a : b; };
+    batteryCars[p[2]] = batteryCars[p[2]].concat(cars);
+    wiperCars[p[3]] = (wiperCars[p[3]]||[]).concat(cars);
+    function part(cat,brand,name,code,price,side,type,warranty,desc,specs,fuels,note){
+      const fits = rows(cars,fuels,note);
+      if(fits.length) put(cat,brand,name+' for '+names(fits)+(note?' ('+note+')':fuels?' ('+fuels.join(' or ')+' engines)':''),code+'-'+no,price,side,type,warranty,'Aftermarket',desc,specs,fits);
+    }
+    part('tormoz',alt('Stopwell','Ardenby'),'Front brake pads','FBP',24.95+i%7*2,'Front','Brake pads and shoes','12 months','Set of four front pads for one axle. Bed them in gently over the first 200 miles.',[['Axle','Front'],['Pads in set','4'],['For disc diameter',mm+' mm']]);
+    part('dvig',alt('Fenmoor','Pellow'),'Oil filter','OFP',6.95+i%5,NONE,'Oil filters','12 months','Oil filter for petrol engines. Fit a new one at every oil change.',[['Engine type',hybrid?'Petrol and hybrid':'Petrol'],['Filter element','Pleated paper']],hybrid?['petrol','hybrid']:['petrol']);
+    part('dvig',alt('Fenmoor','Pellow'),'Oil filter','OFD',8.95+i%5,NONE,'Oil filters','12 months','Oil filter for diesel engines. Fit a new one at every oil change.',[['Engine type','Diesel'],['Filter element','Pleated paper']],['diesel']);
+    part('dvig',alt('Pellow','Fenmoor'),'Air filter','AF',10.95+i%6,NONE,'Air filters','24 months','Panel air filter that keeps dust and grit out of the engine.',[['Filter element','Pleated paper'],['Filter type','Panel']]);
+    if(range<2) return;
+    part('tormoz',alt('Ardenby','Stopwell'),'Front brake disc','FBD',31.95+i%8*3,'Front','Brake discs','24 months','Vented front brake disc. Sold singly: replace discs in pairs, with new pads.',[['Diameter',mm+' mm'],['Thickness',disc.split(' x ')[1]+' mm'],['Type','Vented'],['Pack size','1']]);
+    if(p[5]==='D') part('tormoz',alt('Stopwell','Ardenby'),'Rear brake pads','RBP',21.95+i%6*2,'Rear','Brake pads and shoes','12 months','Set of four rear pads for one axle.',[['Axle','Rear'],['Pads in set','4']]);
+    if(p[5]==='S') part('tormoz',alt('Stopwell','Ardenby'),'Rear brake shoes','RBS',26.95+i%6*2,'Rear','Brake pads and shoes','12 months','Set of four shoes for the rear drum brakes.',[['Axle','Rear'],['Shoes in set','4'],['Type','Drum']]);
+    part('podvesk',alt('Tarnside','Wexcombe'),'Front anti-roll bar link','ARL',13.95+i%6,'Front, either side','Anti-roll bar links','12 months','Joins the anti-roll bar to the suspension and keeps the car level in bends. Fits either side at the front.',[['Axle','Front'],['Pack size','1']]);
+    part('kuzov',alt('Panelwick','Glasby'),'Door mirror glass, left','MGL',14.95+i%5*2,'Left (nearside)','Mirror glass','12 months','Replacement glass on a backing plate for the left-hand (nearside) door mirror.',[['Side','Left (nearside)'],['Pack size','1']]);
+    part('kuzov',alt('Panelwick','Glasby'),'Door mirror glass, right','MGR',14.95+i%5*2,'Right (offside)','Mirror glass','12 months','Replacement glass on a backing plate for the right-hand (offside) door mirror.',[['Side','Right (offside)'],['Pack size','1']]);
+    if(p[1]) part('kpp',alt('Gearsby','Coghurst'),'Clutch kit','CK',109+i%9*9,NONE,'Clutch kits','24 months','Clutch plate, pressure plate and release bearing. For manual gearboxes only.',[['Gearbox','Manual'],['Includes','Clutch plate, pressure plate, release bearing']],['petrol','diesel'],'manual gearbox');
+    if(range<3) return;
+    part('podvesk',alt('Wexcombe','Tarnside'),'Front shock absorber','FSA',42.95+i%7*4,'Front','Shock absorbers','24 months','Gas shock absorber that damps the front suspension over bumps. We recommend replacing shock absorbers in pairs.',[['Axle','Front'],['Type','Gas'],['Pack size','1']]);
+    part('kuzov',alt('Glasby','Panelwick'),'Front wheel arch liners, pair','WAL',34.95+i%6*3,'Front','Wheel arch liners','12 months','Left and right plastic liners that keep water, salt and stones off the bodywork.',[['Axle','Front'],['Material','Plastic'],['Pack size','2']]);
+  });
+  BATTERIES.forEach(function(b,i){
+    const fits = rows(batteryCars[i],['petrol','diesel']);
+    put('elektr','Voltmere','Car battery, 12 V, '+b[0]+', '+b[1],'VB-'+(210+i),b[3],NONE,'Batteries','24 months','Aftermarket','12 V starter battery. Take the old one to a recycling centre that accepts car batteries.',[['Voltage','12 V'],['Capacity',b[0]],['Cold cranking current',b[1]],['Type',b[2]]],fits);
+  });
+  Object.keys(wiperCars).sort().forEach(function(k,i){
+    const s = k.split('/');
+    put('elektr','Clearmoor',s[1]?'Front wiper blades, pair, '+s[0]+' and '+s[1]+' mm':'Front wiper blade, '+s[0]+' mm','WB-'+k.replace('/','-'),s[1]?15.95+i%4:10.95,'Front','Wiper blades','12 months','Aftermarket',s[1]?'Frameless windscreen wiper blades, sized for the driver’s and passenger’s side.':'Frameless windscreen wiper blade for cars with a single front wiper.',(s[1]?[['Driver’s side',s[0]+' mm'],['Passenger’s side',s[1]+' mm'],['Pack size','2']]:[['Length',s[0]+' mm'],['Pack size','1']]),rows(wiperCars[k]));
+  });
+  Object.keys(window.CARS).forEach(function(make,i){
+    const cars = Object.keys(window.CARS[make]).map(function(m){ const c = window.CARS[make][m]; return [make,m,c[0],c[1]]; });
+    const code = make.normalize('NFD').replace(/[^A-Za-z]/g,'').slice(0,4).toUpperCase();
+    put('rashod','Clipley','Bumper and trim clips for '+make+', pack of 10','TC-'+code,5.95+i%3,NONE,'Trim clips','12 months','Aftermarket','Plastic push-in clips for bumpers, arch liners and trim panels.',[['Pack size','10'],['Material','Plastic']],rows(cars));
+    if(window.POPULAR_MAKES.indexOf(make)>=0) put('rashod',make,'Undertray screw set for '+make+', pack of 8',code+'-US8',8.95+i%4,NONE,'Screws','12 months','Genuine','Genuine screws and washers for the engine undertray.',[['Pack size','8'],['Material','Zinc-plated steel']],rows(cars));
+  });
+  const ANY = 'Not car-specific', U = function(note){ return [['Universal',ANY+': '+note]]; };
+  put('rashod','Clipley','Hose clip set, 26-piece','HC-26',6.49,NONE,'Hose clips','12 months','Aftermarket','Worm-drive clips in a storage box, for coolant, air and washer hoses.',[['Pieces','26'],['Size range','8–32 mm']],U('match the clip to your hose diameter'));
+  put('rashod','Clipley','Cable ties, 200 mm, black, pack of 100','CT-200',3.95,NONE,'Cable ties','12 months','Aftermarket','Nylon ties for tidying wiring and holding trim.',[['Length','200 mm'],['Pack size','100'],['Material','Nylon']],U('general workshop use'));
+  put('elektr','Voltmere','Mini blade fuses, 15 A, pack of 10','MF-15',3.49,NONE,'Fuses and relays','6 months','Aftermarket','Spare mini blade fuses to protect the wiring from overload and short circuits.',[['Rating','15 A'],['Pack size','10']],U('match the fuse type and rating to your old one'));
+  put('kpp','Gearsby','CV joint boot kit, stretch type','BK-01',12.95,NONE,'CV joint boots','12 months','Aftermarket','Stretchy rubber boot with clips and grease. Check the sizes against your driveshaft before fitting.',[['Small end','18–30 mm'],['Large end','60–110 mm'],['Includes','Boot, clips, grease']],U('check the sizes against your driveshaft'));
+  put('instr','Holtwick','Combination spanner set, 6-piece','HS-6',11.95,NONE,'Spanners','12 months','Aftermarket','Six chrome vanadium spanners for the most common hex sizes.',[['Sizes','8, 10, 12, 13, 14 and 17 mm'],['Material','Chrome vanadium steel'],['Pieces','6']],U('tool'));
+  put('instr','Holtwick','Deep socket, 1/2 in drive, 15 mm','DS-15',4.25,NONE,'Sockets','12 months','Aftermarket','Six-point deep socket for nuts on long studs and recessed bolts.',[['Drive','1/2 in'],['Size','15 mm'],['Points','6']],U('tool'));
+  put('instr','Gritstone','Flap disc, 125 mm, 40 grit','FD-40',2.95,NONE,'Abrasives','6 months','Aftermarket','Zirconia flap disc on a fibreglass backing, for removing rust, paint and weld.',[['Diameter','125 mm'],['Bore','22 mm'],['Grit','P40'],['Abrasive','Zirconia']],U('tool'));
+  put('instr','Holtwick','Trolley jack, 2.3 tonne','TJ-23',64.95,NONE,'Jacks','6 months','Aftermarket','Hydraulic trolley jack in a carry case. Always use axle stands before working under a car.',[['Capacity','2.3 tonnes'],['Lifting range','140–350 mm'],['Weight','9.56 kg'],['Packaging','Carry case']],U('check your car’s weight and jacking points'));
+  put('instr','Gritstone','Scraper, 51 mm fixed blade','SC-51',2.49,NONE,'Hand tools','6 months','Aftermarket','Lifts old stickers, paint and sealant from glass and other smooth, hard surfaces.',[['Blade','Fixed'],['Blade width','51 mm'],['Handle','Plastic']],U('tool'));
+  put('svet','Lumeby','H7 headlight bulbs, 12 V 55 W, twin pack','LB-H7',11.95,NONE,'Bulbs','6 months','Aftermarket','Pair of halogen headlight bulbs for lamps that take an H7 bulb.',[['Cap','PX26d'],['Power','55 W'],['Voltage','12 V'],['Pack size','2']],U('only for lamps that take an H7 bulb'));
+  put('svet','Lumeby','H4 headlight bulbs, 12 V 60/55 W, twin pack','LB-H4',10.95,NONE,'Bulbs','6 months','Aftermarket','Pair of halogen main and dipped beam bulbs for lamps that take an H4 bulb.',[['Cap','P43t'],['Power','60/55 W'],['Voltage','12 V'],['Pack size','2']],U('only for lamps that take an H4 bulb'));
+  put('svet','Lumeby','P21W bulb, 12 V 21 W','LB-P21',1.45,NONE,'Bulbs','6 months','Aftermarket','Filament bulb for brake, reversing and fog lights that take a P21W.',[['Cap','BA15s'],['Power','21 W'],['Voltage','12 V']],U('match the cap and voltage to your old bulb'));
+  put('svet','Lumeby','LED interior bulb, C10W, 12 V','LB-C10L',3.95,NONE,'Bulbs','12 months','Aftermarket','White LED festoon bulb for interior lights. Uses less power than a filament bulb.',[['Use','Interior light'],['Cap','SV8.5'],['Type','LED']],U('match the cap and voltage to your old bulb'));
+  put('svet','Lumeby','C5W bulb, 12 V 5 W, SV8.5','LB-C5',0.85,NONE,'Bulbs','6 months','Aftermarket','Festoon filament bulb for interior, glovebox, boot and number plate lights.',[['Power','5 W'],['Cap','SV8.5'],['Voltage','12 V']],U('match the cap and voltage to your old bulb'));
+  put('masla','Oakmere','Screenwash, ready to use, 5 litres','OM-SW5',5.95,NONE,'Screenwash','12 months','Aftermarket','Clears flies, tar, bird droppings and pollen from the windscreen.',[['Volume','5 litres']],U('any screenwash tank'));
+  put('masla','Oakmere','Fully synthetic engine oil 5W-30, 5 litres','OM-530',32.95,NONE,'Engine oils','12 months','Aftermarket','Fully synthetic oil for petrol and diesel engines that need a 5W-30 grade.',[['Viscosity','5W-30'],['Base','Fully synthetic'],['Volume','5 litres']],U('check the grade and approval in your handbook'));
+  put('masla','Oakmere','Semi-synthetic engine oil 10W-40, 5 litres','OM-1040',22.95,NONE,'Engine oils','12 months','Aftermarket','Semi-synthetic oil for older petrol and diesel engines that need a 10W-40 grade.',[['Viscosity','10W-40'],['Base','Semi-synthetic'],['Volume','5 litres']],U('check the grade and approval in your handbook'));
+  put('masla','Oakmere','Brake fluid DOT 4, 1 litre','OM-DOT4',7.95,NONE,'Brake fluid','12 months','Aftermarket','Brake and clutch fluid for systems that need DOT 4. Use a fresh, sealed bottle.',[['Grade','DOT 4'],['Volume','1 litre']],U('check the grade in your handbook'));
+  put('masla','Oakmere','Gear oil 75W-90 GL-4, 2 litres','OM-7590',18.95,NONE,'Gear oils','12 months','Aftermarket','For manual gearboxes that need a GL-4 75W-90 oil.',[['Viscosity','75W-90'],['API','GL-4'],['Volume','2 litres']],U('check the grade in your handbook'));
+  put('masla','Holtwick','Plastic fuel can, 10 litres, child-resistant cap','FC-10',14.95,NONE,'Fuel cans and funnels','12 months','Aftermarket','Red plastic can with a child-resistant cap, for petrol.',[['Volume','10 litres'],['Colour','Red'],['Material','Plastic']],U('any petrol car'));
+})();
 
 window.TIPS = {"dvig": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "rashod": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "podvesk": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "kuzov": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "elektr": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "tormoz": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "instr": "Check the size and the part number before you order.", "kpp": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "svet": "Match the cap type and the voltage to your old bulb before you order.", "masla": "Check the grade in your owner’s handbook before you order."};
 window.SUGGEST = Array.from(new Set([].concat.apply(window.CATS.map(function(c){ return c[1]; }), window.RAW.map(function(p){ return [p[2],p[10]]; })))).sort(function(a,b){ return a.length-b.length; });
@@ -2106,6 +2336,14 @@ a{color:#E01F26;text-decoration:none}
 a:hover{color:#B3161C;text-decoration:underline}
 :focus-visible{outline:2px solid #E01F26;outline-offset:2px}
 input,select,button,textarea{font-family:inherit}
+html{scroll-padding-top:130px}
+@media(max-width:700px){html{scroll-padding-top:350px}}
+main:focus{outline:none}
+.b{appearance:none;background:none;border:0;margin:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;color:inherit;cursor:pointer}
+.b.in:focus-visible{outline-offset:-2px}
+.sf:has(input:focus-visible){outline:2px solid #E01F26;outline-offset:2px}
+.onred :focus-visible{outline-color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 input[type=range][data-rng]{pointer-events:none;-webkit-appearance:none;appearance:none;background:transparent;border:none}
 input[type=range][data-rng]::-webkit-slider-runnable-track{background:transparent;border:none;height:26px}
 input[type=range][data-rng]::-moz-range-track{background:transparent;border:none;height:26px}
@@ -2134,29 +2372,29 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
 
 <header style="background:#fff;border-bottom:1px solid #E4E4E8;position:sticky;top:0;z-index:40">
   <div style="max-width:1320px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:28px;flex-wrap:wrap">
-    <div onClick="{{ goHome }}" style="cursor:pointer;display:flex;align-items:stretch;gap:0;flex:none">
+    <button type="button" class="b" onClick="{{ goHome }}" aria-label="Cogsby Car Parts, home page" style="display:flex;align-items:stretch;gap:0;flex:none">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjI2IDM2MiI+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0UwMjIyOCIgc3Ryb2tlLXdpZHRoPSIyNiI+CiAgPGNpcmNsZSBjeD0iMTgyIiBjeT0iMTgxIiByPSIxMzAiLz48Y2lyY2xlIGN4PSIxODIiIGN5PSIxODEiIHI9IjYyIi8+CjwvZz4KPHBhdGggZD0iTTE4MiA1MWExMzAgMTMwIDAgMCAwLTkyIDM4bDkyIDkyeiIgZmlsbD0iI0UwMjIyOCIvPgo8ZyBmaWxsPSIjRTAyMjI4Ij48Y2lyY2xlIGN4PSIxODIiIGN5PSIxMzkiIHI9IjE1Ii8+PGNpcmNsZSBjeD0iMTgyIiBjeT0iMjIzIiByPSIxNSIvPgo8Y2lyY2xlIGN4PSIxNDAiIGN5PSIxODEiIHI9IjE1Ii8+PGNpcmNsZSBjeD0iMjI0IiBjeT0iMTgxIiByPSIxNSIvPjwvZz4KPHRleHQgeD0iMzc0IiB5PSIxNzYiIGZpbGw9IiNFMDIyMjgiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjaywgQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIKICAgICAgZm9udC1zaXplPSIxNTIiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc3R5bGU9Iml0YWxpYyIKICAgICAgdGV4dExlbmd0aD0iNzgwIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmdBbmRHbHlwaHMiPkNPR1NCWTwvdGV4dD4KPHRleHQgeD0iMzc0IiB5PSIzMDAiIGZpbGw9IiNFMDIyMjgiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjaywgQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIKICAgICAgZm9udC1zaXplPSIxMDQiIGZvbnQtd2VpZ2h0PSI5MDAiCiAgICAgIHRleHRMZW5ndGg9Ijc4MCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nQW5kR2x5cGhzIj5DQVIgUEFSVFM8L3RleHQ+PC9zdmc+" alt="Cogsby Car Parts" style="height:46px;width:auto;display:block;flex:none">
-    </div>
+    </button>
     <nav style="display:flex;gap:26px;flex-wrap:wrap">
-      <span onClick="{{ goHome }}" style="cursor:pointer;font:600 13.5px/1 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#141414;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .18s,color .18s" style-hover="color:#E01F26;border-bottom-color:#E01F26">Home</span>
-      <span onClick="{{ goCatalogAll }}" style="cursor:pointer;font:600 13.5px/1 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#141414;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .18s,color .18s" style-hover="color:#E01F26;border-bottom-color:#E01F26">Catalogue</span>
-      <span onClick="{{ goDelivery }}" style="cursor:pointer;font:600 13.5px/1 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#141414;padding:6px 0;border-bottom:2px solid {{ navDeliveryBd }};transition:border-color .18s,color .18s" style-hover="color:#E01F26;border-bottom-color:#E01F26">Payment and delivery</span>
-      <span onClick="{{ goContacts }}" style="cursor:pointer;font:600 13.5px/1 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#141414;padding:6px 0;border-bottom:2px solid {{ navContactsBd }};transition:border-color .18s,color .18s" style-hover="color:#E01F26;border-bottom-color:#E01F26">Contact</span>
+      <button type="button" class="b" onClick="{{ goHome }}" style="font:600 13.5px/1 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#141414;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .18s,color .18s" style-hover="color:#E01F26;border-bottom-color:#E01F26">Home</button>
+      <button type="button" class="b" onClick="{{ goCatalogAll }}" style="font:600 13.5px/1 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#141414;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .18s,color .18s" style-hover="color:#E01F26;border-bottom-color:#E01F26">Catalogue</button>
+      <button type="button" class="b" onClick="{{ goDelivery }}" aria-current="{{ isDelivery }}" style="font:600 13.5px/1 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#141414;padding:6px 0;border-bottom:2px solid {{ navDeliveryBd }};transition:border-color .18s,color .18s" style-hover="color:#E01F26;border-bottom-color:#E01F26">Payment and delivery</button>
+      <button type="button" class="b" onClick="{{ goContacts }}" aria-current="{{ isContacts }}" style="font:600 13.5px/1 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#141414;padding:6px 0;border-bottom:2px solid {{ navContactsBd }};transition:border-color .18s,color .18s" style-hover="color:#E01F26;border-bottom-color:#E01F26">Contact</button>
     </nav>
     <span style="flex:1"></span>
     <div style="display:flex;align-items:center;gap:12px;flex:1 1 320px;min-width:260px;max-width:560px">
-      <div style="flex:1;min-width:0;display:flex;align-items:center;border:1px solid #E4E4E8;border-radius:3px;height:38px;transition:border-color .18s" style-hover="border-color:#141414">
-        <span onClick="{{ hdrSubmit }}" style="width:36px;display:grid;place-items:center;cursor:pointer;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b6b75" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg></span>
-        <input value="{{ catQ }}" onChange="{{ onHdrQ }}" onKeyDown="{{ onHdrEnter }}" placeholder="Search parts" style="flex:1;min-width:0;height:36px;border:none;outline:none;background:none;font:500 13.5px 'Manrope',sans-serif;color:#141414">
+      <div class="sf" style="flex:1;min-width:0;display:flex;align-items:center;border:1px solid #E4E4E8;border-radius:3px;height:38px;transition:border-color .18s" style-hover="border-color:#141414">
+        <button type="button" class="b" onClick="{{ hdrSubmit }}" aria-label="Search" style="width:36px;display:grid;place-items:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b6b75" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg></button>
+        <input aria-label="Search parts" value="{{ catQ }}" onChange="{{ onHdrQ }}" onKeyDown="{{ onHdrEnter }}" placeholder="Search parts" style="flex:1;min-width:0;height:36px;border:none;outline:none;background:none;font:500 13.5px 'Manrope',sans-serif;color:#141414">
       </div>
       <div style="display:flex;gap:6px;flex:none">
         <button onClick="{{ goHomeSearch }}" style="height:38px;padding:0 12px;background:#fff;border:1px solid #E4E4E8;border-radius:3px;cursor:pointer;font:700 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#141414;white-space:nowrap;transition:border-color .18s,color .18s" style-hover="border-color:#E01F26;color:#E01F26">Car</button>
         <button onClick="{{ goHomeVin }}" style="height:38px;padding:0 12px;background:#fff;border:1px solid #E4E4E8;border-radius:3px;cursor:pointer;font:700 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#141414;white-space:nowrap;transition:border-color .18s,color .18s" style-hover="border-color:#E01F26;color:#E01F26">VIN</button>
       </div>
-      <div onClick="{{ goCart }}" style="display:flex;align-items:center;gap:8px;cursor:pointer;position:relative">
+      <button type="button" class="b" onClick="{{ goCart }}" aria-label="{{ cartLabel }}" style="display:flex;align-items:center;gap:8px;position:relative">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8"><path d="M3 4h3l2.4 11h9.7l2.2-8H7"></path><circle cx="10" cy="19.5" r="1.6"></circle><circle cx="17.5" cy="19.5" r="1.6"></circle></svg>
         <span key="{{ cartKey }}" style="min-width:21px;height:21px;padding:0 5px;background:#E01F26;color:#fff;border-radius:11px;display:grid;place-items:center;font:800 11.5px 'Manrope',sans-serif;animation:pop .38s ease">{{ cartCount }}</span>
-      </div>
+      </button>
     </div>
   </div>
   <sc-if value="{{ hasCar }}" hint-placeholder-val="{{ false }}">
@@ -2165,15 +2403,16 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         <span style="font:600 11px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6b6b75">My car</span>
         <span style="display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #E01F26;border-left:4px solid #E01F26;padding:6px 12px;font:700 13px 'Manrope',sans-serif;color:#141414">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E01F26" stroke-width="1.9"><path d="M3 16l2-6h14l2 6zM6 16v3M18 16v3M8 10l1-4h6l1 4"></path></svg>{{ carLabel }}
-          <span onClick="{{ resetCar }}" aria-label="Remove this car" style="cursor:pointer;width:18px;height:18px;display:grid;place-items:center;flex:none;border-radius:9px;transition:background .14s" style-hover="background:#F4F4F6"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#8b8b95" stroke-width="2.6"><path d="M5 5l14 14M19 5L5 19"></path></svg></span>
+          <button type="button" class="b" onClick="{{ resetCar }}" aria-label="Remove this car" style="width:18px;height:18px;display:grid;place-items:center;flex:none;border-radius:9px;transition:background .14s" style-hover="background:#F4F4F6"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#8b8b95" stroke-width="2.6"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
         </span>
-        <span onClick="{{ resetCar }}" style="cursor:pointer;font:600 12.5px 'Manrope',sans-serif;color:#E01F26;text-decoration:underline">change</span>
+        <button type="button" class="b" onClick="{{ resetCar }}" aria-label="Change car" style="font:600 12.5px 'Manrope',sans-serif;color:#E01F26;text-decoration:underline">change</button>
       </div>
     </div>
   </sc-if>
 </header>
 
-<main style="flex:1">
+<main tabIndex="-1" style="flex:1">
+<div class="sr" role="status">{{ cartLabel }}</div>
 
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <div>
@@ -2187,7 +2426,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         
         <h1 style="font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(38px,5.2vw,64px);line-height:1.14;letter-spacing:.018em;text-transform:uppercase;color:#fff;margin:0 0 18px"><span style="color:#E01F26">Car parts</span><br><span style="white-space:nowrap">that fit your</span><br><span style="white-space:nowrap">make, model</span><br>and engine</h1><p style="font:500 16.5px/1.55 'Manrope',sans-serif;color:#b9b9c2;margin:0 0 26px;max-width:430px;text-wrap:pretty">Search by VIN, by car or by part number. Order for UK delivery, or collect from 1 Station Road, Demoford.</p>
         <div style="display:flex;flex-wrap:wrap;gap:26px">
-          <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">25</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#7d7d88;margin-top:4px">car makes</div></div>
+          <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">{{ makeCount }}</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#7d7d88;margin-top:4px">car makes</div></div>
           <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">2–5 days</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#7d7d88;margin-top:4px">for special orders</div></div>
           <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">14 days</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#7d7d88;margin-top:4px">to return a part</div></div>
         </div>
@@ -2197,9 +2436,9 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
       <div style="font:700 11px 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#b9b9c2;margin-bottom:10px">Find your parts</div>
       <div style="background:#fff;border-top:4px solid #E01F26;box-shadow:0 24px 60px rgba(0,0,0,.45)">
         <div style="display:flex;border-bottom:1px solid #E4E4E8">
-          <button onClick="{{ tabCar }}" style="flex:1;background:{{ tabCarBg }};color:{{ tabCarFg }};border:none;border-right:1px solid #E4E4E8;padding:15px 10px;cursor:pointer;font:700 12.5px 'Manrope',sans-serif;letter-spacing:.07em;text-transform:uppercase;transition:background .16s,color .16s">By car</button>
-          <button onClick="{{ tabVin }}" style="flex:1;background:{{ tabVinBg }};color:{{ tabVinFg }};border:none;border-right:1px solid #E4E4E8;padding:15px 10px;cursor:pointer;font:700 12.5px 'Manrope',sans-serif;letter-spacing:.07em;text-transform:uppercase;transition:background .16s,color .16s">By VIN</button>
-          <button onClick="{{ tabPart }}" style="flex:1;background:{{ tabPartBg }};color:{{ tabPartFg }};border:none;padding:15px 10px;cursor:pointer;font:700 12.5px 'Manrope',sans-serif;letter-spacing:.07em;text-transform:uppercase;transition:background .16s,color .16s">Part no. / name</button>
+          <button onClick="{{ tabCar }}" aria-pressed="{{ isTabCar }}" style="flex:1;background:{{ tabCarBg }};color:{{ tabCarFg }};border:none;border-right:1px solid #E4E4E8;padding:15px 10px;cursor:pointer;font:700 12.5px 'Manrope',sans-serif;letter-spacing:.07em;text-transform:uppercase;transition:background .16s,color .16s">By car</button>
+          <button onClick="{{ tabVin }}" aria-pressed="{{ isTabVin }}" style="flex:1;background:{{ tabVinBg }};color:{{ tabVinFg }};border:none;border-right:1px solid #E4E4E8;padding:15px 10px;cursor:pointer;font:700 12.5px 'Manrope',sans-serif;letter-spacing:.07em;text-transform:uppercase;transition:background .16s,color .16s">By VIN</button>
+          <button onClick="{{ tabPart }}" aria-pressed="{{ isTabPart }}" style="flex:1;background:{{ tabPartBg }};color:{{ tabPartFg }};border:none;padding:15px 10px;cursor:pointer;font:700 12.5px 'Manrope',sans-serif;letter-spacing:.07em;text-transform:uppercase;transition:background .16s,color .16s">Part no. / name</button>
         </div>
 
         <div style="padding:24px">
@@ -2210,10 +2449,10 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
                   <select value="{{ selBrand }}" onChange="{{ onBrand }}" style="width:100%;height:46px;padding:0 10px;border:1px solid #E4E4E8;border-radius:2px;background:#fff;font:600 14px 'Manrope',sans-serif;color:#141414;cursor:pointer">
                     <option value="">Choose a make</option>
                     <optgroup label="Popular makes">
-                      <sc-for list="{{ forBrands }}" as="b" hint-placeholder-count="8"><option value="{{ b }}">{{ b }}</option></sc-for>
+                      <sc-for list="{{ popularMakes }}" as="b" hint-placeholder-count="8"><option value="{{ b }}">{{ b }}</option></sc-for>
                     </optgroup>
                     <optgroup label="Other makes">
-                      <sc-for list="{{ domBrands }}" as="b" hint-placeholder-count="5"><option value="{{ b }}">{{ b }}</option></sc-for>
+                      <sc-for list="{{ otherMakes }}" as="b" hint-placeholder-count="5"><option value="{{ b }}">{{ b }}</option></sc-for>
                     </optgroup>
                   </select>
                 </label>
@@ -2237,7 +2476,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
                 </label>
               </div>
               <button onClick="{{ submitCar }}" disabled="{{ noEngine }}" style="margin-top:18px;width:100%;height:52px;background:{{ ctaBg }};color:#fff;border:none;border-radius:2px;cursor:pointer;font:700 14px 'Manrope',sans-serif;letter-spacing:.11em;text-transform:uppercase;transition:background .16s" style-hover="background:#B3161C">Find parts</button>
-              <p style="margin:12px 0 0;font:500 12.5px/1.5 'Manrope',sans-serif;color:#6b6b75">Can’t see your version? Call <a href="tel:+441632960142">01632 960142</a>and we’ll look it up by VIN.</p>
+              <p style="margin:12px 0 0;font:500 12.5px/1.5 'Manrope',sans-serif;color:#6b6b75">Can’t see your version? Call <a href="tel:+441632960142">01632 960142</a> and we’ll look it up by VIN.</p>
             </div>
           </sc-if>
 
@@ -2245,7 +2484,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
             <div>
               <span style="display:block;font:700 10.5px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6b6b75;margin-bottom:6px">Vehicle identification number (VIN)</span>
               <div style="position:relative">
-                <input value="{{ vin }}" onChange="{{ onVin }}" placeholder="WBA3A5C55CF256987" maxLength="17" style="width:100%;height:52px;padding:0 78px 0 14px;border:1px solid #E4E4E8;border-radius:2px;font:500 17px 'JetBrains Mono',monospace;white-space:nowrap;letter-spacing:clamp(0px,calc((100vw - 353px) / 17),.12em);text-transform:uppercase;color:#141414">
+                <input aria-label="Vehicle identification number (VIN)" value="{{ vin }}" onChange="{{ onVin }}" placeholder="WBA3A5C55CF256987" maxLength="17" style="width:100%;height:52px;padding:0 78px 0 14px;border:1px solid #E4E4E8;border-radius:2px;font:500 17px 'JetBrains Mono',monospace;white-space:nowrap;letter-spacing:clamp(0px,calc((100vw - 353px) / 17),.12em);text-transform:uppercase;color:#141414">
                 <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font:500 13px 'JetBrains Mono',monospace;white-space:nowrap;color:{{ vinCountColor }}">{{ vinCount }} / 17</span>
               </div>
               <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:9px">
@@ -2258,7 +2497,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
                 <div style="margin-top:18px;border:1px solid #E4E4E8;background:#fff">
                   <div style="background:#141414;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
                     <span style="font:700 10.5px 'Manrope',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#fff">VIN details</span>
-                    <span onClick="{{ vinAgain }}" style="cursor:pointer;font:600 11.5px 'Manrope',sans-serif;color:#b9b9c2;text-decoration:underline">Try another VIN</span>
+                    <button type="button" class="b" onClick="{{ vinAgain }}" style="font:600 11.5px 'Manrope',sans-serif;color:#b9b9c2;text-decoration:underline">Try another VIN</button>
                   </div>
                   <div style="padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px">
                     <div>
@@ -2289,7 +2528,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
 
                   <sc-if value="{{ vinHasModels }}" hint-placeholder-val="{{ true }}">
                     <div style="border-top:1px solid #E4E4E8;background:#F4F4F6;padding:14px">
-                      <div style="font:500 12.5px/1.5 'Manrope',sans-serif;color:#4a4a54;margin-bottom:10px">We read the make and year from the VIN. Choose the model and engine to see parts.</div>
+                      <div style="font:500 12.5px/1.5 'Manrope',sans-serif;color:#4a4a54;margin-bottom:10px">{{ vinHelp }}</div>
                       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
                         <label style="display:block"><span style="display:block;font:700 10.5px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6b6b75;margin-bottom:6px">Model</span>
                           <select value="{{ selVinModel }}" onChange="{{ onVinModel }}" style="width:100%;height:46px;padding:0 10px;border:1px solid #E4E4E8;border-radius:2px;background:#fff;font:600 14px 'Manrope',sans-serif;color:#141414;cursor:pointer">
@@ -2297,6 +2536,12 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
                             <sc-for list="{{ vinModels }}" as="m" hint-placeholder-count="3"><option value="{{ m }}">{{ m }}</option></sc-for>
                           </select>
                         </label>
+                        <sc-if value="{{ vinNeedsYear }}" hint-placeholder-val="{{ false }}"><label style="display:block"><span style="display:block;font:700 10.5px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6b6b75;margin-bottom:6px">Year</span>
+                          <select value="{{ selVinYear }}" onChange="{{ onVinYear }}" disabled="{{ vinNoModel }}" style="width:100%;height:46px;padding:0 10px;border:1px solid #E4E4E8;border-radius:2px;background:{{ vinYearBg }};font:600 14px 'Manrope',sans-serif;color:#141414;cursor:pointer">
+                            <option value="">{{ vinYearPh }}</option>
+                            <sc-for list="{{ vinYears }}" as="y" hint-placeholder-count="3"><option value="{{ y }}">{{ y }}</option></sc-for>
+                          </select>
+                        </label></sc-if>
                         <label style="display:block"><span style="display:block;font:700 10.5px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6b6b75;margin-bottom:6px">Engine</span>
                           <select value="{{ selVinEngine }}" onChange="{{ onVinEngine }}" disabled="{{ vinEngDisabled }}" style="width:100%;height:46px;padding:0 10px;border:1px solid #E4E4E8;border-radius:2px;background:{{ vinEngBg }};font:600 14px 'Manrope',sans-serif;color:#141414;cursor:pointer">
                             <option value="">{{ vinEngPh }}</option>
@@ -2310,7 +2555,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
 
                   <sc-if value="{{ vinNoModels }}" hint-placeholder-val="{{ false }}">
                     <div style="border-top:1px solid #E4E4E8;background:#F4F4F6;padding:14px">
-                      <div style="font:500 12.5px/1.5 'Manrope',sans-serif;color:#4a4a54;margin-bottom:9px">We can’t match this VIN to a make in our list. Check it for typing mistakes, or call us and we’ll look it up.</div>
+                      <div style="font:500 12.5px/1.5 'Manrope',sans-serif;color:#4a4a54;margin-bottom:9px">We don’t list parts online for this VIN. Check it for typing mistakes, or call us and we’ll look it up.</div>
                       <a href="tel:+441632960142" style="font:700 15px 'JetBrains Mono',monospace;white-space:nowrap">01632 960142</a>
                     </div>
                   </sc-if>
@@ -2323,7 +2568,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
             <div>
               <span style="display:block;font:700 10.5px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6b6b75;margin-bottom:6px">Part number, name or brand</span>
               <div style="position:relative">
-                <input value="{{ partQ }}" onChange="{{ onPartQ }}" onKeyDown="{{ onPartEnter }}" placeholder="Try “filter” or W92021" style="width:100%;height:52px;padding:0 14px;border:1px solid #E4E4E8;border-radius:2px;font:500 15px 'JetBrains Mono',monospace;white-space:nowrap;color:#141414">
+                <input aria-label="Part number, name or brand" value="{{ partQ }}" onChange="{{ onPartQ }}" onKeyDown="{{ onPartEnter }}" placeholder="Try “filter” or OFP-1011" style="width:100%;height:52px;padding:0 14px;border:1px solid #E4E4E8;border-radius:2px;font:500 15px 'JetBrains Mono',monospace;white-space:nowrap;color:#141414">
                 <sc-if value="{{ partLoading }}" hint-placeholder-val="{{ false }}">
                   <div style="position:absolute;left:0;right:0;top:54px;background:#fff;border:1px solid #E4E4E8;box-shadow:0 16px 34px rgba(20,20,20,.14);padding:10px;z-index:20">
                     <div style="height:16px;margin:8px 0;background:linear-gradient(90deg,#eee 8%,#f7f7f9 18%,#eee 33%);background-size:600px 100%;animation:shimmer 1.1s linear infinite"></div>
@@ -2333,14 +2578,14 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
                 </sc-if>
                 <sc-if value="{{ showSuggest }}" hint-placeholder-val="{{ false }}">
                   <div style="position:absolute;left:0;right:0;top:54px;background:#fff;border:1px solid #E4E4E8;box-shadow:0 16px 34px rgba(20,20,20,.14);z-index:20;max-height:280px;overflow:auto">
-                    <sc-for list="{{ phraseSug }}" as="w" hint-placeholder-count="3"><div onClick="{{ w.pick }}" style="padding:10px 14px;border-bottom:1px solid #F0F0F3;cursor:pointer;display:flex;align-items:center;gap:10px" style-hover="background:#F4F4F6"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9a9aa2" stroke-width="2" style="flex:none"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4-4"></path></svg><span style="font:600 13.5px 'Manrope',sans-serif;color:#141414;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ w.label }}</span><span style="flex:1"></span><span style="font:600 10.5px 'Manrope',sans-serif;color:#9a9aa2;text-transform:uppercase;letter-spacing:.08em;flex:none">search</span></div></sc-for>
+                    <sc-for list="{{ phraseSug }}" as="w" hint-placeholder-count="3"><button type="button" class="b in" onClick="{{ w.pick }}" style="width:100%;padding:10px 14px;border-bottom:1px solid #F0F0F3;display:flex;align-items:center;gap:10px" style-hover="background:#F4F4F6"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9a9aa2" stroke-width="2" style="flex:none"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4-4"></path></svg><span style="font:600 13.5px 'Manrope',sans-serif;color:#141414;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ w.label }}</span><span style="flex:1"></span><span style="font:600 10.5px 'Manrope',sans-serif;color:#9a9aa2;text-transform:uppercase;letter-spacing:.08em;flex:none">search</span></button></sc-for>
                     <sc-for list="{{ suggestions }}" as="s" hint-placeholder-count="4">
-                      <div onClick="{{ s.open }}" style="padding:11px 14px;border-bottom:1px solid #F0F0F3;cursor:pointer;display:flex;align-items:center;gap:12px" style-hover="background:#F4F4F6">
+                      <button type="button" class="b in" onClick="{{ s.open }}" style="width:100%;padding:11px 14px;border-bottom:1px solid #F0F0F3;display:flex;align-items:center;gap:12px" style-hover="background:#F4F4F6">
                         <span style="font:600 13px 'JetBrains Mono',monospace;white-space:nowrap;color:#E01F26;flex:none">{{ s.oem }}</span>
                         <span style="font:600 13px 'Manrope',sans-serif;color:#141414;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ s.brand }} · {{ s.name }}</span>
                         <span style="flex:1"></span>
                         <span style="font:700 13px 'Manrope',sans-serif;flex:none">{{ s.priceFmt }}</span>
-                      </div>
+                      </button>
                     </sc-for>
                   </div>
                 </sc-if>
@@ -2358,17 +2603,17 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
     <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:22px">
       <h2 style="font-family:'Oswald',sans-serif;font-weight:600;font-size:30px;letter-spacing:.01em;text-transform:uppercase;margin:0">Catalogue</h2>
       <span style="height:2px;flex:1;background:#E4E4E8"></span>
-      <span onClick="{{ goCatalogAll }}" style="cursor:pointer;font:700 12px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#E01F26">See all parts →</span>
+      <button type="button" class="b" onClick="{{ goCatalogAll }}" style="font:700 12px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#E01F26">See all parts →</button>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
       <sc-for list="{{ categories }}" as="c" hint-placeholder-count="12">
-        <div onClick="{{ c.open }}" style="cursor:pointer;border:1px solid #E4E4E8;background:#fff;padding:18px 16px;display:flex;flex-direction:column;gap:14px;min-height:118px;transition:border-color .18s,box-shadow .18s,transform .18s" style-hover="border-color:#E01F26;box-shadow:0 8px 20px rgba(20,20,20,.09);transform:translateY(-2px)">
+        <button type="button" class="b" onClick="{{ c.open }}" style="width:100%;border:1px solid #E4E4E8;background:#fff;padding:18px 16px;display:flex;flex-direction:column;gap:14px;min-height:118px;transition:border-color .18s,box-shadow .18s,transform .18s" style-hover="border-color:#E01F26;box-shadow:0 8px 20px rgba(20,20,20,.09);transform:translateY(-2px)">
           <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#E01F26" stroke-width="1.4" stroke-linecap="round"><path sc-camel-d="{{ c.icon }}"></path></svg>
           <div>
             <div style="font:700 14px/1.3 'Manrope',sans-serif;color:#141414">{{ c.name }}</div>
-            <div style="font:500 12px 'Manrope',sans-serif;color:#8b8b95;margin-top:4px">{{ c.count }} parts</div>
+            <div style="font:500 12px 'Manrope',sans-serif;color:#8b8b95;margin-top:4px">{{ c.countLabel }}</div>
           </div>
-        </div>
+        </button>
       </sc-for>
     </div>
   </section>
@@ -2377,7 +2622,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
 
   <section style="background:#E01F26;margin-top:46px">
     <div style="max-width:1320px;margin:0 auto;padding:32px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px">
-      <div style="display:flex;gap:13px;align-items:flex-start"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" style="flex:none"><path d="M4 6h16M4 12h10M4 18h16M17 10l3 3-3 3"></path></svg><div><div style="font:800 15px 'Manrope',sans-serif;color:#fff">25 car makes, 10 categories</div><div style="font:500 13px/1.45 'Manrope',sans-serif;color:rgba(255,255,255,.82);margin-top:3px">From oil filters to driveshafts</div></div></div>
+      <div style="display:flex;gap:13px;align-items:flex-start"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" style="flex:none"><path d="M4 6h16M4 12h10M4 18h16M17 10l3 3-3 3"></path></svg><div><div style="font:800 15px 'Manrope',sans-serif;color:#fff">{{ makeCount }} car makes, 10 categories</div><div style="font:500 13px/1.45 'Manrope',sans-serif;color:rgba(255,255,255,.82);margin-top:3px">From oil filters to clutch kits</div></div></div>
       <div style="display:flex;gap:13px;align-items:flex-start"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" style="flex:none"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"></path><circle cx="7" cy="18" r="1.8"></circle><circle cx="18" cy="18" r="1.8"></circle></svg><div><div style="font:800 15px 'Manrope',sans-serif;color:#fff">In stock or to order</div><div style="font:500 13px/1.45 'Manrope',sans-serif;color:rgba(255,255,255,.82);margin-top:3px">Special orders take 2–5 days</div></div></div>
       <div style="display:flex;gap:13px;align-items:flex-start"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" style="flex:none"><path d="M12 3l8 3v6c0 5-3.6 8.2-8 9-4.4-.8-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg><div><div style="font:800 15px 'Manrope',sans-serif;color:#fff">We check the fit by VIN</div><div style="font:500 13px/1.45 'Manrope',sans-serif;color:rgba(255,255,255,.82);margin-top:3px">Wrong part? Exchange or refund</div></div></div>
       <div style="display:flex;gap:13px;align-items:flex-start"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" style="flex:none"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><div><div style="font:800 15px 'Manrope',sans-serif;color:#fff">Click and collect</div><div style="font:500 13px/1.45 'Manrope',sans-serif;color:rgba(255,255,255,.82);margin-top:3px">Same day if in stock</div></div></div>
@@ -2391,8 +2636,8 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
 <sc-if value="{{ isCatalog }}" hint-placeholder-val="{{ false }}">
 <div style="max-width:1320px;margin:0 auto;padding:20px 20px 60px">
   <div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Manrope',sans-serif;color:#8b8b95;margin-bottom:14px;flex-wrap:wrap">
-    <span onClick="{{ goHome }}" style="cursor:pointer;color:#6b6b75">Home</span><span>/</span>
-    <span onClick="{{ goCatalogAll }}" style="cursor:pointer;color:#6b6b75">Catalogue</span><span>/</span>
+    <button type="button" class="b" onClick="{{ goHome }}" style="color:#6b6b75">Home</button><span>/</span>
+    <button type="button" class="b" onClick="{{ goCatalogAll }}" style="color:#6b6b75">Catalogue</button><span>/</span>
     <span style="color:#141414;font-weight:700">{{ catTitle }}</span>
   </div>
   <div style="display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:3px solid #141414;padding-bottom:14px;margin-bottom:22px">
@@ -2401,24 +2646,24 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
   </div>
 
   <div style="position:relative;margin-bottom:22px;max-width:620px">
-    <div style="display:flex;border:1px solid #141414">
+    <div class="sf" style="display:flex;border:1px solid #141414">
       <div style="width:46px;display:grid;place-items:center;flex:none">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b6b75" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg>
       </div>
-      <input value="{{ catQ }}" onChange="{{ onCatQ }}" onFocus="{{ onCatFocus }}" placeholder="Part, brand or part number" style="flex:1;height:48px;border:none;outline:none;font:500 14.5px 'Manrope',sans-serif;color:#141414;background:#fff">
+      <input aria-label="Search this catalogue by part, brand or part number" value="{{ catQ }}" onChange="{{ onCatQ }}" onFocus="{{ onCatFocus }}" onKeyDown="{{ onCatKey }}" placeholder="Part, brand or part number" style="flex:1;height:48px;border:none;outline:none;font:500 14.5px 'Manrope',sans-serif;color:#141414;background:#fff">
       <sc-if value="{{ hasCatQ }}" hint-placeholder-val="{{ false }}">
-        <span onClick="{{ clearCatQ }}" style="width:46px;display:grid;place-items:center;cursor:pointer;flex:none;font:500 20px 'Manrope',sans-serif;color:#8b8b95">×</span>
+        <button type="button" class="b" onClick="{{ clearCatQ }}" aria-label="Clear search" style="width:46px;display:grid;place-items:center;flex:none;font:500 20px 'Manrope',sans-serif;color:#8b8b95">×</button>
       </sc-if>
     </div>
 
     <sc-if value="{{ showCatSug }}" hint-placeholder-val="{{ false }}">
       <div style="position:absolute;left:0;right:0;top:50px;background:#fff;border:1px solid #E4E4E8;box-shadow:0 18px 40px rgba(20,20,20,.16);z-index:30">
         <sc-for list="{{ catSug }}" as="sg" hint-placeholder-count="5">
-          <div onClick="{{ sg.pick }}" style="display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;border-bottom:1px solid #F0F0F3" style-hover="background:#F4F4F6">
+          <button type="button" class="b in" onClick="{{ sg.pick }}" style="width:100%;display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #F0F0F3" style-hover="background:#F4F4F6">
             <span style="flex:1;font:600 13.5px 'Manrope',sans-serif;color:#141414">{{ sg.label }}</span>
             <span style="font:600 10px 'Manrope',sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#8b8b95">{{ sg.kind }}</span>
             <span style="font:500 12px 'JetBrains Mono',monospace;white-space:nowrap;color:#9a9aa4">{{ sg.count }}</span>
-          </div>
+          </button>
         </sc-for>
       </div>
     </sc-if>
@@ -2433,17 +2678,17 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
       <div style="border:1px solid #E4E4E8;background:#fff">
         <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #E4E4E8;background:#F4F4F6">
           <span style="font:700 12.5px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase">Filters</span>
-          <span onClick="{{ resetFilters }}" style="cursor:pointer;font:600 12px 'Manrope',sans-serif;color:#E01F26;text-decoration:underline">Clear all</span>
+          <button type="button" class="b" onClick="{{ resetFilters }}" style="font:600 12px 'Manrope',sans-serif;color:#E01F26;text-decoration:underline">Clear all</button>
         </div>
 
         <div style="padding:16px;border-bottom:1px solid #E4E4E8">
           <div style="font:700 11px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6b6b75;margin-bottom:11px">Catalogue</div>
           <div style="display:flex;flex-direction:column;gap:2px">
             <sc-for list="{{ catFilters }}" as="c" hint-placeholder-count="11">
-              <div onClick="{{ c.pick }}" style="display:flex;align-items:center;gap:9px;cursor:pointer;padding:7px 9px;background:{{ c.bg }};transition:background .14s" style-hover="background:{{ c.hoverBg }}">
+              <button type="button" class="b in" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="width:100%;display:flex;align-items:center;gap:9px;padding:7px 9px;background:{{ c.bg }};transition:background .14s" style-hover="background:{{ c.hoverBg }}">
                 <span style="flex:1;font-family:'Manrope',sans-serif;font-size:13.5px;font-weight:{{ c.weight }};color:{{ c.fg }}">{{ c.name }}</span>
                 <span style="font:500 12px 'JetBrains Mono',monospace;white-space:nowrap;color:{{ c.countFg }}">{{ c.count }}</span>
-              </div>
+              </button>
             </sc-for>
           </div>
         </div>
@@ -2471,8 +2716,8 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
           <div style="position:relative;height:26px">
             <div style="position:absolute;top:11px;left:0;right:0;height:4px;background:#E4E4E8"></div>
             <div style="position:absolute;top:11px;height:4px;background:#E01F26;left:{{ trackLeft }};right:{{ trackRight }}"></div>
-            <input type="range" data-rng="min" min="0" max="300" step="5" value="{{ pMin }}" onChange="{{ onPMin }}" style="position:absolute;left:0;right:0;top:0;width:100%;margin:0;height:26px;z-index:3">
-            <input type="range" data-rng="max" min="0" max="300" step="5" value="{{ pMax }}" onChange="{{ onPMax }}" style="position:absolute;left:0;right:0;top:0;width:100%;margin:0;height:26px;z-index:2">
+            <input type="range" data-rng="min" aria-label="Lowest price in pounds" min="0" max="300" step="5" value="{{ pMin }}" onChange="{{ onPMin }}" style="position:absolute;left:0;right:0;top:0;width:100%;margin:0;height:26px;z-index:3">
+            <input type="range" data-rng="max" aria-label="Highest price in pounds" min="0" max="300" step="5" value="{{ pMax }}" onChange="{{ onPMax }}" style="position:absolute;left:0;right:0;top:0;width:100%;margin:0;height:26px;z-index:2">
           </div>
         </div>
 
@@ -2504,13 +2749,13 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         <span style="font:700 11px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6b6b75">Sort by</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <sc-for list="{{ sortOpts }}" as="s" hint-placeholder-count="4">
-            <span onClick="{{ s.pick }}" style="cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap;padding:7px 11px;font:600 12.5px 'Manrope',sans-serif;border:1px solid {{ s.bd }};background:{{ s.bg }};color:{{ s.fg }};transition:all .16s">{{ s.label }}</span>
+            <button type="button" class="b" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="display:inline-flex;align-items:center;white-space:nowrap;padding:7px 11px;font:600 12.5px 'Manrope',sans-serif;border:1px solid {{ s.bd }};background:{{ s.bg }};color:{{ s.fg }};transition:all .16s">{{ s.label }}</button>
           </sc-for>
         </div>
         <span style="flex:1"></span>
         <div style="display:flex;gap:0;border:1px solid #E4E4E8">
-          <button onClick="{{ setGrid }}" aria-label="Grid view" style="width:34px;height:34px;display:grid;place-items:center;border:none;cursor:pointer;background:{{ gridBg }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="{{ gridFg }}"><rect x="3" y="3" width="8" height="8"></rect><rect x="13" y="3" width="8" height="8"></rect><rect x="3" y="13" width="8" height="8"></rect><rect x="13" y="13" width="8" height="8"></rect></svg></button>
-          <button onClick="{{ setList }}" aria-label="List view" style="width:34px;height:34px;display:grid;place-items:center;border:none;border-left:1px solid #E4E4E8;cursor:pointer;background:{{ listBg }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="{{ listFg }}"><rect x="3" y="4" width="18" height="4"></rect><rect x="3" y="10" width="18" height="4"></rect><rect x="3" y="16" width="18" height="4"></rect></svg></button>
+          <button onClick="{{ setGrid }}" aria-pressed="{{ onGrid }}" aria-label="Grid view" style="width:34px;height:34px;display:grid;place-items:center;border:none;cursor:pointer;background:{{ gridBg }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="{{ gridFg }}"><rect x="3" y="3" width="8" height="8"></rect><rect x="13" y="3" width="8" height="8"></rect><rect x="3" y="13" width="8" height="8"></rect><rect x="13" y="13" width="8" height="8"></rect></svg></button>
+          <button onClick="{{ setList }}" aria-pressed="{{ onList }}" aria-label="List view" style="width:34px;height:34px;display:grid;place-items:center;border:none;border-left:1px solid #E4E4E8;cursor:pointer;background:{{ listBg }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="{{ listFg }}"><rect x="3" y="4" width="18" height="4"></rect><rect x="3" y="10" width="18" height="4"></rect><rect x="3" y="16" width="18" height="4"></rect></svg></button>
         </div>
       </div>
 
@@ -2519,11 +2764,11 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
           <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#c9c9d0" stroke-width="1.4" style="margin-bottom:16px"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21M8 10.5h5"></path></svg>
           <div style="font-family:'Oswald',sans-serif;font-size:24px;text-transform:uppercase;margin-bottom:8px">No parts found</div>
           <sc-if value="{{ hasCatFix }}" hint-placeholder-val="{{ false }}">
-            <div style="font:500 14px 'Manrope',sans-serif;color:#4a4a54;margin-bottom:12px">Did you mean <span onClick="{{ catFixPick }}" style="cursor:pointer;font-weight:800;color:#E01F26;text-decoration:underline">{{ catFixLabel }}</span></div>
+            <div style="font:500 14px 'Manrope',sans-serif;color:#4a4a54;margin-bottom:12px">Did you mean <button type="button" class="b" onClick="{{ catFixPick }}" style="font-weight:800;color:#E01F26;text-decoration:underline">{{ catFixLabel }}</button></div>
           </sc-if>
-          <div style="font:500 14px/1.55 'Manrope',sans-serif;color:#6b6b75;max-width:420px;margin:0 auto 16px">Call us and we’ll find it by VIN, or bring the old part in.</div>
+          <div style="font:500 14px/1.55 'Manrope',sans-serif;color:#6b6b75;max-width:420px;margin:0 auto 16px">{{ emptyText }}</div>
           <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a href="tel:+441632960142" style="font:700 16px 'JetBrains Mono',monospace;white-space:nowrap">01632 960142</a><a href="tel:+447700900142" style="font:700 16px 'JetBrains Mono',monospace;white-space:nowrap">07700 900142</a></div>
-          <button onClick="{{ resetFilters }}" style="margin-top:20px;height:44px;padding:0 22px;background:#141414;color:#fff;border:none;cursor:pointer;font:700 12.5px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase">Clear filters</button>
+          <button onClick="{{ emptyAction }}" style="margin-top:20px;height:44px;padding:0 22px;background:#141414;color:#fff;border:none;cursor:pointer;font:700 12.5px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase">{{ emptyLabel }}</button>
         </div>
       </sc-if>
 
@@ -2531,22 +2776,23 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:14px">
           <sc-for list="{{ page }}" as="p" hint-placeholder-count="9">
             <div style="border:1px solid #E4E4E8;background:#fff;display:flex;flex-direction:column;animation:fadeup .22s ease both;transition:transform .18s,box-shadow .18s,border-color .18s" style-hover="transform:translateY(-4px);box-shadow:0 12px 26px rgba(20,20,20,.13);border-color:#d3d3da">
-              <div onClick="{{ p.open }}" style="cursor:pointer;position:relative;background:#F4F4F6;border-bottom:1px solid #E4E4E8;height:158px;display:grid;place-items:center">
+              <button type="button" class="b in" onClick="{{ p.open }}" aria-label="{{ p.openLabel }}" style="width:100%;position:relative;background:#F4F4F6;border-bottom:1px solid #E4E4E8;height:158px;display:grid;place-items:center">
                 {{ p.photo }}<sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="58" height="58" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ p.icon }}"></path></svg></sc-if>
                 <span style="position:absolute;left:0;top:0;background:#141414;color:#fff;font:700 9px 'Manrope',sans-serif;letter-spacing:.1em;padding:5px 7px;text-transform:uppercase">{{ p.catName }}</span>
-              </div>
+              </button>
               <div style="padding:12px 13px 14px;display:flex;flex-direction:column;gap:7px;flex:1">
                 <div style="display:flex;justify-content:space-between;gap:8px"><span style="font:700 11px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8b8b95">{{ p.brand }}</span><span style="font:700 10px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9a9aa4">{{ p.orig }}</span></div>
-                <div onClick="{{ p.open }}" style="cursor:pointer;font:600 13.5px/1.35 'Manrope',sans-serif;min-height:36px">{{ p.name }}</div>
+                <button type="button" class="b" onClick="{{ p.open }}" style="width:100%;display:flex;align-items:flex-start;font:600 13.5px/1.35 'Manrope',sans-serif;min-height:36px">{{ p.name }}</button>
                 <div style="font:500 12px 'JetBrains Mono',monospace;white-space:nowrap;color:#6b6b75">No. {{ p.oem }}</div>
                 <sc-if value="{{ p.inStock }}" hint-placeholder-val="{{ true }}"><span style="align-self:flex-start;display:inline-flex;align-items:center;white-space:nowrap;font:700 11px 'Manrope',sans-serif;color:#1E9E5A;background:#E8F6EE;padding:4px 8px">{{ p.stockLabel }}</span></sc-if>
                 <sc-if value="{{ p.onOrder }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;display:inline-flex;align-items:center;white-space:nowrap;font:700 11px 'Manrope',sans-serif;color:#E08A00;background:#FDF3E0;padding:4px 8px">{{ p.stockLabel }}</span></sc-if>
                 <sc-if value="{{ p.fitsCar }}" hint-placeholder-val="{{ false }}">
                   <span style="display:flex;align-items:center;gap:6px;font:700 11.5px 'Manrope',sans-serif;color:#1E9E5A"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1E9E5A" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5"></path></svg>Fits your car</span>
                 </sc-if>
+                <sc-if value="{{ p.universal }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:6px;font:700 11.5px 'Manrope',sans-serif;color:#6b6b75">Universal part</span></sc-if>
                 <span style="flex:1"></span>
                 <div style="display:flex;align-items:baseline;gap:8px"><span style="font-family:'Oswald',sans-serif;font-size:23px">{{ p.priceFmt }}</span><sc-if value="{{ p.hasOld }}" hint-placeholder-val="{{ false }}"><span style="font:500 13px 'Manrope',sans-serif;color:#9a9aa4;text-decoration:line-through">{{ p.oldFmt }}</span></sc-if></div>
-                <button onClick="{{ p.add }}" style="height:40px;background:#E01F26;color:#fff;border:none;cursor:pointer;font:700 12px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:background .16s" style-hover="background:#B3161C">Add to basket</button>
+                <button onClick="{{ p.add }}" aria-label="{{ p.addName }}" aria-disabled="{{ p.full }}" style="height:40px;background:{{ p.addBg }};color:#fff;border:none;cursor:pointer;font:700 12px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:background .16s" style-hover="background:#B3161C">{{ p.addLabel }}</button>
               </div>
             </div>
           </sc-for>
@@ -2557,21 +2803,22 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         <div style="display:flex;flex-direction:column;gap:10px">
           <sc-for list="{{ page }}" as="p" hint-placeholder-count="6">
             <div style="border:1px solid #E4E4E8;background:#fff;display:flex;gap:16px;padding:14px;flex-wrap:wrap;animation:fadeup .22s ease both;transition:border-color .18s,box-shadow .18s" style-hover="border-color:#d3d3da;box-shadow:0 8px 18px rgba(20,20,20,.09)">
-              <div onClick="{{ p.open }}" style="cursor:pointer;flex:none;width:118px;height:100px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ p.photo }}<sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ p.icon }}"></path></svg></sc-if></div>
+              <button type="button" class="b" onClick="{{ p.open }}" aria-label="{{ p.openLabel }}" style="flex:none;width:118px;height:100px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ p.photo }}<sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ p.icon }}"></path></svg></sc-if></button>
               <div style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px">
                 <div style="font:700 11px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8b8b95">{{ p.brand }} · {{ p.orig }}</div>
-                <div onClick="{{ p.open }}" style="cursor:pointer;font:700 15.5px/1.3 'Manrope',sans-serif">{{ p.name }}</div>
+                <button type="button" class="b" onClick="{{ p.open }}" style="width:100%;display:flex;align-items:flex-start;font:700 15.5px/1.3 'Manrope',sans-serif">{{ p.name }}</button>
                 <div style="font:500 12.5px 'JetBrains Mono',monospace;color:#6b6b75">No. {{ p.oem }} · {{ p.catName }}</div>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
                   <sc-if value="{{ p.inStock }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;white-space:nowrap;font:700 11px 'Manrope',sans-serif;color:#1E9E5A;background:#E8F6EE;padding:4px 8px">{{ p.stockLabel }}</span></sc-if>
                   <sc-if value="{{ p.onOrder }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;white-space:nowrap;font:700 11px 'Manrope',sans-serif;color:#E08A00;background:#FDF3E0;padding:4px 8px">{{ p.stockLabel }}</span></sc-if>
                   <sc-if value="{{ p.fitsCar }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:6px;font:700 11.5px 'Manrope',sans-serif;color:#1E9E5A"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1E9E5A" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5"></path></svg>Fits your car</span></sc-if>
+                  <sc-if value="{{ p.universal }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:6px;font:700 11.5px 'Manrope',sans-serif;color:#6b6b75">Universal part</span></sc-if>
                 </div>
               </div>
               <div style="flex:none;width:180px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;justify-content:center">
                 <div style="display:flex;align-items:baseline;gap:8px"><span style="font-family:'Oswald',sans-serif;font-size:25px">{{ p.priceFmt }}</span><sc-if value="{{ p.hasOld }}" hint-placeholder-val="{{ false }}"><span style="font:500 13px 'Manrope',sans-serif;color:#9a9aa4;text-decoration:line-through">{{ p.oldFmt }}</span></sc-if></div>
-                <button onClick="{{ p.add }}" style="width:100%;height:42px;background:#E01F26;color:#fff;border:none;cursor:pointer;font:700 12px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase" style-hover="background:#B3161C">Add to basket</button>
-                <span onClick="{{ p.open }}" style="cursor:pointer;font:600 12.5px 'Manrope',sans-serif;color:#6b6b75;text-decoration:underline">Details</span>
+                <button onClick="{{ p.add }}" aria-label="{{ p.addName }}" aria-disabled="{{ p.full }}" style="width:100%;height:42px;background:{{ p.addBg }};color:#fff;border:none;cursor:pointer;font:700 12px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase" style-hover="background:#B3161C">{{ p.addLabel }}</button>
+                <button type="button" class="b" onClick="{{ p.open }}" aria-label="{{ p.detailsLabel }}" style="font:600 12.5px 'Manrope',sans-serif;color:#6b6b75;text-decoration:underline">Details</button>
               </div>
             </div>
           </sc-for>
@@ -2589,9 +2836,9 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
 <sc-if value="{{ isProduct }}" hint-placeholder-val="{{ false }}">
 <div style="max-width:1320px;margin:0 auto;padding:20px 20px 60px">
   <div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Manrope',sans-serif;color:#8b8b95;margin-bottom:18px;flex-wrap:wrap">
-    <span onClick="{{ goHome }}" style="cursor:pointer;color:#6b6b75">Home</span><span>/</span>
-    <span onClick="{{ goCatalogAll }}" style="cursor:pointer;color:#6b6b75">Catalogue</span><span>/</span>
-    <span onClick="{{ pr.openCat }}" style="cursor:pointer;color:#6b6b75">{{ pr.catName }}</span><span>/</span>
+    <button type="button" class="b" onClick="{{ goHome }}" style="color:#6b6b75">Home</button><span>/</span>
+    <button type="button" class="b" onClick="{{ goCatalogAll }}" style="color:#6b6b75">Catalogue</button><span>/</span>
+    <button type="button" class="b" onClick="{{ pr.openCat }}" style="color:#6b6b75">{{ pr.catName }}</button><span>/</span>
     <span style="color:#141414;font-weight:700">{{ pr.oem }}</span>
   </div>
 
@@ -2624,6 +2871,12 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
           <div><div style="font:800 13.5px 'Manrope',sans-serif;color:#14663c">Fits your car</div><div style="font:500 12.5px 'Manrope',sans-serif;color:#2f7a52;margin-top:2px">{{ carLabel }}</div></div>
         </div>
       </sc-if>
+      <sc-if value="{{ pr.universal }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#F4F4F6;border-left:4px solid #8b8b95;padding:12px 14px;margin-bottom:18px"><div style="font:800 13.5px 'Manrope',sans-serif;color:#141414">Universal part</div><div style="font:500 12.5px 'Manrope',sans-serif;color:#4a4a54;margin-top:2px">{{ pr.uniNote }}</div></div>
+      </sc-if>
+      <sc-if value="{{ pr.misfit }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#FDF3E0;border-left:4px solid #E08A00;padding:12px 14px;margin-bottom:18px"><div style="font:800 13.5px 'Manrope',sans-serif;color:#141414">Not listed for your car</div><div style="font:500 12.5px 'Manrope',sans-serif;color:#4a4a54;margin-top:2px">{{ carLabel }}. See the vehicles it fits below.</div></div>
+      </sc-if>
 
       <div style="display:flex;align-items:flex-end;gap:14px;margin-bottom:14px">
         <span style="font-family:'Oswald',sans-serif;font-weight:600;font-size:46px;line-height:1">{{ pr.priceFmt }}</span>
@@ -2635,11 +2888,12 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin-bottom:12px">
         <div style="display:flex;border:1px solid #E4E4E8;flex:none">
           <button onClick="{{ decQty }}" aria-label="Decrease quantity" style="width:44px;background:#F4F4F6;border:none;border-right:1px solid #E4E4E8;cursor:pointer;font-size:20px;color:#141414">−</button>
-          <span style="width:52px;display:grid;place-items:center;font:700 16px 'JetBrains Mono',monospace;white-space:nowrap">{{ qty }}</span>
-          <button onClick="{{ incQty }}" aria-label="Increase quantity" style="width:44px;background:#F4F4F6;border:none;border-left:1px solid #E4E4E8;cursor:pointer;font-size:20px;color:#141414">+</button>
+          <span style="width:52px;display:grid;place-items:center;font:700 16px 'JetBrains Mono',monospace;white-space:nowrap" aria-live="polite">{{ qty }}</span>
+          <button onClick="{{ incQty }}" aria-disabled="{{ qtyAtMax }}" aria-label="Increase quantity" style="width:44px;background:#F4F4F6;border:none;border-left:1px solid #E4E4E8;cursor:pointer;font-size:20px;color:#141414">+</button>
         </div>
-        <button onClick="{{ addCurrent }}" style="flex:1 1 200px;height:54px;background:#E01F26;color:#fff;border:none;cursor:pointer;font:800 13.5px 'Manrope',sans-serif;letter-spacing:.11em;text-transform:uppercase;transition:background .16s" style-hover="background:#B3161C">Add to basket · {{ pr.totalFmt }}</button>
+        <button onClick="{{ addCurrent }}" aria-disabled="{{ pr.full }}" style="flex:1 1 200px;height:54px;background:{{ pr.addBg }};color:#fff;border:none;cursor:pointer;font:800 13.5px 'Manrope',sans-serif;letter-spacing:.11em;text-transform:uppercase;transition:background .16s" style-hover="background:#B3161C">{{ pr.addTotalLabel }}</button>
       </div>
+      <div role="status"><sc-if value="{{ qtyAtMax }}" hint-placeholder-val="{{ false }}"><div style="font:600 12.5px/1.5 'Manrope',sans-serif;color:#8a5500;background:#FDF3E0;padding:9px 12px;margin-bottom:12px">{{ qtyNote }}</div></sc-if></div>
       <button onClick="{{ buyNow }}" style="width:100%;height:48px;background:#fff;border:1px solid #141414;color:#141414;cursor:pointer;font:700 12.5px 'Manrope',sans-serif;letter-spacing:.11em;text-transform:uppercase;margin-bottom:20px;transition:background .16s,color .16s" style-hover="background:#141414;color:#fff">Buy now</button>
 
       <div style="border:1px solid #E4E4E8;background:#fff">
@@ -2693,6 +2947,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
     </section>
   </div>
 
+  <sc-if value="{{ pr.hasAnalogs }}" hint-placeholder-val="{{ true }}">
   <section style="margin-top:44px">
     <h2 style="font-family:'Oswald',sans-serif;font-weight:600;font-size:26px;text-transform:uppercase;margin:0 0 14px;border-bottom:3px solid #141414;padding-bottom:10px">More in this category</h2>
     <div style="border:1px solid #E4E4E8;overflow:auto">
@@ -2707,51 +2962,54 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         <tbody>
           <sc-for list="{{ pr.analogs }}" as="a" hint-placeholder-count="4">
             <tr style="border-bottom:1px solid #F0F0F3">
-              <td style="padding:12px 14px"><div style="display:flex;align-items:center;gap:11px"><div onClick="{{ a.open }}" style="cursor:pointer;flex:none;width:52px;height:44px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ a.photo }}<sc-if value="{{ a.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ a.icon }}"></path></svg></sc-if></div><div><span onClick="{{ a.open }}" style="cursor:pointer;font:700 13.5px 'Manrope',sans-serif">{{ a.brand }}</span><div style="font:500 12px 'Manrope',sans-serif;color:#8b8b95;margin-top:2px">{{ a.orig }}</div></div></div></td>
+              <td style="padding:12px 14px"><div style="display:flex;align-items:center;gap:11px"><button type="button" class="b" onClick="{{ a.open }}" aria-label="{{ a.openLabel }}" style="flex:none;width:52px;height:44px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ a.photo }}<sc-if value="{{ a.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ a.icon }}"></path></svg></sc-if></button><div><button type="button" class="b" onClick="{{ a.open }}" aria-label="{{ a.brandLabel }}" style="font:700 13.5px 'Manrope',sans-serif">{{ a.brand }}</button><div style="font:500 12px 'Manrope',sans-serif;color:#8b8b95;margin-top:2px">{{ a.type }}</div></div></div></td>
               <td style="padding:12px 14px;font:500 13px 'JetBrains Mono',monospace;white-space:nowrap;color:#E01F26">{{ a.oem }}</td>
               <td style="padding:12px 14px">
                 <sc-if value="{{ a.inStock }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;white-space:nowrap;font:700 11px 'Manrope',sans-serif;color:#1E9E5A;background:#E8F6EE;padding:4px 8px">{{ a.stockLabel }}</span></sc-if>
                 <sc-if value="{{ a.onOrder }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;white-space:nowrap;font:700 11px 'Manrope',sans-serif;color:#E08A00;background:#FDF3E0;padding:4px 8px">{{ a.stockLabel }}</span></sc-if>
               </td>
               <td style="padding:12px 14px;text-align:right;font-family:'Oswald',sans-serif;font-size:19px">{{ a.priceFmt }}</td>
-              <td style="padding:12px 14px;text-align:right"><button onClick="{{ a.add }}" style="min-height:36px;padding:9px 16px;white-space:nowrap;background:#E01F26;color:#fff;border:none;cursor:pointer;font:700 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase" style-hover="background:#B3161C">Add to basket</button></td>
+              <td style="padding:12px 14px;text-align:right"><button onClick="{{ a.add }}" aria-label="{{ a.addName }}" aria-disabled="{{ a.full }}" style="min-height:36px;padding:9px 16px;white-space:nowrap;background:{{ a.addBg }};color:#fff;border:none;cursor:pointer;font:700 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase" style-hover="background:#B3161C">{{ a.addLabel }}</button></td>
             </tr>
           </sc-for>
         </tbody>
       </table>
     </div>
   </section>
+  </sc-if>
 
   <section style="margin-top:44px">
     <h2 style="font-family:'Oswald',sans-serif;font-weight:600;font-size:26px;text-transform:uppercase;margin:0 0 14px;border-bottom:3px solid #141414;padding-bottom:10px">Reviews</h2>
     <div style="border:1px solid #E4E4E8;padding:16px;background:#fff;font:500 13.5px/1.55 'Manrope',sans-serif;color:#3c3c44">No reviews yet. This is a demo shop, so we haven’t made any up. In a live shop, customer reviews appear here.</div>
   </section>
 
+  <sc-if value="{{ pr.hasRelated }}" hint-placeholder-val="{{ true }}">
   <section style="margin-top:44px">
     <h2 style="font-family:'Oswald',sans-serif;font-weight:600;font-size:26px;text-transform:uppercase;margin:0 0 14px;border-bottom:3px solid #141414;padding-bottom:10px">You may also need</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">
       <sc-for list="{{ pr.related }}" as="p" hint-placeholder-count="4">
         <div style="border:1px solid #E4E4E8;background:#fff;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s" style-hover="transform:translateY(-4px);box-shadow:0 12px 26px rgba(20,20,20,.13)">
-          <div onClick="{{ p.open }}" style="cursor:pointer;background:#F4F4F6;border-bottom:1px solid #E4E4E8;height:130px;display:grid;place-items:center">{{ p.photo }}<sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ p.icon }}"></path></svg></sc-if></div>
+          <button type="button" class="b in" onClick="{{ p.open }}" aria-label="{{ p.openLabel }}" style="width:100%;background:#F4F4F6;border-bottom:1px solid #E4E4E8;height:130px;display:grid;place-items:center">{{ p.photo }}<sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ p.icon }}"></path></svg></sc-if></button>
           <div style="padding:12px 13px 14px;display:flex;flex-direction:column;gap:6px;flex:1">
             <div style="font:700 11px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8b8b95">{{ p.brand }}</div>
-            <div onClick="{{ p.open }}" style="cursor:pointer;font:600 13.5px/1.35 'Manrope',sans-serif;min-height:36px">{{ p.name }}</div>
+            <button type="button" class="b" onClick="{{ p.open }}" style="width:100%;display:flex;align-items:flex-start;font:600 13.5px/1.35 'Manrope',sans-serif;min-height:36px">{{ p.name }}</button>
             <div style="font:500 12px 'JetBrains Mono',monospace;white-space:nowrap;color:#6b6b75">No. {{ p.oem }}</div>
             <span style="flex:1"></span>
             <div style="font-family:'Oswald',sans-serif;font-size:21px">{{ p.priceFmt }}</div>
-            <button onClick="{{ p.add }}" style="height:38px;background:#141414;color:#fff;border:none;cursor:pointer;font:700 11.5px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase" style-hover="background:#E01F26">Add to basket</button>
+            <button onClick="{{ p.add }}" aria-label="{{ p.addName }}" aria-disabled="{{ p.full }}" style="height:38px;background:{{ p.addBgDark }};color:#fff;border:none;cursor:pointer;font:700 11.5px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase" style-hover="background:#E01F26">{{ p.addLabel }}</button>
           </div>
         </div>
       </sc-for>
     </div>
   </section>
+  </sc-if>
 </div>
 </sc-if>
 
 <sc-if value="{{ isDelivery }}" hint-placeholder-val="{{ false }}">
 <div style="max-width:1320px;margin:0 auto;padding:26px 20px 60px">
   <div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Manrope',sans-serif;color:#8b8b95;margin-bottom:16px">
-    <span onClick="{{ goHome }}" style="cursor:pointer;color:#6b6b75">Home</span><span>/</span><span style="color:#141414;font-weight:700">Payment and delivery</span>
+    <button type="button" class="b" onClick="{{ goHome }}" style="color:#6b6b75">Home</button><span>/</span><span style="color:#141414;font-weight:700">Payment and delivery</span>
   </div>
   <h1 style="font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(28px,4vw,44px);text-transform:uppercase;margin:0 0 8px;border-bottom:3px solid #141414;padding-bottom:12px">Payment and delivery</h1>
   <p style="font:500 15.5px/1.6 'Manrope',sans-serif;color:#4a4a54;max-width:660px;margin:18px 0 34px;text-wrap:pretty">We supply private customers, garages and fleets across the UK. Pay by card, cash or bank transfer, or by invoice if you have a trade account. All prices include VAT.</p>
@@ -2798,7 +3056,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
     </section>
   </div>
 
-  <div style="margin-top:36px;background:#E01F26;padding:26px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+  <div class="onred" style="margin-top:36px;background:#E01F26;padding:26px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between">
     <div><div style="font-family:'Oswald',sans-serif;font-size:26px;text-transform:uppercase;color:#fff;margin-bottom:5px">Questions about delivery?</div><div style="font:500 14px 'Manrope',sans-serif;color:rgba(255,255,255,.85)">Call us during opening hours.</div></div>
     <div style="display:flex;gap:14px;flex-wrap:wrap"><a href="tel:+441632960142" style="color:#fff;font:700 18px 'JetBrains Mono',monospace;white-space:nowrap">01632 960142</a><a href="tel:+447700900142" style="color:#fff;font:700 18px 'JetBrains Mono',monospace;white-space:nowrap">07700 900142</a></div>
   </div>
@@ -2808,7 +3066,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
 <sc-if value="{{ isContacts }}" hint-placeholder-val="{{ false }}">
 <div style="max-width:1320px;margin:0 auto;padding:26px 20px 60px">
   <div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Manrope',sans-serif;color:#8b8b95;margin-bottom:16px">
-    <span onClick="{{ goHome }}" style="cursor:pointer;color:#6b6b75">Home</span><span>/</span><span style="color:#141414;font-weight:700">Contact</span>
+    <button type="button" class="b" onClick="{{ goHome }}" style="color:#6b6b75">Home</button><span>/</span><span style="color:#141414;font-weight:700">Contact</span>
   </div>
   <h1 style="font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(28px,4vw,44px);text-transform:uppercase;margin:0 0 12px;border-bottom:3px solid #141414;padding-bottom:12px">Contact</h1>
 
@@ -2819,7 +3077,6 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
           <div style="font:700 10.5px 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8b8b95;margin-bottom:8px">Shop address</div>
           <div style="font:600 17px/1.5 'Manrope',sans-serif">1 Station Road, Demoford</div>
           <div style="font:500 13.5px 'Manrope',sans-serif;color:#6b6b75;margin-top:4px">Exampleshire, ZZ1 1ZZ</div>
-          <div style="font:500 13px/1.6 'Manrope',sans-serif;color:#4a4a54;margin-top:10px">Use the Station Road entrance, under the Cogsby Car Parts sign. Customer parking is in front, and deliveries go to the yard.</div>
         </div>
         <div style="padding:18px;border-bottom:1px solid #E4E4E8">
           <div style="font:700 10.5px 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8b8b95;margin-bottom:10px">Phone</div>
@@ -2842,17 +3099,17 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
     </div>
 
     <div style="flex:1 1 420px;min-width:300px">
-      <div style="border:1px solid #E4E4E8;background:#F4F4F6;background-image:linear-gradient(rgba(20,20,20,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,20,.05) 1px,transparent 1px);background-size:34px 34px;height:100%;min-height:430px;position:relative;display:grid;place-items:center;overflow:hidden">
-        <div style="position:absolute;left:0;right:0;top:56%;height:22px;background:#e2e2e7;border-top:1px solid #d3d3da;border-bottom:1px solid #d3d3da"></div>
-        <div style="position:absolute;left:0;right:0;top:62.5%;height:2px;background:#fff"></div>
-        <div style="position:absolute;top:0;bottom:0;left:34%;width:16px;background:#e6e6eb;border-left:1px solid #d8d8de;border-right:1px solid #d8d8de"></div>
-        <span style="position:absolute;left:36%;top:14px;font:600 11px 'Manrope',sans-serif;color:#9a9aa4;letter-spacing:.06em">High Street</span>
-        <span style="position:absolute;left:16px;top:52%;font:600 11px 'Manrope',sans-serif;color:#9a9aa4;letter-spacing:.06em">Station Road</span>
-        <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:8px">
-          <svg width="42" height="42" viewBox="0 0 24 24" fill="#E01F26"><path d="M12 22s7-6.6 7-11.5A7 7 0 105 10.5C5 15.4 12 22 12 22z"></path><circle cx="12" cy="10" r="2.6" fill="#fff"></circle></svg>
-          <span style="font:700 12.5px 'Manrope',sans-serif;color:#fff;background:#141414;padding:5px 10px;white-space:nowrap">Cogsby · 1 Station Road</span>
+      <div style="border:1px solid #E4E4E8;border-top:4px solid #E01F26;background:#fff;height:100%">
+        <div style="background:#141414;padding:30px 26px">
+          <div style="font:700 10.5px 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9b9c2;margin-bottom:12px">Visit the shop</div>
+          <address style="font-style:normal;font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.25;text-transform:uppercase;color:#fff">1 Station Road<br>Demoford<br>Exampleshire<br>ZZ1 1ZZ</address>
         </div>
-        <span style="position:absolute;right:14px;bottom:12px;font:500 11.5px 'Manrope',sans-serif;color:#9a9aa4">sketch map: a live map goes here</span>
+        <div style="padding:10px 26px 16px">
+          <div style="display:flex;gap:8px 18px;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid #F0F0F3"><span style="flex:0 0 110px;font:700 13.5px 'Manrope',sans-serif;color:#141414">Entrance</span><span style="flex:1 1 200px;font:500 13.5px/1.5 'Manrope',sans-serif;color:#4a4a54">On Station Road, under the Cogsby Car Parts sign</span></div>
+          <div style="display:flex;gap:8px 18px;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid #F0F0F3"><span style="flex:0 0 110px;font:700 13.5px 'Manrope',sans-serif;color:#141414">Parking</span><span style="flex:1 1 200px;font:500 13.5px/1.5 'Manrope',sans-serif;color:#4a4a54">Customer spaces in front of the shop</span></div>
+          <div style="display:flex;gap:8px 18px;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid #F0F0F3"><span style="flex:0 0 110px;font:700 13.5px 'Manrope',sans-serif;color:#141414">Collections</span><span style="flex:1 1 200px;font:500 13.5px/1.5 'Manrope',sans-serif;color:#4a4a54">Free, same day if in stock. We hold parts for 2 days</span></div>
+          <div style="display:flex;gap:8px 18px;flex-wrap:wrap;padding:13px 0;"><span style="flex:0 0 110px;font:700 13.5px 'Manrope',sans-serif;color:#141414">Deliveries</span><span style="flex:1 1 200px;font:500 13.5px/1.5 'Manrope',sans-serif;color:#4a4a54">Go to the yard</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -2862,14 +3119,14 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
 <sc-if value="{{ isCart }}" hint-placeholder-val="{{ false }}">
 <div style="max-width:1320px;margin:0 auto;padding:26px 20px 60px">
   <div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Manrope',sans-serif;color:#8b8b95;margin-bottom:16px">
-    <span onClick="{{ goHome }}" style="cursor:pointer;color:#6b6b75">Home</span><span>/</span><span style="color:#141414;font-weight:700">Basket</span>
+    <button type="button" class="b" onClick="{{ goHome }}" style="color:#6b6b75">Home</button><span>/</span><span style="color:#141414;font-weight:700">Basket</span>
   </div>
 
   <sc-if value="{{ ordered }}" hint-placeholder-val="{{ false }}">
     <div style="border:1px solid #E4E4E8;border-top:4px solid #1E9E5A;background:#fff;padding:52px 26px;text-align:center">
       <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1E9E5A" stroke-width="2" style="margin-bottom:16px"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
       <div style="font-family:'Oswald',sans-serif;font-size:30px;text-transform:uppercase;margin-bottom:10px">Order received</div>
-      <div style="font:700 16px 'JetBrains Mono',monospace;margin-bottom:14px;white-space:nowrap">№ {{ orderNumber }}</div>
+      <div style="font:700 16px 'JetBrains Mono',monospace;margin-bottom:14px;white-space:nowrap">Order no. {{ orderNumber }}</div>
       <div style="font:500 14.5px/1.6 'Manrope',sans-serif;color:#4a4a54;max-width:500px;margin:0 auto 20px">We’d now call you to confirm stock, check the part numbers against your VIN and arrange payment and delivery. This is a demo, so nothing has been sent or charged.</div>
       <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:24px"><a href="tel:+441632960142" style="font:700 16px 'JetBrains Mono',monospace;white-space:nowrap">01632 960142</a><a href="tel:+447700900142" style="font:700 16px 'JetBrains Mono',monospace;white-space:nowrap">07700 900142</a></div>
       <button onClick="{{ newOrder }}" style="height:48px;padding:0 26px;background:#141414;color:#fff;border:none;cursor:pointer;font:700 12.5px 'Manrope',sans-serif;letter-spacing:.11em;text-transform:uppercase" style-hover="background:#E01F26">Back to the home page</button>
@@ -2895,24 +3152,25 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         </sc-if>
         <sc-for list="{{ cartRows }}" as="r" hint-placeholder-count="0">
           <div style="border:1px solid #E4E4E8;background:#fff;padding:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
-            <div onClick="{{ r.open }}" style="cursor:pointer;flex:none;width:92px;height:80px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ r.photo }}<sc-if value="{{ r.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ r.icon }}"></path></svg></sc-if></div>
+            <button type="button" class="b" onClick="{{ r.open }}" aria-label="{{ r.openLabel }}" style="flex:none;width:92px;height:80px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ r.photo }}<sc-if value="{{ r.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ r.icon }}"></path></svg></sc-if></button>
             <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:5px">
               <div style="font:700 11px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8b8b95">{{ r.brand }}</div>
-              <div onClick="{{ r.open }}" style="cursor:pointer;font:700 14.5px/1.35 'Manrope',sans-serif">{{ r.name }}</div>
+              <button type="button" class="b" onClick="{{ r.open }}" style="width:100%;display:flex;align-items:flex-start;font:700 14.5px/1.35 'Manrope',sans-serif">{{ r.name }}</button>
               <div style="font:500 12px 'JetBrains Mono',monospace;color:#6b6b75;white-space:nowrap">No. {{ r.oem }}</div>
               <sc-if value="{{ r.inStock }}" hint-placeholder-val="{{ true }}"><span style="align-self:flex-start;display:inline-flex;align-items:center;white-space:nowrap;font:700 11px 'Manrope',sans-serif;color:#1E9E5A;background:#E8F6EE;padding:4px 8px">{{ r.stockLabel }}</span></sc-if>
               <sc-if value="{{ r.onOrder }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;display:inline-flex;align-items:center;white-space:nowrap;font:700 11px 'Manrope',sans-serif;color:#E08A00;background:#FDF3E0;padding:4px 8px">{{ r.stockLabel }}</span></sc-if>
+              <div role="status"><sc-if value="{{ r.full }}" hint-placeholder-val="{{ false }}"><span style="font:600 12px/1.45 'Manrope',sans-serif;color:#8a5500">{{ r.limitNote }}</span></sc-if></div>
             </div>
             <div style="flex:none;display:flex;border:1px solid #E4E4E8">
-              <button onClick="{{ r.dec }}" aria-label="Decrease quantity" style="width:38px;height:40px;background:#F4F4F6;border:none;border-right:1px solid #E4E4E8;cursor:pointer;font-size:18px">−</button>
+              <button onClick="{{ r.dec }}" aria-label="{{ r.decName }}" style="width:38px;height:40px;background:#F4F4F6;border:none;border-right:1px solid #E4E4E8;cursor:pointer;font-size:18px">−</button>
               <span style="width:46px;display:grid;place-items:center;font:700 15px 'JetBrains Mono',monospace">{{ r.n }}</span>
-              <button onClick="{{ r.inc }}" aria-label="Increase quantity" style="width:38px;height:40px;background:#F4F4F6;border:none;border-left:1px solid #E4E4E8;cursor:pointer;font-size:18px">+</button>
+              <button onClick="{{ r.inc }}" aria-label="{{ r.incName }}" aria-disabled="{{ r.full }}" style="width:38px;height:40px;background:#F4F4F6;border:none;border-left:1px solid #E4E4E8;cursor:pointer;font-size:18px">+</button>
             </div>
             <div style="flex:none;width:130px;text-align:right">
               <div style="font-family:'Oswald',sans-serif;font-size:22px;white-space:nowrap">{{ r.lineFmt }}</div>
               <div style="font:500 12px 'Manrope',sans-serif;color:#8b8b95;margin-top:2px;white-space:nowrap">{{ r.priceFmt }} each</div>
             </div>
-            <button onClick="{{ r.remove }}" aria-label="Remove from basket" style="flex:none;width:36px;height:36px;background:#fff;border:1px solid #E4E4E8;cursor:pointer;display:grid;place-items:center" style-hover="border-color:#E01F26"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E01F26" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+            <button onClick="{{ r.remove }}" aria-label="{{ r.removeName }}" style="flex:none;width:36px;height:36px;background:#fff;border:1px solid #E4E4E8;cursor:pointer;display:grid;place-items:center" style-hover="border-color:#E01F26"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E01F26" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
           </div>
         </sc-for>
       </div>
@@ -2923,9 +3181,9 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
           <div>
             <div style="font:700 10.5px 'Manrope',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#6b6b75;margin-bottom:8px">Delivery or collection</div>
             <div style="display:flex;gap:8px">
-              <button onClick="{{ wayPickup }}" style="flex:1;min-height:44px;padding:8px;border:1px solid #E4E4E8;background:{{ pickupBg }};color:{{ pickupFg }};cursor:pointer;font:700 11.5px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase">Collect</button>
-              <button onClick="{{ wayDelivery }}" style="flex:1;min-height:44px;padding:8px;border:1px solid #E4E4E8;background:{{ deliveryBg }};color:{{ deliveryFg }};cursor:pointer;font:700 11.5px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase">Standard</button>
-              <button onClick="{{ wayNextDay }}" style="flex:1;min-height:44px;padding:8px;border:1px solid #E4E4E8;background:{{ nextDayBg }};color:{{ nextDayFg }};cursor:pointer;font:700 11.5px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase">Next day</button>
+              <button onClick="{{ wayPickup }}" aria-pressed="{{ onPickup }}" style="flex:1;min-height:44px;padding:8px;border:1px solid #E4E4E8;background:{{ pickupBg }};color:{{ pickupFg }};cursor:pointer;font:700 11.5px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase">Collect</button>
+              <button onClick="{{ wayDelivery }}" aria-pressed="{{ onStandard }}" style="flex:1;min-height:44px;padding:8px;border:1px solid #E4E4E8;background:{{ deliveryBg }};color:{{ deliveryFg }};cursor:pointer;font:700 11.5px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase">Standard</button>
+              <button onClick="{{ wayNextDay }}" aria-pressed="{{ onNextDay }}" style="flex:1;min-height:44px;padding:8px;border:1px solid #E4E4E8;background:{{ nextDayBg }};color:{{ nextDayFg }};cursor:pointer;font:700 11.5px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase">Next day</button>
             </div>
           </div>
           <label style="display:block"><span style="display:block;font:700 10.5px 'Manrope',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#6b6b75;margin-bottom:6px">Name</span>
@@ -2974,7 +3232,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
       <div style="font:700 11.5px 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:14px">Catalogue</div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <sc-for list="{{ footerCats }}" as="c" hint-placeholder-count="8">
-          <span onClick="{{ c.open }}" style="cursor:pointer;font:500 13.5px 'Manrope',sans-serif;color:#b9b9c2;transition:color .16s" style-hover="color:#fff">{{ c.name }}</span>
+          <button type="button" class="b" onClick="{{ c.open }}" style="font:500 13.5px 'Manrope',sans-serif;color:#b9b9c2;transition:color .16s" style-hover="color:#fff">{{ c.name }}</button>
         </sc-for>
       </div>
     </div>
@@ -3002,37 +3260,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1000}}">
 const CATS=window.CATS,CATNAME=window.CATNAME,CATICON=window.CATICON,RAW=window.RAW,FITS=window.FITS,TIPS=window.TIPS,SUGGEST=window.SUGGEST;
-
-
-const DOM_BRANDS = {
- 'Lada':{'Vesta':['1.6 16V (106 PS)','1.8 16V (122 PS)'],'Granta':['1.6 8V (87 PS)','1.6 16V (106 PS)'],'Niva Legend':['1.7 8V (83 PS)'],'Largus':['1.6 8V (87 PS)','1.6 16V (102 PS)'],'Priora':['1.6 16V (98 PS)'],'Kalina':['1.4 16V (89 PS)','1.6 8V (87 PS)'],'XRAY':['1.6 16V (106 PS)']},
- 'GAZ':{'GAZelle Next':['UMZ A275 (107 PS)','Cummins ISF 2.8 (120 PS)'],'GAZelle Business':['UMZ 4216 (107 PS)','ZMZ 405 (140 PS)'],'Sobol':['ZMZ 405 (140 PS)']},
- 'UAZ':{'Patriot':['ZMZ 409 (135 PS)'],'Hunter':['ZMZ 409 (128 PS)'],'Profi':['ZMZ 409 (150 PS)']},
- 'Moskvich':{'3':['1.5 turbo (150 PS)'],'6':['1.5 turbo (174 PS)']},
- 'Chevrolet Niva':{'2123':['1.7 8V (80 PS)']}
-};
-const FOR_BRANDS = {
- 'Kia':{'Rio':['1.4 (100 PS)','1.6 (123 PS)'],'Ceed':['1.6 (129 PS)'],'Sportage':['2.0 (150 PS)','2.4 (184 PS)']},
- 'Hyundai':{'Solaris':['1.4 (100 PS)','1.6 (123 PS)'],'Creta':['1.6 (123 PS)','2.0 (150 PS)'],'Tucson':['2.0 (150 PS)']},
- 'Renault':{'Logan':['1.4 (75 PS)','1.6 (102 PS)'],'Duster':['1.6 (114 PS)','2.0 (143 PS)'],'Sandero':['1.6 (102 PS)']},
- 'Toyota':{'Camry':['2.0 (150 PS)','2.5 (181 PS)'],'Corolla':['1.6 (122 PS)'],'RAV4':['2.0 (146 PS)','2.5 (180 PS)']},
- 'Volkswagen':{'Polo':['1.6 (105 PS)','1.6 (110 PS)'],'Tiguan':['1.4 TSI (150 PS)','2.0 TSI (180 PS)'],'Passat':['1.8 TSI (180 PS)']},
- 'Nissan':{'Almera':['1.6 (102 PS)'],'X-Trail':['2.0 (144 PS)','2.5 (171 PS)'],'Qashqai':['2.0 (144 PS)']},
- 'Ford':{'Focus':['1.6 (105 PS)','1.8 (125 PS)'],'Mondeo':['2.0 (200 PS)'],'Kuga':['1.6 EcoBoost (150 PS)']},
- 'Škoda':{'Octavia':['1.6 (110 PS)','1.8 TSI (180 PS)'],'Rapid':['1.6 (110 PS)'],'Fabia':['1.6 (105 PS)']},
- 'Chevrolet':{'Lacetti':['1.4 (95 PS)','1.6 (109 PS)'],'Cruze':['1.6 (109 PS)','1.8 (141 PS)'],'Aveo':['1.6 (115 PS)']},
- 'Daewoo':{'Nexia':['1.5 (80 PS)','1.6 (109 PS)'],'Matiz':['0.8 (51 PS)']},
- 'Mazda':{'3':['1.6 (105 PS)','2.0 (150 PS)'],'6':['2.0 (150 PS)'],'CX-5':['2.0 (150 PS)','2.5 (194 PS)']},
- 'Mitsubishi':{'Lancer':['1.6 (117 PS)','2.0 (150 PS)'],'Outlander':['2.0 (146 PS)','2.4 (167 PS)'],'ASX':['1.6 (117 PS)']},
- 'BMW':{'3 Series':['2.0 (184 PS)'],'5 Series':['2.0 (249 PS)'],'X3':['2.0 (184 PS)']},
- 'Mercedes-Benz':{'C-Class':['1.6 (156 PS)','2.0 (184 PS)'],'E-Class':['2.0 (184 PS)'],'GLK':['2.1 CDI (170 PS)']},
- 'Opel':{'Astra':['1.4 (140 PS)','1.6 (115 PS)'],'Insignia':['1.8 (140 PS)'],'Corsa':['1.4 (100 PS)']},
- 'Peugeot':{'308':['1.6 (120 PS)'],'408':['1.6 (115 PS)'],'3008':['1.6 THP (150 PS)']},
- 'Citroën':{'C4':['1.6 (115 PS)'],'Berlingo':['1.6 (110 PS)']},
- 'Geely':{'Coolray':['1.5 turbo (150 PS)'],'Atlas':['2.0 (139 PS)'],'Emgrand':['1.5 (122 PS)']},
- 'Haval':{'Jolion':['1.5 turbo (143 PS)'],'F7':['1.5 turbo (150 PS)','2.0 turbo (190 PS)'],'H9':['2.0 turbo (218 PS)']},
- 'Chery':{'Tiggo 4':['1.5 turbo (147 PS)'],'Tiggo 7 Pro':['1.5 turbo (147 PS)'],'Arrizo 8':['1.6 turbo (186 PS)']}
-};
+const CARS=window.CARS,POPULAR=window.POPULAR_MAKES,fitsRow=window.fitsRow,yearsOf=window.yearsOf,enginesOf=window.enginesOf;
 
 
 const IMG = {};
@@ -3048,33 +3276,24 @@ const PRODUCTS = RAW.map(function(r){
 
 
 
+// first three VIN characters -> make
 const WMI = {
- 'XTA':'Lada','XTB':'Lada','XTK':'Lada','XW8':'Volkswagen','X7L':'Renault','X7M':'Hyundai','Z94':'Hyundai',
- 'XWE':'Hyundai','XWB':'Chevrolet','XUU':'Chevrolet','XUF':'Chevrolet','X4X':'BMW','X4H':'Haval','XTT':'UAZ','XTH':'GAZ','X96':'GAZ','X89':'GAZ',
- 'XW7':'Toyota','Z8N':'Nissan','XU3':'Chevrolet Niva','X9L':'Chevrolet Niva','XW1':'Volkswagen',
- 'LGW':'Haval','LGB':'Haval','LB3':'Geely','LB2':'Geely','LB1':'Geely','L6T':'Chery','LVV':'Chery','LVX':'Chery','LSJ':'Chery',
- 'LFV':'Volkswagen','LSV':'Volkswagen','LVS':'Ford','LZW':'Chevrolet','LFP':'Toyota','LVH':'Honda','LJD':'Toyota','LDC':'Peugeot','L5Y':'Geely',
- 'KMH':'Hyundai','KMF':'Hyundai','KM8':'Hyundai','KNA':'Kia','KND':'Kia','KNE':'Kia','KNC':'Kia','KNM':'Renault','KLA':'Chevrolet','KL1':'Chevrolet','KL3':'Chevrolet','KPT':'SsangYong',
- 'JTD':'Toyota','JTE':'Toyota','JTM':'Toyota','JTN':'Toyota','JTL':'Toyota','JTH':'Lexus','JTJ':'Lexus','JN1':'Nissan','JN8':'Nissan','JN6':'Nissan',
- 'JHM':'Honda','JHL':'Honda','JHG':'Honda','JM0':'Mazda','JM1':'Mazda','JMZ':'Mazda','JMB':'Mitsubishi','JA3':'Mitsubishi','JA4':'Mitsubishi',
- 'JF1':'Subaru','JF2':'Subaru','JS1':'Suzuki','JS2':'Suzuki','JS3':'Suzuki','JNK':'Infiniti','JNR':'Infiniti',
- 'WVW':'Volkswagen','WV1':'Volkswagen','WV2':'Volkswagen','WAU':'Audi','WA1':'Audi','TRU':'Audi','WBA':'BMW','WBS':'BMW','WBY':'BMW','WMW':'MINI',
+ 'W0L':'Vauxhall','W0V':'Vauxhall','VXK':'Vauxhall','WF0':'Ford','NM0':'Ford','1FA':'Ford','1FM':'Ford',
+ 'WVW':'Volkswagen','WVG':'Volkswagen','WV1':'Volkswagen','WV2':'Volkswagen','WAU':'Audi','WA1':'Audi','WUA':'Audi','TRU':'Audi','WBA':'BMW','WBS':'BMW','WBY':'BMW','WBX':'BMW','WMW':'MINI',
  'WDB':'Mercedes-Benz','WDD':'Mercedes-Benz','WDC':'Mercedes-Benz','WDF':'Mercedes-Benz','W1K':'Mercedes-Benz','W1N':'Mercedes-Benz','W1V':'Mercedes-Benz',
- 'WP0':'Porsche','WP1':'Porsche','W0L':'Opel','W0V':'Opel','WF0':'Ford','TMB':'Škoda','TMP':'Škoda','VSS':'SEAT','UU1':'Renault','VF1':'Renault',
- 'VF3':'Peugeot','VF7':'Citroën','VR1':'Peugeot','VR3':'Peugeot','YV1':'Volvo','YV4':'Volvo','YS3':'Saab','ZFA':'Fiat','ZAR':'Alfa Romeo','ZFF':'Ferrari',
- 'SAL':'Land Rover','SAJ':'Jaguar','SCB':'Bentley','SCA':'Rolls-Royce','SB1':'Toyota','SJN':'Nissan','SHH':'Honda','TSM':'Suzuki','SUP':'Peugeot',
- '1G1':'Chevrolet','1GC':'Chevrolet','1GB':'Chevrolet','2G1':'Chevrolet','3GN':'Chevrolet','1G6':'Cadillac','1GY':'Cadillac','1GM':'Pontiac',
- '1FA':'Ford','1FT':'Ford','1FM':'Ford','2FM':'Ford','3FA':'Ford','1FD':'Ford','1C3':'Chrysler','1C4':'Chrysler','2C3':'Chrysler','1J4':'Jeep','1J8':'Jeep',
- '1HG':'Honda','2HG':'Honda','19X':'Honda','4T1':'Toyota','5TD':'Toyota','2T1':'Toyota','5TF':'Toyota','1N4':'Nissan','5N1':'Nissan','3N1':'Nissan',
- '1VW':'Volkswagen','3VW':'Volkswagen','5YJ':'Tesla','4S3':'Subaru','4S4':'Subaru','JF3':'Subaru','4M2':'Mercury','2HM':'Hyundai','5NP':'Hyundai','5XY':'Hyundai','5XX':'Kia','KNH':'Kia'
+ 'SB1':'Toyota','VNK':'Toyota','NMT':'Toyota','JTD':'Toyota','JTE':'Toyota','JTM':'Toyota','JTN':'Toyota','SJN':'Nissan','VSK':'Nissan','JN1':'Nissan',
+ 'KNA':'Kia','KND':'Kia','KNE':'Kia','U5Y':'Kia','U6Y':'Kia','KMH':'Hyundai','TMA':'Hyundai','NLH':'Hyundai','MAL':'Hyundai',
+ 'VF3':'Peugeot','VR3':'Peugeot','VF7':'Citroën','VR7':'Citroën','VR1':'DS','VF1':'Renault','UU1':'Dacia',
+ 'TMB':'Škoda','VSS':'SEAT','YV1':'Volvo','YV4':'Volvo','LYV':'Volvo','ZFA':'Fiat','SHH':'Honda','SHS':'Honda','JHM':'Honda','JHL':'Honda',
+ 'SAL':'Land Rover','SAJ':'Jaguar','SAD':'Jaguar','JMZ':'Mazda','JM1':'Mazda','SDP':'MG','LSJ':'MG','TSM':'Suzuki','JSA':'Suzuki','MA3':'Suzuki',
+ 'ZAR':'Alfa Romeo','WP0':'Porsche','WP1':'Porsche','JTH':'Lexus','JTJ':'Lexus','JF1':'Subaru','JF2':'Subaru','JMB':'Mitsubishi','SCB':'Bentley','SCA':'Rolls-Royce','SCF':'Aston Martin','5YJ':'Tesla','LRW':'Tesla','XP7':'Tesla'
 };
 const WMI2 = {
- 'XT':'Lada','Z9':'Russia','LB':'Geely','LG':'Haval','LV':'Chery','LS':'China','LF':'China','LJ':'China','LC':'China','LZ':'China','LE':'China',
- 'KM':'Hyundai','KN':'Kia','KL':'Chevrolet','JT':'Toyota','JN':'Nissan','JH':'Honda','JM':'Mazda','JF':'Subaru','JS':'Suzuki','JA':'Mitsubishi',
- 'WV':'Volkswagen','WA':'Audi','WB':'BMW','WD':'Mercedes-Benz','W0':'Opel','WF':'Ford','WP':'Porsche','WM':'MINI','TM':'Škoda','VF':'France','VS':'SEAT','UU':'Renault',
- 'YV':'Volvo','ZF':'Fiat','SA':'United Kingdom','SB':'United Kingdom','SC':'United Kingdom'
+ 'W0':'Vauxhall','WF':'Ford','WV':'Volkswagen','WA':'Audi','WB':'BMW','WM':'MINI','WD':'Mercedes-Benz','WP':'Porsche','KM':'Hyundai','KN':'Kia','JT':'Toyota','JN':'Nissan','JH':'Honda','JM':'Mazda','JF':'Subaru','JS':'Suzuki','TM':'Škoda','VS':'SEAT','YV':'Volvo','ZF':'Fiat'
 };
-const VIN_REGION = {A:'Africa',B:'Africa',C:'Africa',D:'Africa',E:'Africa',F:'Africa',G:'Africa',H:'Africa',J:'Japan',K:'Korea',L:'China',M:'India and Asia',N:'Turkey and Asia',P:'Asia',R:'Asia',S:'Europe (UK, Germany)',T:'Europe (Switzerland, Czechia)',U:'Europe',V:'Europe (France, Spain)',W:'Germany',X:'Russia and CIS',Y:'Scandinavia',Z:'Italy','1':'USA','2':'Canada','3':'Mexico','4':'USA','5':'USA','6':'Australia','7':'New Zealand','8':'South America','9':'Brazil'};
+// European VINs from these makers don't carry the model year, so the buyer picks it
+const NO_VIN_YEAR = ['Toyota','Nissan','Renault','Dacia','Peugeot','Citroën','Fiat','Mercedes-Benz','Mazda','Suzuki'];
+const VIN_REGION = {A:'Africa',B:'Africa',C:'Africa',D:'Africa',E:'Africa',F:'Africa',G:'Africa',H:'Africa',J:'Japan',K:'Korea',L:'China',M:'India and Asia',N:'Turkey and Asia',P:'Asia',R:'Asia',S:'Europe (UK, Germany, Poland)',T:'Europe (Switzerland, Czechia)',U:'Europe',V:'Europe (France, Spain)',W:'Germany',X:'Europe',Y:'Scandinavia',Z:'Italy','1':'USA','2':'Canada','3':'Mexico','4':'USA','5':'USA','6':'Australia','7':'New Zealand','8':'South America','9':'Brazil'};
 const VIN_YEAR = {A:1980,B:1981,C:1982,D:1983,E:1984,F:1985,G:1986,H:1987,J:1988,K:1989,L:1990,M:1991,N:1992,P:1993,R:1994,S:1995,T:1996,V:1997,W:1998,X:1999,Y:2000,'1':2001,'2':2002,'3':2003,'4':2004,'5':2005,'6':2006,'7':2007,'8':2008,'9':2009};
 
 function vinChecksum(v){
@@ -3093,24 +3312,43 @@ function decodeVin(raw){
   const wmi = v.slice(0,3);
   let brand = WMI[wmi] || null;
   let exact = !!brand;
-  if(!brand){ const g = WMI2[v.slice(0,2)]; if(g && ['China','Russia','France','United Kingdom'].indexOf(g)<0) brand = g; }
-  const yc = v[9];
+  if(!brand) brand = WMI2[v.slice(0,2)] || null;
+  const yc = wmi==='WF0' ? v[10] : v[9]; // Ford of Europe puts the year one place later
   let year = VIN_YEAR[yc] || null;
   const NOW = 2026;
   if(year && year<2000 && (year+30)<=NOW) year = year+30;
+  if(NO_VIN_YEAR.indexOf(brand)>=0 && '12345'.indexOf(v[0])<0) year = null;
   return {
     vin:v, wmi:wmi, brand:brand, exact:exact,
-    region: (v[0]==='Z' && '6789'.indexOf(v[1])>=0) ? 'Russia and CIS' : (VIN_REGION[v[0]] || 'Not known'),
+    region: VIN_REGION[v[0]] || 'Not known',
     year: year, yearApprox: !!year && !exact,
-    vds: v.slice(3,8), plant: v[10], serial: v.slice(11),
+    vds: v.slice(3,8), plant: wmi==='WF0' ? v[7] : v[10], serial: v.slice(11),
     check: vinChecksum(v)
   };
+}
+
+const isUniversal = function(p){ return FITS[p.id][0][0]==='Universal'; };
+const byId = function(id){ return PRODUCTS.filter(function(p){ return p.id===id; })[0]; };
+// the most of one part an order can hold: what's on the shelf, or 99 for parts we order in
+const limitOf = function(p){ return p.qty>0 ? p.qty : 99; };
+const limitText = function(p){ return p.qty>0 ? 'We only have '+p.qty+' in stock. Call us if you need more.' : 'You can order up to 99 online. Call us if you need more.'; };
+// two parts belong together if at least one car takes both
+function sharesCar(a,b){
+  return isUniversal(a) || isUniversal(b) || FITS[a.id].some(function(x){ return FITS[b.id].some(function(y){
+    return x[0]===y[0] && x[2]===y[2] && (!y[4] || x[3]<=y[4]) && (!x[4] || y[3]<=x[4]); }); });
+}
+const only = function(list){ return list.length===1 ? list[0] : ''; };
+// start a new screen at the top, and put keyboard focus there too
+function toTop(){
+  if(typeof window==='undefined') return;
+  window.scrollTo(0,0);
+  const m = document.querySelector('main'); if(m) m.focus({preventScroll:true});
 }
 
 function norm(s){ return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().trim(); }
 function textHit(p,q){
   const Q = norm(q).split(/\s+/).filter(Boolean);
-  const hay = norm([p.name,p.oem,p.brand,p.type,p.orig,CATNAME[p.cat],FITS[p.id].map(function(r){ return r[0]+' '+r[1]; }).join(' ')].join(' '));
+  const hay = p.hay = p.hay || norm([p.name,p.oem,p.brand,p.type,p.orig,CATNAME[p.cat],FITS[p.id].map(function(r){ return r[0]+' '+r[1]; }).join(' ')].join(' '));
   for(let i=0;i<Q.length;i++){ if(hay.indexOf(Q[i])<0) return false; }
   return true;
 }
@@ -3134,15 +3372,13 @@ function money(n){ return GBP.format(n); }
 const DELIVERY = {pickup:0, standard:4.95, nextday:8.95}, FREE_OVER = 75;
 const PMAX = 300; // top of the price slider; at the top it means "no upper limit"
 
-function fitsRow(r,c){ return !!c && r[0]===c.brand && r[2]===c.model && (!r[3] || +c.year>=r[3]) && (!r[4] || +c.year<=r[4]); }
-
 class Component extends DCLogic {
   state = {
     screen:'home', tab:'car', items:[], cartKey:0,
-    ordered:false, orderName:'', orderPhone:'', orderWay:'pickup', orderComment:'',
+    ordered:false, orderNo:'', orderName:'', orderPhone:'', orderWay:'pickup', orderComment:'',
     brand:'', model:'', year:'', engine:'',
     car:null,
-    vin:'', vinRes:null, vinModel:'', vinEngine:'', partQ:'', partLoading:false,
+    vin:'', vinRes:null, vinModel:'', vinYear:'', vinEngine:'', partQ:'', partLoading:false,
     cat:'tormoz', catQ:'', catFocus:false, sort:'pop', view:'grid', limit:12,
     fBrands:[], fAvail:[], fSide:[], fType:[], fWarr:[], fOrig:[],
     pMin:0, pMax:PMAX,
@@ -3150,19 +3386,21 @@ class Component extends DCLogic {
   };
 
   // ——— navigation
-  go(screen){ this.setState({screen:screen}); if(typeof window!=='undefined') window.scrollTo(0,0); }
-  openCat(cat){ this.setState({screen:'catalog',cat:cat,limit:12,catQ:'',catFocus:false,fBrands:[],fAvail:[],fSide:[],fType:[],fWarr:[],fOrig:[],pMin:0,pMax:PMAX}); if(typeof window!=='undefined') window.scrollTo(0,0); }
-  openProduct(id){ this.setState({screen:'product',productId:id,qty:1}); if(typeof window!=='undefined') window.scrollTo(0,0); }
+  go(screen){ this.setState({screen:screen}); toTop(); }
+  openCat(cat){ this.setState({screen:'catalog',cat:cat,limit:12,catQ:'',catFocus:false,fBrands:[],fAvail:[],fSide:[],fType:[],fWarr:[],fOrig:[],pMin:0,pMax:PMAX}); toTop(); }
+  openProduct(id){ this.setState({screen:'product',productId:id,qty:1}); toTop(); }
   add(id,n){
+    const max = limitOf(byId(id));
     this.setState(function(s){
       const items = s.items.map(function(it){ return {id:it.id,n:it.n}; });
       let found = false;
-      items.forEach(function(it){ if(it.id===id){ it.n += n; found = true; } });
-      if(!found) items.push({id:id,n:n});
+      items.forEach(function(it){ if(it.id===id){ it.n = Math.min(max,it.n+n); found = true; } });
+      if(!found) items.push({id:id,n:Math.min(max,n)});
       return {items:items, cartKey:s.cartKey+1};
     });
   }
   setQty(id,n){
+    n = Math.min(limitOf(byId(id)),n);
     this.setState(function(s){
       const items = [];
       s.items.forEach(function(it){ if(it.id===id){ if(n>0) items.push({id:id,n:n}); } else items.push(it); });
@@ -3184,10 +3422,10 @@ class Component extends DCLogic {
     });
   }
 
-  carLabelOf(c){ return c ? (c.brand+' '+c.model+' '+c.engine.split(' ')[0]+' ('+c.year+')') : ''; }
+  carLabelOf(c){ return c ? (c.brand+' '+c.model+' '+c.engine.split(' (')[0]+' ('+c.year+')') : ''; }
 
   matches(p){
-    const s = this.state, c = s.car;
+    const s = this.state;
     if(s.fBrands.length && s.fBrands.indexOf(p.brand)<0) return false;
     if(s.fAvail.length){
       const label = p.qty>0 ? 'In stock' : 'To order';
@@ -3206,8 +3444,13 @@ class Component extends DCLogic {
     return FITS[p.id].some(function(r){ return fitsRow(r,c); });
   }
 
+  // what a buyer with a chosen car may see: parts whose own fitment covers it, plus universal parts
+  suits(p){ return isUniversal(p) || this.fitsCar(p); }
+
   deco(p){
-    const self = this;
+    const self = this, max = limitOf(p);
+    const inCart = this.state.items.filter(function(it){ return it.id===p.id; })[0];
+    const full = !!inCart && inCart.n>=max, addLabel = full ? 'All '+max+' in basket' : 'Add to basket';
     return {
       id:p.id, brand:p.brand, name:p.name, oem:p.oem, orig:p.orig,
       catName:CATNAME[p.cat], icon:CATICON[p.cat],
@@ -3216,7 +3459,10 @@ class Component extends DCLogic {
       priceFmt:money(p.price), hasOld:p.old>0, oldFmt:p.old>0?money(p.old):'',
       inStock:p.qty>0, onOrder:p.qty===0,
       stockLabel: p.qty>0 ? (p.qty+' in stock') : ('To order: '+p.days+'–'+(p.days+1)+' days'),
-      fitsCar:this.fitsCar(p),
+      fitsCar:this.fitsCar(p), universal:isUniversal(p), uniNote:isUniversal(p)?FITS[p.id][0][1]:'', misfit:!!this.state.car && !this.suits(p),
+      type:p.type, openLabel:'View '+p.name, brandLabel:p.brand+', '+p.name, detailsLabel:'Details: '+p.name,
+      full:full, limitNote:limitText(p), addLabel:addLabel, addName:addLabel+': '+p.name, addBg:full?'#8b8b95':'#E01F26', addBgDark:full?'#8b8b95':'#141414',
+      decName:'Decrease quantity: '+p.name, incName:'Increase quantity: '+p.name, removeName:'Remove from basket: '+p.name,
       open:function(){ self.openProduct(p.id); },
       add:function(e){ if(e&&e.stopPropagation) e.stopPropagation(); self.add(p.id,1); }
     };
@@ -3230,9 +3476,10 @@ class Component extends DCLogic {
 
   renderVals(){
     const self = this, s = this.state;
-    const catProducts = PRODUCTS.filter(function(p){ return p.cat===s.cat; });
+    const POOL = s.car ? PRODUCTS.filter(function(p){ return self.suits(p); }) : PRODUCTS;
+    const catProducts = POOL.filter(function(p){ return p.cat===s.cat; });
     const cq = s.catQ.trim();
-    const base = (cq || s.cat==='all') ? PRODUCTS : catProducts;
+    const base = (cq || s.cat==='all') ? POOL.slice() : catProducts;
     let results = base.filter(function(p){ return self.matches(p); });
     if(cq) results = results.filter(function(p){ return textHit(p,cq); });
     if(s.sort==='pop') results.sort(function(a,b){ return b.pop-a.pop; });
@@ -3262,9 +3509,9 @@ class Component extends DCLogic {
       group('Genuine or aftermarket','fOrig',opts(function(p){ return p.orig; }))
     ].filter(function(g){ return g && g.items.length>1; });
 
-    const catFilters = [{name:'All parts',count:PRODUCTS.length,on:s.cat==='all',pick:function(){ self.openCat('all'); }}].concat(
+    const catFilters = [{name:'All parts',count:POOL.length,on:s.cat==='all',pick:function(){ self.openCat('all'); }}].concat(
       CATS.map(function(c){
-        return {name:c[1],count:PRODUCTS.filter(function(p){ return p.cat===c[0]; }).length,on:s.cat===c[0],pick:function(){ self.openCat(c[0]); }};
+        return {name:c[1],count:POOL.filter(function(p){ return p.cat===c[0]; }).length,on:s.cat===c[0],pick:function(){ self.openCat(c[0]); }};
       })
     ).map(function(o){
       return Object.assign(o,{
@@ -3281,17 +3528,18 @@ class Component extends DCLogic {
         out.push({label:label,kind:kind});
       }
       CATS.forEach(function(c){ push(c[1],'category'); });
-      PRODUCTS.forEach(function(p){ push(p.type,'part type'); push(p.brand,'brand'); push(p.name,'part'); push(p.oem,'part number'); });
+      POOL.forEach(function(p){ push(p.type,'part type'); push(p.brand,'brand'); push(p.name,'part'); push(p.oem,'part number'); });
       return out;
     })();
     const catSug = cq.length>1 ? VOCAB.map(function(v){
       const L = norm(v.label), Q = norm(cq);
       const i = L.indexOf(Q);
       if(i<0) return null;
-      const n = PRODUCTS.filter(function(p){ return textHit(p,v.label); }).length;
-      return {label:v.label, kind:v.kind, count:n, rank:(i===0?0:1)*100 + L.length,
+      return {label:v.label, kind:v.kind, rank:(i===0?0:1)*100 + L.length,
               pick:function(){ self.setState({catQ:v.label,limit:12,catFocus:false}); }};
-    }).filter(Boolean).sort(function(a,b){ return a.rank-b.rank; }).slice(0,7) : [];
+    }).filter(Boolean).sort(function(a,b){ return a.rank-b.rank; }).slice(0,7).map(function(g){
+      return Object.assign(g,{count:POOL.filter(function(p){ return textHit(p,g.label); }).length});
+    }) : [];
 
     let catFix = null;
     if(cq.length>2 && results.length===0){
@@ -3309,15 +3557,17 @@ class Component extends DCLogic {
     const sortDefs = [['pop','Most popular'],['cheap','Lowest price'],['exp','Highest price'],['fast','Fastest']];
     const sortOpts = sortDefs.map(function(d){
       const on = s.sort===d[0];
-      return {label:d[1],bg:on?'#141414':'#fff',fg:on?'#fff':'#141414',bd:on?'#141414':'#E4E4E8',pick:function(){ self.setState({sort:d[0]}); }};
+      return {label:d[1],on:on,bg:on?'#141414':'#fff',fg:on?'#fff':'#141414',bd:on?'#141414':'#E4E4E8',pick:function(){ self.setState({sort:d[0]}); }};
     });
 
     // product page
     const p = PRODUCTS.filter(function(x){ return x.id===s.productId; })[0] || PRODUCTS[0];
     const pd = this.deco(p);
-    const analogs = PRODUCTS.filter(function(x){ return x.cat===p.cat && x.id!==p.id; }).slice(0,4).map(function(x){ return self.deco(x); });
+    const inCart = s.items.filter(function(it){ return it.id===p.id; }).reduce(function(t,it){ return t+it.n; },0);
+    const spare = Math.max(0,limitOf(p)-inCart), qty = Math.min(s.qty,Math.max(1,spare)), qtyAtMax = qty>=spare;
+    const analogs = POOL.filter(function(x){ return x.cat===p.cat && x.id!==p.id && sharesCar(p,x); }).slice(0,4).map(function(x){ return self.deco(x); });
     const relCats = {dvig:'masla',rashod:'rashod',podvesk:'tormoz',kuzov:'svet',elektr:'dvig',tormoz:'podvesk',instr:'rashod',kpp:'dvig',svet:'kuzov',masla:'dvig'};
-    const related = PRODUCTS.filter(function(x){ return x.cat===(relCats[p.cat]||'rashod'); }).slice(0,4).map(function(x){ return self.deco(x); });
+    const related = POOL.filter(function(x){ return x.cat===(relCats[p.cat]||'rashod') && x.id!==p.id && sharesCar(p,x); }).slice(0,4).map(function(x){ return self.deco(x); });
     const fitRows = FITS[p.id].map(function(r){
       const hit = fitsRow(r,s.car);
       return {brand:r[0],model:r[1],bg:hit?'#E8F6EE':'#fff',fg:hit?'#14663c':'#141414'};
@@ -3326,7 +3576,7 @@ class Component extends DCLogic {
 
     // part search suggestions
     const q = s.partQ.trim().toUpperCase();
-    const suggestions = q.length>1 ? PRODUCTS.filter(function(x){
+    const suggestions = q.length>1 ? POOL.filter(function(x){
       return textHit(x,q) || norm(x.oem).replace(/[^A-Z0-9]/g,'').indexOf(norm(q).replace(/[^A-Z0-9]/g,''))>=0;
     }).slice(0,6).map(function(x){
       return {oem:x.oem,brand:x.brand,name:x.name,priceFmt:money(x.price),open:function(){ self.openProduct(x.id); }};
@@ -3335,63 +3585,69 @@ class Component extends DCLogic {
     const _pq = s.partQ.trim();
     const phraseSug = _pq.length>0 ? SUGGEST.filter(function(w){ var W=w.toUpperCase(),Q=_pq.toUpperCase(); return W.indexOf(Q)>=0 && W!==Q; }).slice(0,6).map(function(w){ return {label:w, pick:function(){ self.setState({partQ:w,partLoading:false}); }}; }) : [];
 
-    const brandMap = DOM_BRANDS[s.brand] ? DOM_BRANDS[s.brand] : (FOR_BRANDS[s.brand]||null);
-    const models = brandMap ? Object.keys(brandMap) : [];
-    const years = [];
-    if(s.model){ for(let y=2024;y>=2008;y--) years.push(String(y)); }
-    const engines = (brandMap && s.model && s.year) ? brandMap[s.model] : [];
+    const models = Object.keys(CARS[s.brand]||{});
+    const years = yearsOf(s.brand,s.model);
+    const engines = enginesOf(s.brand,s.model,s.year);
 
     const catList = CATS.map(function(c){
-      return {name:c[1],icon:c[2],count:PRODUCTS.filter(function(p){ return p.cat===c[0]; }).length,open:function(){ self.openCat(c[0]); }};
+      return {name:c[1],icon:c[2],countLabel:(function(n){ return n===1 ? '1 part' : n+' parts'; })(POOL.filter(function(p){ return p.cat===c[0]; }).length),open:function(){ self.openCat(c[0]); }};
     });
 
     const vinLen = s.vin.length;
     const vr = s.vinRes;
-    const vrMap = vr && vr.brand ? (DOM_BRANDS[vr.brand] || FOR_BRANDS[vr.brand] || null) : null;
-    const vinModels = vrMap ? Object.keys(vrMap) : [];
-    const vinEngines = (vrMap && vrMap[s.vinModel]) ? vrMap[s.vinModel] : [];
+    const vinModels = vr ? Object.keys(CARS[vr.brand]||{}).filter(function(m){ return !vr.year || enginesOf(vr.brand,m,vr.year).length>0; }) : [];
+    const vinNeedsYear = vinModels.length>0 && !vr.year;
+    const vinYears = vinNeedsYear ? yearsOf(vr.brand,s.vinModel) : [];
+    const vinYear = vr ? String(vr.year||s.vinYear) : '';
+    const vinEngines = vr ? enginesOf(vr.brand,s.vinModel,vinYear) : [];
     const vinCheck = vr ? (vr.check==='ok' ? {t:'check digit is correct',c:'#1E9E5A'} : vr.check==='bad' ? {t:'check digit doesn’t match, please check the VIN',c:'#E08A00'} : {t:'check digit isn’t used in this region',c:'#8b8b95'}) : null;
+
+    const filtered = cq || s.fBrands.length || s.fAvail.length || s.fSide.length || s.fType.length || s.fWarr.length || s.fOrig.length || s.pMin>0 || s.pMax<PMAX;
+    const emptyText = !filtered && s.car ? 'We don’t have any parts in “'+CATNAME[s.cat]+'” listed for your '+this.carLabelOf(s.car)+'. Try another category, or call us with your VIN and we’ll look for it.'
+      : cq && s.car ? 'Nothing matching “'+cq+'” is listed for your '+this.carLabelOf(s.car)+'. Try another search, or call us with your VIN and we’ll look for it.'
+      : 'Call us and we’ll find it by VIN, or bring the old part in.';
 
     const catHeading = (s.cat==='all' ? 'All parts' : CATNAME[s.cat]) + (s.car ? (' for ' + this.carLabelOf(s.car)) : '');
 
     return {
       goHome:function(){ self.go('home'); },
-      goHomeSearch:function(){ self.setState({screen:'home',tab:'car'}); if(typeof window!=='undefined') window.scrollTo(0,0); },
-      goHomeVin:function(){ self.setState({screen:'home',tab:'vin'}); if(typeof window!=='undefined') window.scrollTo(0,0); },
+      goHomeSearch:function(){ self.setState({screen:'home',tab:'car'}); toTop(); },
+      goHomeVin:function(){ self.setState({screen:'home',tab:'vin'}); toTop(); },
       onHdrQ:function(e){ self.setState({catQ:e.target.value,limit:12}); },
       onHdrEnter:function(e){
         if(e.key!=='Enter') return;
         const v = e.target.value.trim();
         if(!v) return;
         self.setState({screen:'catalog',cat:'all',catQ:v,catFocus:false,limit:12});
-        if(typeof window!=='undefined') window.scrollTo(0,0);
+        toTop();
       },
       hdrSubmit:function(){
         const v = self.state.catQ.trim();
-        if(!v){ self.setState({screen:'home',tab:'part'}); if(typeof window!=='undefined') window.scrollTo(0,0); return; }
+        if(!v){ self.setState({screen:'home',tab:'part'}); toTop(); return; }
         self.setState({screen:'catalog',cat:'all',catFocus:false,limit:12});
-        if(typeof window!=='undefined') window.scrollTo(0,0);
+        toTop();
       },
       goCatalogAll:function(){ self.openCat('all'); },
       goDelivery:function(){ self.go('delivery'); },
       goContacts:function(){ self.go('contacts'); },
-      goCart:function(){ self.setState({screen:'cart',ordered:false}); if(typeof window!=='undefined') window.scrollTo(0,0); },
+      goCart:function(){ self.setState({screen:'cart',ordered:false}); toTop(); },
       isHome:s.screen==='home', isCatalog:s.screen==='catalog', isProduct:s.screen==='product',
       isDelivery:s.screen==='delivery', isContacts:s.screen==='contacts', isCart:s.screen==='cart',
       navCatalogBd:s.screen==='catalog'?'#E01F26':'transparent',
       navDeliveryBd:s.screen==='delivery'?'#E01F26':'transparent',
       navContactsBd:s.screen==='contacts'?'#E01F26':'transparent',
+      cartLabel:'Basket, '+this.cartCount()+(this.cartCount()===1?' item':' items'),
       cartCount:this.cartCount(), cartKey:s.cartKey,
       cartEmpty:s.items.length===0,
       showCart:!s.ordered,
       cartRows:s.items.map(function(it){
-        const x = PRODUCTS.filter(function(q){ return q.id===it.id; })[0];
+        const x = byId(it.id);
         const d = self.deco(x);
         d.n = it.n;
         d.lineFmt = money(x.price*it.n);
         d.inc = function(){ self.setQty(it.id,it.n+1); };
         d.dec = function(){ self.setQty(it.id,it.n-1); };
-        d.remove = function(){ self.setQty(it.id,0); };
+        d.remove = function(){ self.setQty(it.id,0); toTop(); };
         return d;
       }),
       cartSumFmt:money(this.cartSum()),
@@ -3405,6 +3661,7 @@ class Component extends DCLogic {
       wayPickup:function(){ self.setState({orderWay:'pickup'}); },
       wayDelivery:function(){ self.setState({orderWay:'standard'}); },
       wayNextDay:function(){ self.setState({orderWay:'nextday'}); },
+      onPickup:s.orderWay==='pickup', onStandard:s.orderWay==='standard', onNextDay:s.orderWay==='nextday',
       pickupBg:s.orderWay==='pickup'?'#141414':'#fff', pickupFg:s.orderWay==='pickup'?'#fff':'#141414',
       deliveryBg:s.orderWay==='standard'?'#141414':'#fff', deliveryFg:s.orderWay==='standard'?'#fff':'#141414',
       nextDayBg:s.orderWay==='nextday'?'#141414':'#fff', nextDayFg:s.orderWay==='nextday'?'#fff':'#141414',
@@ -3412,15 +3669,15 @@ class Component extends DCLogic {
       canOrder:s.items.length>0 && s.orderName.trim().length>1 && s.orderPhone.replace(/\D/g,'').length>=10,
       orderBg:(s.items.length>0 && s.orderName.trim().length>1 && s.orderPhone.replace(/\D/g,'').length>=10)?'#E01F26':'#c9c9d0',
       ordered:s.ordered,
-      orderNumber:'CP-'+(4820+s.items.length+this.cartCount()),
+      orderNumber:s.orderNo,
       submitOrder:function(){
         if(!(s.items.length>0 && s.orderName.trim().length>1 && s.orderPhone.replace(/\D/g,'').length>=10)) return;
-        self.setState({ordered:true});
-        if(typeof window!=='undefined') window.scrollTo(0,0);
+        self.setState({ordered:true,orderNo:'CP-'+(4820+s.items.length+self.cartCount()),items:[],cartKey:s.cartKey+1,orderName:'',orderPhone:'',orderComment:''});
+        toTop();
       },
-      newOrder:function(){ self.setState({ordered:false,items:[],orderName:'',orderPhone:'',orderComment:'',screen:'home'}); if(typeof window!=='undefined') window.scrollTo(0,0); },
+      newOrder:function(){ self.setState({ordered:false,screen:'home'}); toTop(); },
       hasCar:!!s.car, carLabel:this.carLabelOf(s.car),
-      resetCar:function(){ self.setState({car:null,brand:'',model:'',year:'',engine:'',screen:'home',tab:'car'}); },
+      resetCar:function(){ self.setState({car:null,brand:'',model:'',year:'',engine:'',screen:'home',tab:'car'}); toTop(); },
 
       isTabCar:s.tab==='car', isTabVin:s.tab==='vin', isTabPart:s.tab==='part',
       tabCar:function(){ self.setState({tab:'car'}); }, tabVin:function(){ self.setState({tab:'vin'}); }, tabPart:function(){ self.setState({tab:'part'}); },
@@ -3428,7 +3685,7 @@ class Component extends DCLogic {
       tabVinBg:s.tab==='vin'?'#141414':'#fff', tabVinFg:s.tab==='vin'?'#fff':'#6b6b75',
       tabPartBg:s.tab==='part'?'#141414':'#fff', tabPartFg:s.tab==='part'?'#fff':'#6b6b75',
 
-      domBrands:Object.keys(DOM_BRANDS), forBrands:Object.keys(FOR_BRANDS),
+      makeCount:Object.keys(CARS).length, popularMakes:POPULAR, otherMakes:Object.keys(CARS).filter(function(m){ return POPULAR.indexOf(m)<0; }).sort(function(a,b){ return a.localeCompare(b,'en-GB'); }),
       models:models, years:years, engines:engines,
       selBrand:s.brand, selModel:s.model, selYear:s.year, selEngine:s.engine,
       noBrand:!s.brand, noModel:!s.model, noYear:!s.year, noEngine:!s.engine,
@@ -3443,20 +3700,20 @@ class Component extends DCLogic {
       onEngine:function(e){ self.setState({engine:e.target.value}); },
       submitCar:function(){
         if(!s.engine) return;
-        self.setState({car:{brand:s.brand,model:s.model,year:s.year,engine:s.engine},screen:'catalog',cat:'tormoz',limit:12});
-        if(typeof window!=='undefined') window.scrollTo(0,0);
+        self.setState({car:{brand:s.brand,model:s.model,year:s.year,engine:s.engine}});
+        self.openCat('tormoz');
       },
 
       vin:s.vin, vinCount:vinLen, vinCountColor:vinLen===17?'#1E9E5A':'#9a9aa4', vinInvalid:vinLen!==17,
       vinCtaBg:vinLen===17?'#E01F26':'#c9c9d0',
-      onVin:function(e){ self.setState({vin:e.target.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g,'').slice(0,17),vinRes:null,vinModel:'',vinEngine:''}); },
+      onVin:function(e){ self.setState({vin:e.target.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g,'').slice(0,17),vinRes:null,vinModel:'',vinYear:'',vinEngine:''}); },
 
       vinDecoded:!!vr,
       vinBrand: vr ? (vr.brand || 'Not recognised') : '',
       vinBrandColor: vr && vr.brand ? '#141414' : '#8b8b95',
       vinWmi: vr ? vr.wmi : '',
       vinRegionTxt: vr ? vr.region : '',
-      vinYearTxt: vr ? (vr.year ? String(vr.year) : 'Not known') : '',
+      vinYearTxt: vr ? (vr.year ? String(vr.year) : 'Not in this VIN') : '',
       vinVds: vr ? vr.vds : '',
       vinPlantTxt: vr ? vr.plant : '',
       vinSerialTxt: vr ? vr.serial : '',
@@ -3468,30 +3725,31 @@ class Component extends DCLogic {
       selVinModel:s.vinModel, selVinEngine:s.vinEngine,
       onVinModel:function(e){
         const m = e.target.value;
-        const eng = (vrMap && vrMap[m] && vrMap[m].length===1) ? vrMap[m][0] : '';
-        self.setState({vinModel:m,vinEngine:eng});
+        self.setState({vinModel:m,vinYear:'',vinEngine:only(enginesOf(vr.brand,m,vr.year))});
       },
+      vinNeedsYear:vinNeedsYear, vinYears:vinYears, selVinYear:s.vinYear, vinNoModel:!s.vinModel,
+      vinYearBg:s.vinModel?'#fff':'#F4F4F6', vinYearPh:s.vinModel?'Choose a year':'Choose a model first',
+      vinHelp:vinNeedsYear ? 'We read the make from the VIN. This maker doesn’t put the year in it, so choose the model, year and engine to see parts.' : 'We read the make and year from the VIN. Choose the model and engine to see parts.',
+      onVinYear:function(e){ self.setState({vinYear:e.target.value,vinEngine:only(enginesOf(vr.brand,s.vinModel,e.target.value))}); },
       onVinEngine:function(e){ self.setState({vinEngine:e.target.value}); },
-      vinEngDisabled:!s.vinModel,
-      vinEngBg:s.vinModel?'#fff':'#F4F4F6',
-      vinEngPh:s.vinModel?'Choose an engine':'Choose a model first',
+      vinEngDisabled:!vinEngines.length,
+      vinEngBg:vinEngines.length?'#fff':'#F4F4F6',
+      vinEngPh:vinEngines.length?'Choose an engine':s.vinModel?'Choose a year first':'Choose a model first',
       vinPickDisabled:!(s.vinModel && s.vinEngine),
       vinPickBg:(s.vinModel && s.vinEngine)?'#E01F26':'#c9c9d0',
       vinPick:function(){
         if(!(s.vinModel && s.vinEngine)) return;
-        self.setState({car:{brand:vr.brand,model:s.vinModel,year:String(vr.year||''),engine:s.vinEngine},screen:'catalog',cat:'tormoz',limit:12});
-        if(typeof window!=='undefined') window.scrollTo(0,0);
+        self.setState({car:{brand:vr.brand,model:s.vinModel,year:vinYear,engine:s.vinEngine}});
+        self.openCat('tormoz');
       },
-      vinAgain:function(){ self.setState({vin:'',vinRes:null,vinModel:'',vinEngine:''}); },
+      vinAgain:function(){ self.setState({vin:'',vinRes:null,vinModel:'',vinYear:'',vinEngine:''}); },
 
       submitVin:function(){
         if(s.vin.length!==17) return;
         const res = decodeVin(s.vin);
-        const map = res && res.brand ? (DOM_BRANDS[res.brand] || FOR_BRANDS[res.brand] || null) : null;
-        const models = map ? Object.keys(map) : [];
-        const m = models.length===1 ? models[0] : '';
-        const eng = (m && map[m].length===1) ? map[m][0] : '';
-        self.setState({vinRes:res,vinModel:m,vinEngine:eng});
+        const m = res.year ? only(Object.keys(CARS[res.brand]||{}).filter(function(k){ return enginesOf(res.brand,k,res.year).length>0; })) : '';
+        const eng = only(enginesOf(res.brand,m,res.year));
+        self.setState({vinRes:res,vinModel:m,vinYear:'',vinEngine:eng});
       },
 
       partQ:s.partQ, partLoading:s.partLoading,
@@ -3501,7 +3759,7 @@ class Component extends DCLogic {
         const v = e.target.value.trim();
         if(!v) return;
         self.setState({screen:'catalog',cat:'all',catQ:v,catFocus:false,limit:12,partLoading:false});
-        if(typeof window!=='undefined') window.scrollTo(0,0);
+        toTop();
       },
       onPartQ:function(e){
         const v = e.target.value;
@@ -3520,6 +3778,7 @@ class Component extends DCLogic {
       catQ:s.catQ,
       onCatQ:function(e){ self.setState({catQ:e.target.value,limit:12,catFocus:true}); },
       onCatFocus:function(){ self.setState({catFocus:true}); },
+      onCatKey:function(e){ if(e.key==='Enter' || e.key==='Escape') self.setState({catFocus:false}); },
       clearCatQ:function(){ self.setState({catQ:'',limit:12,catFocus:false}); },
       hasCatQ:cq.length>0,
       catSug:catSug, showCatSug:s.catFocus && catSug.length>0,
@@ -3530,11 +3789,13 @@ class Component extends DCLogic {
       trackLeft:(s.pMin/PMAX*100).toFixed(1)+'%', trackRight:(100-s.pMax/PMAX*100).toFixed(1)+'%',
       onPMin:function(e){ const v=Number(e.target.value); self.setState({pMin:Math.min(v,s.pMax-5),limit:12}); },
       onPMax:function(e){ const v=Number(e.target.value); self.setState({pMax:Math.max(v,s.pMin+5),limit:12}); },
+      onGrid:s.view==='grid', onList:s.view==='list',
       isGrid:s.view==='grid' && results.length>0, isList:s.view==='list' && results.length>0,
       setGrid:function(){ self.setState({view:'grid'}); }, setList:function(){ self.setState({view:'list'}); },
       gridBg:s.view==='grid'?'#141414':'#fff', gridFg:s.view==='grid'?'#fff':'#6b6b75',
       listBg:s.view==='list'?'#141414':'#fff', listFg:s.view==='list'?'#fff':'#6b6b75',
-      isEmpty:results.length===0,
+      isEmpty:results.length===0, emptyText:emptyText, emptyLabel:filtered?'Clear filters':'See all parts for this car',
+      emptyAction:function(){ if(filtered) self.setState({catQ:'',fBrands:[],fAvail:[],fSide:[],fType:[],fWarr:[],fOrig:[],pMin:0,pMax:PMAX,limit:12}); else self.openCat('all'); },
       page:results.slice(0,s.limit).map(function(x){ return self.deco(x); }),
       hasMore:results.length>s.limit,
       moreCount:Math.min(12,results.length-s.limit),
@@ -3543,14 +3804,16 @@ class Component extends DCLogic {
       pr:Object.assign({},pd,{
         fitRows:fitRows, specs:[{k:'Brand',v:p.brand},{k:'Part number',v:p.oem},{k:'Category',v:CATNAME[p.cat]},{k:'Warranty',v:p.warranty}].concat(p.specs.map(function(sp){return {k:sp[0],v:sp[1]};})), analogs:analogs, related:related, thumbs:thumbs,
         desc:p.desc, tip:TIPS[p.cat],
-        totalFmt:money(p.price*s.qty),
+        hasAnalogs:analogs.length>0, hasRelated:related.length>0,
+        addTotalLabel:pd.full ? pd.addLabel : 'Add to basket · '+money(p.price*qty),
         openCat:function(){ self.openCat(p.cat); }
       }),
-      qty:s.qty,
-      incQty:function(){ self.setState(function(st){ return {qty:Math.min(99,st.qty+1)}; }); },
-      decQty:function(){ self.setState(function(st){ return {qty:Math.max(1,st.qty-1)}; }); },
-      addCurrent:function(){ self.add(p.id,s.qty); },
-      buyNow:function(){ self.add(p.id,s.qty); self.setState({ordered:false}); self.go('cart'); }
+      qty:qty, qtyAtMax:qtyAtMax,
+      qtyNote:(pd.full ? 'All of it is in your basket. ' : inCart ? 'You already have '+inCart+' in your basket. ' : '')+limitText(p),
+      incQty:function(){ self.setState({qty:Math.min(Math.max(1,spare),qty+1)}); },
+      decQty:function(){ self.setState({qty:Math.max(1,qty-1)}); },
+      addCurrent:function(){ if(spare>0) self.add(p.id,qty); },
+      buyNow:function(){ if(spare>0) self.add(p.id,qty); self.setState({ordered:false}); self.go('cart'); }
     };
   }
 }
