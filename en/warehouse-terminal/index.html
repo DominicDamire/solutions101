@@ -2047,8 +2047,8 @@ a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}a:hover{c
 
 <div id="app" ref="{{ appRef }}" style="height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;overflow:hidden">
 
-  <header style="flex:none;min-height:76px;display:flex;align-items:stretch;flex-wrap:{{ L.hdrWrap }};gap:0;background:var(--paper)">
-    <div style="display:flex;align-items:center;gap:11px;padding:{{ L.brandPad }};border-right:var(--rule-w) solid var(--rule)">
+  <header style="flex:none;display:flex;align-items:stretch;flex-wrap:{{ L.hdrWrap }};gap:0;background:var(--paper)">
+    <div style="display:flex;align-items:center;gap:11px;width:{{ L.brandW }};padding:{{ L.brandPad }};border-right:var(--rule-w) solid var(--rule)">
       <div style="flex:none;width:12px;height:12px;background:var(--ink)"></div>
       <div style="font:900 16px/1 system-ui;letter-spacing:.14em;text-transform:uppercase;display:{{ L.dDesk }}">WAREHOUSE SCANNER</div>
       <div style="font:700 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:var(--ink-2);padding-top:2px">WMS 2.4</div>
@@ -2056,10 +2056,10 @@ a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}a:hover{c
     <button onClick="{{ goTerm }}" style-active="{{ press }}" style="min-height:{{ L.tabH }};padding:{{ L.tabPad }};font:900 19px/1 system-ui;letter-spacing:.16em;text-transform:uppercase;border-right:var(--rule-w) solid var(--rule);background:{{ tabTermBg }};color:{{ tabTermCol }}">TERMINAL</button>
     <button onClick="{{ goOffice }}" style-active="{{ press }}" style="min-height:{{ L.tabH }};padding:{{ L.tabPad }};font:900 19px/1 system-ui;letter-spacing:.16em;text-transform:uppercase;border-right:var(--rule-w) solid var(--rule);background:{{ tabOffBg }};color:{{ tabOffCol }}">OFFICE</button>
     <div style="flex:1"></div>
-    <div style="flex:{{ L.hdrRight }};min-width:0;overflow-x:auto;display:flex;align-items:center;gap:{{ L.hdrGap }};padding:{{ L.hdrPad }};font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-2)">
+    <div style="flex:{{ L.hdrRight }};min-width:0;display:flex;align-items:center;gap:{{ L.hdrGap }};padding:{{ L.hdrPad }};border-top:{{ L.hdrLine }};font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-2)">
       <span style="display:{{ L.dDesk }}">{{ opDate }}</span>
-      <div data-staff="1" style="position:relative;flex:0 1 auto;width:{{ L.selW }};min-width:{{ L.selMin }}">
-        <button onClick="{{ toggleStaff }}" title="Picker" style-active="{{ press }}" style="width:100%;min-height:{{ L.selH }};display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;background:{{ staffBg }};border:var(--rule-w) solid var(--rule);font:900 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:{{ staffCol }};text-align:left">
+      <div data-staff="1" style="position:relative;flex:{{ L.selFlex }};width:{{ L.selW }};min-width:{{ L.selMin }}">
+        <button onClick="{{ toggleStaff }}" title="Picker" style-active="{{ press }}" style="width:100%;min-height:{{ L.selH }};display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;background:{{ staffBg }};border:var(--rule-w) solid var(--rule);font:900 {{ L.selSz }}/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:{{ staffCol }};text-align:left">
           <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ who }}</span>
           <span style="flex:none;font-size:11px">{{ staffCaret }}</span>
         </button>
@@ -2074,9 +2074,9 @@ a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}a:hover{c
           </div>
         </sc-if>
       </div>
-      <button onClick="{{ toggleTheme }}" title="Light / dark theme" style-active="{{ press }}" style="flex:none;min-height:{{ L.selH }};padding:12px 18px;border:var(--rule-w) solid var(--rule);font:900 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--ink)">{{ themeLabel }}</button>
-      <button onClick="{{ toggleMute }}" title="Sound" style-active="{{ press }}" style="flex:none;min-height:{{ L.selH }};padding:12px 18px;border:var(--rule-w) solid var(--rule);font:900 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;color:{{ muteCol }}">{{ muteLabel }}</button>
-      <button onClick="{{ resetDemo }}" title="Reset the demo data" style-active="{{ press }}" style="display:{{ L.dDesk }};min-height:56px;padding:12px 18px;border:var(--rule-w) solid var(--rule);font:900 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--ink-2)">RESET</button>
+      <button onClick="{{ toggleTheme }}" title="Light / dark theme" style-active="{{ press }}" style="flex:none;min-height:{{ L.selH }};padding:{{ L.btnPad }};border:var(--rule-w) solid var(--rule);font:900 {{ L.btnSz }}/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:{{ L.btnLs }};color:var(--ink)">{{ themeLabel }}</button>
+      <button onClick="{{ toggleMute }}" title="Sound" style-active="{{ press }}" style="flex:none;min-height:{{ L.selH }};padding:{{ L.btnPad }};border:var(--rule-w) solid var(--rule);font:900 {{ L.btnSz }}/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:{{ L.btnLs }};color:{{ muteCol }}">{{ muteLabel }}</button>
+      <button onClick="{{ resetDemo }}" title="Reset the demo data" style-active="{{ press }}" style="display:{{ L.dDesk }};min-height:56px;padding:{{ L.btnPad }};border:var(--rule-w) solid var(--rule);font:900 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:{{ L.btnLs }};color:var(--ink-2)">RESET</button>
     </div>
   </header>
   <div style="flex:none;height:8px;background:repeating-linear-gradient(-45deg,var(--rule) 0 8px,var(--paper) 8px 16px)"></div>
@@ -2141,9 +2141,9 @@ a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}a:hover{c
           </div>
         </sc-if>
         <sc-if value="{{ v.pad }}" hint-placeholder-val="{{ false }}">
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--rule);border-top:2px solid var(--rule)">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--rule);border-top:2px solid var(--rule)">
             <sc-for list="{{ padKeys }}" as="k" hint-placeholder-count="12">
-              <button onClick="{{ k.on }}" style-active="{{ press }}" style="height:60px;background:var(--paper-2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink)">{{ k.t }}</button>
+              <button onClick="{{ k.on }}" style-active="{{ press }}" style="height:{{ L.keyH }};background:var(--paper-2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink)">{{ k.t }}</button>
             </sc-for>
           </div>
         </sc-if>
@@ -4206,6 +4206,7 @@ class Component extends DCLogic {
     const full = vw >= 1240;
     const mob = vw < 900;
     const split = !full && !mob;
+    const tight = !mob && vw < 1360; // the header row only just fits here
     let pane = S.pane || 'task';
     if (split && pane === 'task') pane = 'route';   // in split mode the task panel is always on screen
     const vis = k => full || pane === k || (split && k === 'task');
@@ -4224,13 +4225,15 @@ class Component extends DCLogic {
       kpiCols: vw < 1100 ? 'repeat(2,1fr)' : 'repeat(4,1fr)',
       dPaneBar: full ? 'none' : 'flex',
       dDesk: full ? 'inline-block' : 'none',
-      brandPad: mob ? '0 10px' : '0 18px',
-      tabPad: mob ? '0 18px' : '0 40px',
-      hdrPad: mob ? '0 8px' : '0 16px',
-      hdrGap: mob ? '7px' : '14px',
-      hdrWrap: 'nowrap',
-      hdrRight: '0 1 auto',
-      selW: mob ? '176px' : '240px', selMin: mob ? '168px' : '208px', selH: '56px', tabH: '100%',
+      brandPad: mob ? '0 10px' : '0 18px', brandW: mob ? '78px' : 'auto',
+      tabPad: mob ? '0 18px' : (tight ? '0 18px' : '0 40px'),
+      hdrPad: mob ? '8px' : '0 16px',
+      hdrGap: mob || tight ? '7px' : '14px',
+      keyH: mob ? 'clamp(44px,6.4vh,60px)' : '60px', // leaves room for the product on a short phone
+      hdrWrap: full ? 'nowrap' : 'wrap', // on a phone the staff picker, theme and sound take a second row
+      hdrRight: mob ? '1 1 100%' : '0 1 auto', hdrLine: mob ? 'var(--rule-w) solid var(--rule)' : '0',
+      selFlex: mob ? '1 1 0' : '0 1 auto', selW: mob ? 'auto' : '240px', selMin: mob ? '0' : '208px', selSz: mob ? '13px' : '15px', selH: mob ? '48px' : '56px', tabH: mob ? '56px' : '76px',
+      btnPad: mob ? '0 8px' : (tight ? '12px 10px' : '12px 18px'), btnSz: mob ? '12px' : '15px', btnLs: mob || tight ? '.06em' : '.12em',
       tbl: full ? 'auto' : 'fixed',
       cellPad: full ? '8px' : '5px', thSz: full ? '12.5px/1' : '11px/1', thLs: full ? '.12em' : '.02em',
       mapCols: vw < 1100 ? 'minmax(0,1fr)' : 'minmax(0,1fr) 320px',

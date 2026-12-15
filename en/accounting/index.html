@@ -288,6 +288,7 @@ tfoot td{padding:18px 12px;font-weight:600;border-top:1px solid var(--border)}
 .bell b{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;
   background:var(--red);color:#fff;font-size:10px;font-weight:700;border-radius:99px;
   display:flex;align-items:center;justify-content:center}
+.bell b[hidden]{display:none}
 .err{color:var(--red);font-size:13px;min-height:18px}
 .empty{padding:32px 24px;text-align:center;color:var(--mut)}
 #chtip{position:absolute;display:none;z-index:5;pointer-events:none;background:var(--tip-bg);
@@ -1674,7 +1675,7 @@ function delRule(id,ruleSet,account){
 }
 document.addEventListener("click",e=>{
   const n=$("#notes");
-  if(!n.hidden&&!n.contains(e.target)&&!e.target.closest(".bell"))n.hidden=true;
+  if(!n.hidden&&!n.contains(e.target)&&!e.target.closest(".bell,.sidenote"))n.hidden=true;
 });
 loadRules();
 boot();

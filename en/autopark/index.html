@@ -194,7 +194,7 @@ tr.clk:hover td:first-child{box-shadow:inset 2px 0 0 var(--acc)}
 .gtrack{position:relative;flex:1;height:46px;cursor:copy;background-color:transparent;
   background-image:repeating-linear-gradient(90deg,var(--tint) 0 1px,transparent 1px var(--cw))}
 .ghead{border-top:0;position:sticky;top:0;z-index:8;background:linear-gradient(180deg,var(--panel2),var(--panel))}
-.ghead .gname{background:transparent;border-bottom:var(--line)}
+.ghead .gname{background:inherit;border-bottom:var(--line)}
 .ghead .gtrack{height:38px;cursor:default;border-bottom:var(--line);background:none}
 .gd{position:absolute;top:5px;width:var(--cw);text-align:center;font:600 11px/1.15 var(--mono);color:var(--muted)}
 .gd s{display:block;text-decoration:none;font:500 11px/1.5 var(--ui);color:var(--dim)}
@@ -553,7 +553,7 @@ const ico=(k,sz)=>'<svg width="'+(sz||16)+'" height="'+(sz||16)+'" viewBox="0 0 
 
 const KEY='hirefleet-uk';
 
-const DEMO_VER=2;
+const DEMO_VER=3;
 const BLANK=()=>({version:1,demo:false,demoVer:0,units:[],clients:[],contracts:[],shifts:[],maint:[],payments:[],ui:{}});
 let db=BLANK();
 
@@ -934,7 +934,11 @@ const contractHours=cid=>r2(cShifts(cid).reduce((a,s)=>a+(+s.hours||0),0));
 const contractPaid=c=>r2(db.payments.filter(p=>p.contractId===c.id&&p.kind==='Hire').reduce((a,p)=>a+p.amount,0));
 const contractGross=c=>incVat(contractAccrued(c));
 const contractDebt=c=>r2(contractGross(c)-contractPaid(c));
-function contractDue(c){ const cl=client(c.clientId); return addDays(c.to,cl?(+cl.defer||0):0); }
+/* The hire ends on the contract's last day, or on the day it was closed if that came first. Payment terms run from that day, and the
+   invoice and timesheet of a finished hire carry it as their date. While the hire is running they are dated today. */
+const hireEnd=c=>c.status==='closed'&&c.closedAt&&c.closedAt<c.to?c.closedAt:c.to;
+const docDate=c=>minStr(hireEnd(c),today());
+function contractDue(c){ const cl=client(c.clientId); return addDays(hireEnd(c),cl?(+cl.defer||0):0); }
 function contractOverdue(c){ const d=contractDebt(c); return d>0.004&&today()>contractDue(c)?d:0; }
 const depositPaid=c=>r2(db.payments.filter(p=>p.contractId===c.id&&p.kind==='Deposit').reduce((a,p)=>a+p.amount,0)
                        -db.payments.filter(p=>p.contractId===c.id&&p.kind==='Deposit refund').reduce((a,p)=>a+p.amount,0));
@@ -1139,7 +1143,7 @@ function genDemo(){
   };
   const busy=(i,from,to)=>d.contracts.some(c=>c.unitId===d.units[i].id&&overlaps(c.from,c.to,from,to));
 
-  [0,2,3,6,8,11].forEach(i=>{ mk(i,addDays(today(),-ri(2,11)),addDays(today(),ri(4,18))); });
+  [0,2,3,6,8,11].forEach(i=>{ mk(i,addDays(END,-ri(2,11)),addDays(END,ri(4,18))); });
   while(n<TARGET&&guard++<1200){
     for(let i=0;i<d.units.length&&n<TARGET;i++){
       if(done[i])continue;
@@ -1161,16 +1165,20 @@ function genDemo(){
   const noShiftContract=d.contracts.filter(c=>c.to<addDays(END,-6)).slice(-1)[0];
   const meter={}; d.units.forEach(u=>meter[u.id]=u.meter0);
   let si=1;
+  const out=new Set(); // an operator takes one machine a day, for 12 hours at most
   d.contracts.forEach(c=>{
     if(c===noShiftContract)return;
     const u=d.units.find(x=>x.id===c.unitId);
     eachDay(c.from,c.to>END?END:c.to,day=>{
       if(dow(day)===6)return;
       if(rnd()<(u.mode==='day'?0.12:0.18))return;
-      const hours=u.mode==='day'?ri(8,24):(rnd()<0.22?ri(9,12):ri(6,8));
+      const hours=u.mode==='day'?ri(8,12):(rnd()<0.22?ri(9,12):ri(6,8));
+      const id='s'+(si++), first=ri(0,OPER.length-1), own=NO_OP.has(u.type);
+      const operator=own?'Hirer’s own':OPER.slice(first).concat(OPER.slice(0,first)).find(o=>!out.has(day+' '+o));
+      if(!operator)return; // everyone is already out, so the machine stands that day
+      if(!own)out.add(day+' '+operator);
       const st=meter[c.unitId]; meter[c.unitId]=r2(st+hours);
-      d.shifts.push({id:'s'+(si++),contractId:c.id,date:day,hours,
-        operator:(o=>NO_OP.has(u.type)?'Hirer’s own':o)(OPER[ri(0,OPER.length-1)]),meterStart:r2(st),meterEnd:meter[c.unitId]});
+      d.shifts.push({id,contractId:c.id,date:day,hours,operator,meterStart:r2(st),meterEnd:meter[c.unitId]});
     });
   });
 
@@ -1210,7 +1218,7 @@ function genDemo(){
      const date=monthEnd(a)<END?monthEnd(a):END, part=dayCount(a,date)/dayCount(a,monthEnd(a));
      d.units.forEach((u,i)=>{
        const hs=work[u.id+a.slice(0,7)]||[];
-       const paid=NO_OP.has(u.type)?0:r2(hs.reduce((t,h)=>t+(u.mode==='day'?8:Math.max(8,h)),0)); // a day is paid as at least 8 hours
+       const paid=NO_OP.has(u.type)?0:r2(hs.reduce((t,h)=>t+Math.max(8,h),0)); // a day is paid as at least 8 hours
        const wages=Math.round(paid*PAY), fuel=Math.round(hs.reduce((t,h)=>t+h,0)*FUEL[i]), ins=Math.round(u.cost*0.015/12*part);
        addM(u.id,date,'Running cost',(wages?'Operator wages '+money(wages)+' ('+fmt(paid,0)+' h), ':'')+(fuel?'fuel '+money(fuel)+', ':'')+'insurance '+money(ins),wages+fuel+ins,0,null);
        addM(u.id,date,'Depreciation','Straight line over 10 years, down to 20% of the purchase price',Math.round(u.cost*0.8/120*part),0,null);
@@ -1232,7 +1240,7 @@ function genDemo(){
     const accr=incVat(accrOf(c));
     if(c.deposit>0)addP(c.clientId,c.id,c.from,c.deposit,'Deposit');
     const expired=c.to<addDays(END,-2);
-    if(!expired)  { if(accr>0&&rnd()<0.4)addP(c.clientId,c.id,addDays(c.from,ri(3,9)),r2(accr*0.5),'Hire'); return; }
+    if(!expired)  { if(accr>0&&rnd()<0.4)addP(c.clientId,c.id,minStr(addDays(c.from,ri(3,9)),END),r2(accr*0.5),'Hire'); return; }
     if(c===noShiftContract){ openLeft.push(c); return; }
     if(c===overUnpaid){ openLeft.push(c); return; }
     if(c===overHold){
@@ -2565,10 +2573,10 @@ function printAct(id){
   const hours=contractHours(c.id);
   const foot=(l,v)=>'<tr><td colspan="5"><b>'+l+'</b></td><td style="text-align:right"><b>'+v+'</b></td></tr>';
   doPrint('<div class="doc"><h1>Hire timesheet, contract no. '+esc(c.no||c.id)+'</h1>'+
-   '<div class="meta">Prepared: '+dlong(today())+'</div><hr>'+
+   '<div class="meta">Prepared: '+dlong(docDate(c))+'</div><hr>'+
    '<div class="meta"><b>Owner:</b> '+esc(orgLine())+'</div>'+
    '<div class="meta"><b>Hirer:</b> '+esc(clientLine(cl))+'</div>'+
-   '<div class="meta"><b>Hire period:</b> '+dlong(c.from)+' to '+dlong(c.to)+'</div>'+
+   '<div class="meta"><b>Hire period:</b> '+dlong(c.from)+' to '+dlong(hireEnd(c))+'</div>'+
    '<div class="meta"><b>Machine:</b> '+esc(u?u.name+' (fleet no. '+u.inv+', '+u.type.toLowerCase()+')':'—')+'</div>'+
    '<div class="meta"><b>Rate:</b> '+money(c.rate)+' per '+RATE[c.rateMode]+' ex VAT'+
      (minHours(c)?', minimum charge of '+fmt(c.minShift,1)+' hours per shift':'')+'. '+otText(c)+'</div>'+
@@ -2588,8 +2596,8 @@ function printAct(id){
      return '<div class="meta">Deposit agreed: '+money(agreed,2)+
        (c.status==='closed'?'; withheld '+money(withheld,2)+
          (withheld>0&&c.note?' (reason: '+esc(c.note)+')':'')+
-         '; returned '+money(returned,2):
-        '; held now '+money(depositPaid(c),2))+'</div>';
+         '; returned '+money(returned,2)+(returned>0?' on '+dlong(c.closedAt):''):
+        '; held on '+dlong(today())+': '+money(depositPaid(c),2))+'</div>';
    })():'')+
    '<p style="margin-top:6mm;font-size:10pt">The Hirer confirms that the hours above were worked and are correct.</p>'+
    '<div class="sig"><div>Owner ______________ / '+esc((db.ui.org||{}).name||'')+'</div><div>Hirer ______________ / '+esc(cl?cl.name:'')+'</div></div>'+(db.demo?demoNote:'')+'</div>');
@@ -2607,21 +2615,21 @@ function printInvoice(id){
   const o=db.ui.org||{};
   const sum=(l,v,b)=>'<tr><td colspan="5">'+(b?'<b>'+l+'</b>':l)+'</td><td style="text-align:right">'+(b?'<b>'+v+'</b>':v)+'</td></tr>';
   doPrint('<div class="doc"><h1>VAT invoice no. '+esc(c.no||c.id)+'</h1>'+
-   '<div class="meta">Invoice date and tax point: '+dlong(today())+'</div><hr>'+
+   '<div class="meta">Invoice date and tax point: '+dlong(docDate(c))+'</div><hr>'+
    '<div class="meta"><b>From:</b> '+esc(orgLine())+'</div>'+
    '<div class="meta"><b>To:</b> '+esc(clientLine(cl))+'</div>'+
    '<div class="meta"><b>For:</b> plant hire contract no. '+esc(c.no||'—')+', '+dlong(c.from)+'</div>'+
    '<table><thead><tr><th>No.</th><th>Description</th><th>Quantity</th><th>Unit</th><th>Unit price ex VAT, £</th><th>Amount ex VAT, £</th></tr></thead><tbody>'+
-   '<tr><td>1</td><td>Hire of '+esc(u?u.name+' (fleet no. '+u.inv+')':'—')+', '+dmy(c.from)+' to '+dmy(c.to)+'</td>'+
+   '<tr><td>1</td><td>Hire of '+esc(u?u.name+' (fleet no. '+u.inv+')':'—')+', '+dmy(c.from)+' to '+dmy(docDate(c)<c.from?c.to:docDate(c))+'</td>'+
    R(fmt(baseQty,c.rateMode==='hour'?1:0))+'<td>'+RATE[c.rateMode]+'</td>'+R(fmt(c.rate,2))+R(fmt(baseSum,2))+'</tr>'+
    (otQty>0?'<tr><td>2</td><td>'+(t.mult===1?'Extra hours at the normal rate':'Overtime (× '+fmt(t.mult,2)+')')+', after '+t.after+' '+plural(t.after,['hour','hours'])+' in a '+(c.rateMode==='day'?'day':'shift')+'</td>'+
      R(fmt(otQty,1))+'<td>hour</td>'+R(fmt(t.rate,2))+R(fmt(otSum,2))+'</tr>':'')+
    sum('Total ex VAT',fmt(net,2))+sum('VAT at 20%',fmt(vatOf(net),2))+sum('Total inc VAT',fmt(gross,2),1)+
-   (paid>0?sum('Already paid','−'+fmt(paid,2))+sum('Amount due',fmt(debt,2),1):'')+
+   (paid>0?sum('Paid up to '+dmy(today()),'−'+fmt(paid,2))+sum('Amount due',fmt(debt,2),1):'')+
    '</tbody></table>'+
    '<div class="meta">Amount due: <b>'+money(debt,2)+'</b></div>'+
    '<div class="meta">Payment due by: '+dlong(contractDue(c))+(cl&&cl.defer?' ('+cl.defer+' '+plural(cl.defer,['day','days'])+' from the end of the hire)':'')+'</div>'+
-   (c.deposit>0?'<div class="meta">Deposit agreed: '+money(c.deposit,2)+', held now '+money(depositPaid(c),2)+' (no VAT).</div>':'')+
+   (c.deposit>0?'<div class="meta">Deposit agreed: '+money(c.deposit,2)+' (no VAT), held on '+dlong(today())+': '+money(depositPaid(c),2)+'.</div>':'')+
    (o.acc?'<div class="meta">Pay by bank transfer to sort code / account '+esc(o.acc)+', quoting '+esc(c.no||c.id)+'.</div>':'')+
    (db.demo?demoNote:'')+'</div>');
 }
