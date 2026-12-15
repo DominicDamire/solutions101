@@ -2897,9 +2897,9 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
       <button onClick="{{ buyNow }}" style="width:100%;height:48px;background:#fff;border:1px solid #141414;color:#141414;cursor:pointer;font:700 12.5px 'Manrope',sans-serif;letter-spacing:.11em;text-transform:uppercase;margin-bottom:20px;transition:background .16s,color .16s" style-hover="background:#141414;color:#fff">Buy now</button>
 
       <div style="border:1px solid #E4E4E8;background:#fff">
-        <div style="display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #F0F0F3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E9E5A" stroke-width="1.8" style="flex:none;margin-top:1px"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span style="font:500 13px/1.4 'Manrope',sans-serif"><b style="font-weight:800">Click and collect</b>: free, same day if in stock</span></div>
-        <div style="display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #F0F0F3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.6" style="flex:none;margin-top:1px"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="18" cy="18" r="1.6"></circle></svg><span style="font:500 13px/1.4 'Manrope',sans-serif">Standard UK delivery: £4.95, 2–3 working days</span></div>
-        <div style="display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #F0F0F3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.6" style="flex:none;margin-top:1px"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M12 7v5l4 2"></path></svg><span style="font:500 13px/1.4 'Manrope',sans-serif">Next working day: £8.95, order by 3pm</span></div>
+        <div style="display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #F0F0F3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E9E5A" stroke-width="1.8" style="flex:none;margin-top:1px"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span style="font:500 13px/1.4 'Manrope',sans-serif"><b style="font-weight:800">Click and collect</b>: {{ pr.collectLine }}</span></div>
+        <div style="display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #F0F0F3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.6" style="flex:none;margin-top:1px"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="18" cy="18" r="1.6"></circle></svg><span style="font:500 13px/1.4 'Manrope',sans-serif">{{ pr.standardLine }}</span></div>
+        <div style="display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #F0F0F3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.6" style="flex:none;margin-top:1px"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M12 7v5l4 2"></path></svg><span style="font:500 13px/1.4 'Manrope',sans-serif">{{ pr.nextDayLine }}</span></div>
         <div style="padding:12px 14px;background:#F4F4F6;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><span style="font:600 12.5px 'Manrope',sans-serif;color:#6b6b75">Questions? Call:</span><a href="tel:+441632960142" style="font:700 13.5px 'JetBrains Mono',monospace;white-space:nowrap">01632 960142</a><a href="tel:+447700900142" style="font:700 13.5px 'JetBrains Mono',monospace;white-space:nowrap">07700 900142</a></div>
       </div>
     </div>
@@ -3127,6 +3127,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
       <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1E9E5A" stroke-width="2" style="margin-bottom:16px"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
       <div style="font-family:'Oswald',sans-serif;font-size:30px;text-transform:uppercase;margin-bottom:10px">Order received</div>
       <div style="font:700 16px 'JetBrains Mono',monospace;margin-bottom:14px;white-space:nowrap">Order no. {{ orderNumber }}</div>
+      <sc-if value="{{ hasOrderLead }}" hint-placeholder-val="{{ false }}"><div style="font:600 14px/1.6 'Manrope',sans-serif;color:#8a5500;max-width:500px;margin:0 auto 14px">{{ orderLead }}</div></sc-if>
       <div style="font:500 14.5px/1.6 'Manrope',sans-serif;color:#4a4a54;max-width:500px;margin:0 auto 20px">We’d now call you to confirm stock, check the part numbers against your VIN and arrange payment and delivery. This is a demo, so nothing has been sent or charged.</div>
       <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:24px"><a href="tel:+441632960142" style="font:700 16px 'JetBrains Mono',monospace;white-space:nowrap">01632 960142</a><a href="tel:+447700900142" style="font:700 16px 'JetBrains Mono',monospace;white-space:nowrap">07700 900142</a></div>
       <button onClick="{{ newOrder }}" style="height:48px;padding:0 26px;background:#141414;color:#fff;border:none;cursor:pointer;font:700 12.5px 'Manrope',sans-serif;letter-spacing:.11em;text-transform:uppercase" style-hover="background:#E01F26">Back to the home page</button>
@@ -3183,8 +3184,9 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
             <div style="display:flex;gap:8px">
               <button onClick="{{ wayPickup }}" aria-pressed="{{ onPickup }}" style="flex:1;min-height:44px;padding:8px;border:1px solid #E4E4E8;background:{{ pickupBg }};color:{{ pickupFg }};cursor:pointer;font:700 11.5px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase">Collect</button>
               <button onClick="{{ wayDelivery }}" aria-pressed="{{ onStandard }}" style="flex:1;min-height:44px;padding:8px;border:1px solid #E4E4E8;background:{{ deliveryBg }};color:{{ deliveryFg }};cursor:pointer;font:700 11.5px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase">Standard</button>
-              <button onClick="{{ wayNextDay }}" aria-pressed="{{ onNextDay }}" style="flex:1;min-height:44px;padding:8px;border:1px solid #E4E4E8;background:{{ nextDayBg }};color:{{ nextDayFg }};cursor:pointer;font:700 11.5px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase">Next day</button>
+              <button onClick="{{ wayNextDay }}" aria-disabled="{{ noNextDay }}" aria-describedby="{{ nextDayWhy }}" aria-pressed="{{ onNextDay }}" style="flex:1;min-height:44px;padding:8px;border:1px solid #E4E4E8;background:{{ nextDayBg }};color:{{ nextDayFg }};cursor:{{ nextDayCursor }};font:700 11.5px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase">Next day</button>
             </div>
+            <div role="status" id="way-note"><sc-if value="{{ noNextDay }}" hint-placeholder-val="{{ false }}"><div style="font:500 12.5px/1.5 'Manrope',sans-serif;color:#8a5500;background:#FDF3E0;padding:9px 12px;margin-top:8px"><sc-if value="{{ waySwitched }}" hint-placeholder-val="{{ false }}"><b style="display:block;font-weight:800">We’ve switched you to standard delivery.</b></sc-if>Next day is for parts in stock only. {{ leadNote }}</div></sc-if></div>
           </div>
           <label style="display:block"><span style="display:block;font:700 10.5px 'Manrope',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#6b6b75;margin-bottom:6px">Name</span>
             <input value="{{ orderName }}" onChange="{{ onOrderName }}" placeholder="Your name" style="width:100%;height:46px;padding:0 12px;border:1px solid #E4E4E8;font:500 14px 'Manrope',sans-serif">
@@ -3332,6 +3334,16 @@ const byId = function(id){ return PRODUCTS.filter(function(p){ return p.id===id;
 // the most of one part an order can hold: what's on the shelf, or 99 for parts we order in
 const limitOf = function(p){ return p.qty>0 ? p.qty : 99; };
 const limitText = function(p){ return p.qty>0 ? 'We only have '+p.qty+' in stock. Call us if you need more.' : 'You can order up to 99 online. Call us if you need more.'; };
+// parts in a basket that we order in, and what that does to the delivery dates
+const toOrder = function(items){ return items.map(function(it){ return byId(it.id); }).filter(function(p){ return p.qty===0; }); };
+const leadOf = function(p){ return p.days+'–'+(p.days+1)+' days'; };
+function leadText(items,way){
+  const list = toOrder(items);
+  if(!list.length) return '';
+  const last = list.reduce(function(a,b){ return b.days>a.days ? b : a; });
+  return (list.length===1 ? 'One part is to order and takes '+leadOf(last)+' to reach us. ' : list.length+' parts are to order and take up to '+(last.days+1)+' days to reach us. ')
+    + (way==='pickup' ? 'You can collect once everything is in.' : 'Standard delivery takes 2–3 working days after that.');
+}
 // two parts belong together if at least one car takes both
 function sharesCar(a,b){
   return isUniversal(a) || isUniversal(b) || FITS[a.id].some(function(x){ return FITS[b.id].some(function(y){
@@ -3375,7 +3387,7 @@ const PMAX = 300; // top of the price slider; at the top it means "no upper limi
 class Component extends DCLogic {
   state = {
     screen:'home', tab:'car', items:[], cartKey:0,
-    ordered:false, orderNo:'', orderName:'', orderPhone:'', orderWay:'pickup', orderComment:'',
+    ordered:false, orderNo:'', orderLead:'', waySwitched:false, orderName:'', orderPhone:'', orderWay:'pickup', orderComment:'',
     brand:'', model:'', year:'', engine:'',
     car:null,
     vin:'', vinRes:null, vinModel:'', vinYear:'', vinEngine:'', partQ:'', partLoading:false,
@@ -3396,7 +3408,9 @@ class Component extends DCLogic {
       let found = false;
       items.forEach(function(it){ if(it.id===id){ it.n = Math.min(max,it.n+n); found = true; } });
       if(!found) items.push({id:id,n:Math.min(max,n)});
-      return {items:items, cartKey:s.cartKey+1};
+      // next day is for parts on the shelf: adding a to-order part moves the order to standard delivery
+      const move = s.orderWay==='nextday' && toOrder(items).length>0;
+      return {items:items, cartKey:s.cartKey+1, orderWay:move?'standard':s.orderWay, waySwitched:move||s.waySwitched};
     });
   }
   setQty(id,n){
@@ -3404,7 +3418,7 @@ class Component extends DCLogic {
     this.setState(function(s){
       const items = [];
       s.items.forEach(function(it){ if(it.id===id){ if(n>0) items.push({id:id,n:n}); } else items.push(it); });
-      return {items:items, cartKey:s.cartKey+1};
+      return {items:items, cartKey:s.cartKey+1, waySwitched:s.waySwitched && toOrder(items).length>0};
     });
   }
   cartCount(){ let t=0; this.state.items.forEach(function(it){ t+=it.n; }); return t; }
@@ -3607,6 +3621,8 @@ class Component extends DCLogic {
       : cq && s.car ? 'Nothing matching “'+cq+'” is listed for your '+this.carLabelOf(s.car)+'. Try another search, or call us with your VIN and we’ll look for it.'
       : 'Call us and we’ll find it by VIN, or bring the old part in.';
 
+    const lead = leadText(s.items,s.orderWay), noNextDay = !!lead;
+
     const catHeading = (s.cat==='all' ? 'All parts' : CATNAME[s.cat]) + (s.car ? (' for ' + this.carLabelOf(s.car)) : '');
 
     return {
@@ -3658,21 +3674,23 @@ class Component extends DCLogic {
       onOrderName:function(e){ self.setState({orderName:e.target.value}); },
       onOrderPhone:function(e){ self.setState({orderPhone:e.target.value}); },
       onOrderComment:function(e){ self.setState({orderComment:e.target.value}); },
-      wayPickup:function(){ self.setState({orderWay:'pickup'}); },
-      wayDelivery:function(){ self.setState({orderWay:'standard'}); },
-      wayNextDay:function(){ self.setState({orderWay:'nextday'}); },
+      wayPickup:function(){ self.setState({orderWay:'pickup',waySwitched:false}); },
+      wayDelivery:function(){ self.setState({orderWay:'standard',waySwitched:false}); },
+      wayNextDay:function(){ if(!noNextDay) self.setState({orderWay:'nextday'}); },
+      noNextDay:noNextDay, nextDayCursor:noNextDay?'not-allowed':'pointer', nextDayWhy:noNextDay?'way-note':undefined, leadNote:lead,
+      waySwitched:noNextDay && s.waySwitched,
       onPickup:s.orderWay==='pickup', onStandard:s.orderWay==='standard', onNextDay:s.orderWay==='nextday',
       pickupBg:s.orderWay==='pickup'?'#141414':'#fff', pickupFg:s.orderWay==='pickup'?'#fff':'#141414',
       deliveryBg:s.orderWay==='standard'?'#141414':'#fff', deliveryFg:s.orderWay==='standard'?'#fff':'#141414',
-      nextDayBg:s.orderWay==='nextday'?'#141414':'#fff', nextDayFg:s.orderWay==='nextday'?'#fff':'#141414',
+      nextDayBg:noNextDay?'#F4F4F6':s.orderWay==='nextday'?'#141414':'#fff', nextDayFg:noNextDay?'#6b6b75':s.orderWay==='nextday'?'#fff':'#141414',
       orderBlocked:!(s.items.length>0 && s.orderName.trim().length>1 && s.orderPhone.replace(/\D/g,'').length>=10),
       canOrder:s.items.length>0 && s.orderName.trim().length>1 && s.orderPhone.replace(/\D/g,'').length>=10,
       orderBg:(s.items.length>0 && s.orderName.trim().length>1 && s.orderPhone.replace(/\D/g,'').length>=10)?'#E01F26':'#c9c9d0',
       ordered:s.ordered,
-      orderNumber:s.orderNo,
+      orderNumber:s.orderNo, orderLead:s.orderLead, hasOrderLead:!!s.orderLead,
       submitOrder:function(){
         if(!(s.items.length>0 && s.orderName.trim().length>1 && s.orderPhone.replace(/\D/g,'').length>=10)) return;
-        self.setState({ordered:true,orderNo:'CP-'+(4820+s.items.length+self.cartCount()),items:[],cartKey:s.cartKey+1,orderName:'',orderPhone:'',orderComment:''});
+        self.setState({ordered:true,orderLead:lead,waySwitched:false,orderNo:'CP-'+(4820+s.items.length+self.cartCount()),items:[],cartKey:s.cartKey+1,orderName:'',orderPhone:'',orderComment:''});
         toTop();
       },
       newOrder:function(){ self.setState({ordered:false,screen:'home'}); toTop(); },
@@ -3805,6 +3823,9 @@ class Component extends DCLogic {
         fitRows:fitRows, specs:[{k:'Brand',v:p.brand},{k:'Part number',v:p.oem},{k:'Category',v:CATNAME[p.cat]},{k:'Warranty',v:p.warranty}].concat(p.specs.map(function(sp){return {k:sp[0],v:sp[1]};})), analogs:analogs, related:related, thumbs:thumbs,
         desc:p.desc, tip:TIPS[p.cat],
         hasAnalogs:analogs.length>0, hasRelated:related.length>0,
+        collectLine:p.qty>0 ? 'free, same day if in stock' : 'free, once the part reaches us in '+leadOf(p),
+        standardLine:'Standard UK delivery: £4.95, 2–3 working days'+(p.qty>0 ? '' : ' after the part reaches us in '+leadOf(p)),
+        nextDayLine:p.qty>0 ? 'Next working day: £8.95, order by 3pm' : 'Next working day: not available, as this part is to order',
         addTotalLabel:pd.full ? pd.addLabel : 'Add to basket · '+money(p.price*qty),
         openCat:function(){ self.openCat(p.cat); }
       }),
