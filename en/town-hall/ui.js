@@ -229,7 +229,7 @@ const priceFrom = ev => {
 };
 const eventRow = (db, ev, now, level = 'h3', link = true) => {
   const s = Hall.state(db, ev, now), d = ev.date && Hall.isDate(ev.date), H3 = new Safe(level);
-  return html`<li class="row"><p class="when"><span class="num">${d ? +ev.date.slice(8) : '?'}</span> <span>${d ? html`${Hall.DAYS[Hall.dow(ev.date)]}<br>${Hall.MONTHS[+ev.date.slice(5, 7) - 1]}` : 'Date to come'}</span></p>
+  return html`<li class="row"><p class="when"><span class="num">${d ? +ev.date.slice(8) : '?'}</span> <span>${d ? html`${Hall.DAYS[Hall.dow(ev.date)]} <br>${Hall.MONTHS[+ev.date.slice(5, 7) - 1]}` : 'Date to come'}</span></p>
     <div class="what"><${H3}>${link ? html`<a href="${url('event', { id: ev.id })}">${ev.title}</a>` : ev.title || 'Your title'}</${H3}><p>${ev.strap}</p>
     <p class="facts">${ev.start ? Hall.time(ev.start) : 'Time to come'}, ${Hall.ROOMS[ev.room]?.name}. ${priceFrom(ev)}${ev.access.length ? html`. ${ev.access.map(a => Hall.ACCESS[a]).join(', ')}` : ''}</p>${tag(s)}</div>
     <div class="thumb">${Art.crop(ev)}</div></li>`;

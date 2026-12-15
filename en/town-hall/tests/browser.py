@@ -36,6 +36,9 @@ AUDIT = r"""() => {
   if (document.querySelectorAll('main').length !== 1) out.push('main');
   const ids = [...document.querySelectorAll('[id]')].map(e => e.id), twice = ids.filter((x, i) => ids.indexOf(x) !== i); if (twice.length) out.push('ids twice ' + twice);
   for (const e of document.querySelectorAll('[aria-describedby],[aria-labelledby],[aria-controls]')) for (const a of ['aria-describedby', 'aria-labelledby', 'aria-controls']) for (const i of (e.getAttribute(a) || '').split(' ').filter(Boolean)) if (!document.getElementById(i)) out.push(a + ' points nowhere: ' + i);
+  const words = [...document.querySelectorAll('.logo span, .top nav a, .burger, .demo a, .demo button, .demo strong')].filter(vis).map(e => { const r = document.createRange(); r.selectNodeContents(e); return [e, r.getBoundingClientRect()]; });
+  for (const [a, p] of words) for (const [b, q] of words) if (a !== b && p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) out.push('overlap ' + tag(a) + ' and ' + tag(b));
+  for (const e of document.querySelectorAll('.when')) if (/[a-z][A-Z]/.test(e.innerText)) out.push('words run together ' + e.innerText);
   let last = 0; for (const h of document.querySelectorAll('h1,h2,h3,h4')) { if (!h.checkVisibility()) continue; const n = +h.tagName[1]; if (n > last + 1) out.push('heading jump at ' + tag(h)); last = n; }
   for (const e of document.querySelectorAll('input,select,textarea')) if (!(e.labels?.length || e.getAttribute('aria-label'))) out.push('no label ' + tag(e));
   for (const e of document.querySelectorAll('a,button')) if (e.checkVisibility() && !(e.textContent.trim() || e.getAttribute('aria-label'))) out.push('no name ' + tag(e));

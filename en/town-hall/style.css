@@ -322,7 +322,7 @@ footer { --focus: var(--gold); background: var(--ink); color: var(--plaster); }
   .data td a { padding: 6px 0; margin-right: 20px; } .data progress { grid-column: 2; max-width: 160px; } .data .state { justify-self: start; }
 }
 @media (max-width: 700px) {
-  .demo { gap: 0 18px; } .demo p { width: 100%; padding-bottom: 0; } .demo ul { margin-right: auto; }
+  .demo { gap: 0 18px; } .demo p { width: 100%; padding-bottom: 0; } .demo p span { display: none; } [data-page^=staff] .top nav { width: 100%; } .demo ul { margin-right: auto; }
   #filters { border-top: var(--rule); margin-bottom: 22px; }
   #fold summary { display: list-item; cursor: pointer; font-weight: 700; padding: 11px 0; min-height: 48px; } #fold[open] { padding-bottom: 8px; }
   .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); } .picks .tick { grid-column: 1 / -1; }
