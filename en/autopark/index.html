@@ -515,29 +515,6 @@ const overlaps=(a1,a2,b1,b2)=>a1<=b2&&b1<=a2;
 function eachDay(a,b,fn){for(let t=D(a).getTime(),e=D(b).getTime();t<=e;t+=MS)fn(iso(new Date(t)));}
 const plural=(n,f)=>f[Math.abs(n)===1?0:1], dayN=n=>n+' '+plural(n,['day','days']);
 
-const W1=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
-const WD=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
-function tri(n){ // 0-999
-  const h=Math.floor(n/100), r=n%100;
-  const t=r<20?W1[r]:WD[Math.floor(r/10)]+(r%10?'-'+W1[r%10]:'');
-  return (h?W1[h]+' hundred':'')+(h&&r?' and ':'')+t;
-}
-function intWords(n){
-  n=Math.floor(Math.abs(n));
-  if(n===0)return 'zero';
-  const out=[];let rest=n;
-  for(const [div,w] of [[1e9,'billion'],[1e6,'million'],[1e3,'thousand']]){const g=Math.floor(rest/div);rest-=g*div;if(g)out.push(tri(g)+' '+w);}
-  if(rest)out.push((out.length&&rest<100?'and ':'')+tri(rest));
-  return out.join(' ');
-}
-function moneyWords(v){
-  const neg=v<0; v=Math.abs(r2(v));
-  const pounds=Math.floor(v+1e-9), pence=Math.round(r2(v-pounds)*100);
-  const s=intWords(pounds)+' '+plural(pounds,['pound','pounds'])+(pence?' and '+pence+' '+plural(pence,['penny','pence']):'');
-  return neg?'Minus '+s:s[0].toUpperCase()+s.slice(1);
-}
-const WORDS_TESTS=[1,2,5,11,21,1000,1000000,1234.56,0,112,21341.05];
-
 /* UK VAT number: GB + 9 digits, the last two are mod-97 check digits (HMRC has two schemes, the newer adds 55) */
 const vatDigits=v=>String(v||'').toUpperCase().replace(/[\s.-]/g,'').replace(/^GB/,'');
 function vatValid(v){
@@ -2192,7 +2169,7 @@ function renderContract(){
      '<td class="n num" data-l="Hours">'+fmt(s.hours,1)+'</td><td class="n num" data-l="Charge ex VAT">'+money(shiftAmount(c,s))+'</td>'+
      '<td class="dim" data-l="How it was worked out">'+fmt(b.base,b.unit==='h'?1:0)+' '+b.unit+' × '+money(c.rate)+(b.ot?' + overtime '+fmt(b.ot,1)+' h × '+fmt(c.otMult,2):'')+(b.minApplied?' · minimum shift':'')+'</td>'+
      '<td class="n num dim" data-l="Meter">'+(s.meterEnd!=null?fmt(s.meterEnd,1):'—')+'</td></tr>'}).join('')+
-     '<tr><td colspan="3" style="text-align:right"><b>Total ex VAT</b></td><td class="n num"><b>'+money(net)+'</b></td><td colspan="2" class="dim">'+moneyWords(net)+'</td></tr>'+
+     '<tr><td colspan="3" style="text-align:right"><b>Total ex VAT</b></td><td class="n num"><b>'+money(net)+'</b></td><td colspan="2"></td></tr>'+
      '</tbody></table></div>':'<div class="card muted">No shifts logged, so nothing has been charged on this contract. There is nothing to invoice until hours are logged.</div>');
   $('#bk').onclick=()=>go('contracts'); $('#ed').onclick=()=>contractForm(c.id);
   $('#ash').onclick=()=>shiftForm(null,{contractId:c.id,date:clamp2(today(),c.from,c.to)});
@@ -2434,9 +2411,6 @@ function renderData(){
    '<div class="card"><h3>Demo data</h3><p class="muted" style="font-size:13px;margin-top:0">Created when the demo first opens: 12 machines, 18 customers, about 150 contracts over two years, shifts Monday to Saturday, services by engine hours, three repairs with downtime, and monthly wages, fuel, insurance and depreciation. It contains deliberate problems for the system to catch.</p>'+
      '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn'+(db.demo?'':' pri')+'" id="gen">'+(db.demo?'Recreate demo':'Load demo data')+'</button>'+
      (db.demo?'<button class="btn dgr" id="wipe">Delete demo data</button>':'')+'</div></div>'+
-   '<div class="card"><h3>Amounts in words</h3><table><tbody>'+
-     WORDS_TESTS.map(v=>'<tr><td class="num">'+fmt(v,v%1?2:0)+'</td><td>'+moneyWords(v)+'</td></tr>').join('')+
-     '</tbody></table><div class="hint">Used on printed timesheets.</div></div>'+
    '<div class="card"><h3>Danger zone</h3><p class="muted" style="font-size:13px;margin-top:0">This deletes every record from this browser for good. Export the JSON first.</p>'+
      '<button class="btn dgr" id="clr">Delete everything</button></div>'+
    '</div>';
@@ -2587,7 +2561,6 @@ function printAct(id){
      foot('VAT at 20%',fmt(vatOf(net),2))+foot('Total inc VAT',fmt(total,2))+'</tbody></table>'
     :'<p>No hours were logged for this period, so there is nothing to charge.</p>')+
    '<div class="meta"><b>Total charge: '+money(total,2)+' inc VAT</b></div>'+
-   '<div class="meta">In words: '+moneyWords(total)+'</div>'+
    /* depositPaid() is the balance still held, so the agreed, withheld and returned figures each come from their own source */
    (c.deposit>0?(function(){
      const agreed=r2(c.deposit||0), withheld=r2(c.depWithheld||0);
