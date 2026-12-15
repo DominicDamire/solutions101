@@ -787,7 +787,7 @@ function validateDump(o){
     if(!/^\d{4}-\d{2}-\d{2}$/.test(c.from||'')||!/^\d{4}-\d{2}-\d{2}$/.test(c.to||''))E.push('Contract no. '+(i+1)+': the dates are not valid.');
     else if(c.to<c.from)E.push('Contract no. '+(i+1)+': the end date is before the start date.');
   });
-  o.shifts.forEach((s,i)=>{if(!K.has(s.contractId))E.push('Shift no. '+(i+1)+': contract not found.');});
+  o.shifts.forEach((s,i)=>{if(!K.has(s.contractId))E.push('Shift no. '+(i+1)+': contract not found.');if(+s.hours>24)E.push('Shift no. '+(i+1)+': more than 24 hours in one day.');});
   o.maint.forEach((m,i)=>{if(!U.has(m.unitId))E.push('Repair no. '+(i+1)+': machine not found.');});
   return E.slice(0,12);
 }
@@ -899,16 +899,32 @@ function shiftAmount(c,s){
   return r2(a);
 }
 const cShifts=cid=>db.shifts.filter(s=>s.contractId===cid);
+/* Extra hours, in the same terms shiftAmount() bills by. Every screen and printed document takes its wording from here.
+   Extra hours at the normal rate on hourly hire are just more hours, and nothing can run past 24 hours in a day. */
+function otTerms(c){
+  const hour=c.rateMode==='hour', after=+c.otAfter||(hour?0:c.rateMode==='shift'?8:24), mult=+c.otMult||1;
+  return {after,mult,rate:r2(c.rate/(hour?1:after)*mult),on:after>0&&after<24&&(!hour||mult!==1)};
+}
+function otText(c){
+  const t=otTerms(c), hrs=t.after+' '+plural(t.after,['hour','hours']), cost=money(t.rate,2)+' an hour ex VAT';
+  if(c.rateMode==='hour') return t.on?'After '+hrs+' in a shift, overtime is charged at '+cost+' (the hourly rate × '+fmt(t.mult,2)+').':
+    'Every hour is charged at the hourly rate, with no overtime.';
+  const rate='the '+RATE[c.rateMode]+' rate';
+  return 'The '+RATE[c.rateMode]+' rate covers up to '+hrs+(!t.on?', so there is no charge for extra hours.':t.mult===1?
+    '. Extra hours after that are charged at the normal rate, '+cost+' ('+rate+' ÷ '+t.after+').':
+    '. Overtime after that is charged at '+cost+' ('+rate+' ÷ '+t.after+' × '+fmt(t.mult,2)+').');
+}
+const minHours=c=>c.rateMode==='hour'?+c.minShift||0:0;
 function shiftBreak(c,s){
-  const h=+s.hours||0;
+  const h=+s.hours||0, t=otTerms(c);
   if(c.rateMode==='hour'){
-    const billed=Math.max(h,+c.minShift||0), norm=+c.otAfter||0;
-    const ot=norm>0?Math.max(0,billed-norm):0;
+    const billed=Math.max(h,minHours(c)), ot=t.on?Math.max(0,billed-t.after):0;
     return {base:billed-ot,ot:ot,unit:'h',minApplied:billed>h};
   }
-  const norm=c.rateMode==='shift'?(+c.otAfter||8):(+c.otAfter||24);
-  return {base:1,ot:Math.max(0,h-norm),unit:c.rateMode==='shift'?'shift':'day',minApplied:false};
+  return {base:1,ot:Math.max(0,h-t.after),unit:c.rateMode==='shift'?'shift':'day',minApplied:false};
 }
+const otPart=(c,b)=>(otTerms(c).mult===1?'extra ':'overtime ')+fmt(b.ot,1)+' h × '+money(otTerms(c).rate);
+const worked=(c,b)=>fmt(b.base,b.unit==='h'?1:0)+' '+b.unit+' × '+money(c.rate)+(b.ot?' + '+otPart(c,b):'');
 function contractAccrued(c,upto){
   let sum=0;
   for(const s of cShifts(c.id)) if(!upto||s.date<=upto) sum+=shiftAmount(c,s);
@@ -1528,8 +1544,9 @@ function contractForm(id,pre){
    F('no','Contract number','<input value="'+esc(cur.no||'')+'" placeholder="HC-001/'+today().slice(2,4)+'">')+'</div>'+
    '<div class="row">'+F('rateMode','Charged by','<select>'+Object.keys(RATE).map(k=>'<option value="'+k+'"'+(k===mode?' selected':'')+'>per '+RATE[k]+'</option>').join('')+'</select>')+
    numField('rate','Rate ex VAT, £',cur.rate!=null?cur.rate:'')+numField('deposit','Deposit, £',cur.deposit||0)+'</div>'+
-   '<div class="row">'+numField('minShift','Minimum shift, hours',cur.minShift||0,'Shorter shifts are charged at this minimum')+
-   numField('otAfter','Overtime after, hours',cur.otAfter||8)+numField('otMult','Overtime multiplier',cur.otMult||1,'1 = no uplift')+'</div>'+
+   '<div class="row">'+numField('minShift','Minimum shift, hours',cur.minShift||0,'Hourly hire only: shorter shifts are charged at this minimum')+
+   numField('otAfter','Extra hours start after, hours',c?otTerms(c).after:cur.otAfter||8)+numField('otMult','Extra hours multiplier',cur.otMult||1,'1 = normal rate, 1.5 = time and a half')+'</div>'+
+   '<div id="otNote" class="note" style="margin-bottom:12px"></div>'+
    F('note','Terms and notes','<textarea rows="2">'+esc(cur.note||'')+'</textarea>');
   const m=modal({title:c?'Contract '+(c.no||''):'New booking',body,wide:true,
     footer:(c?'<button class="btn dgr" id="del">'+ico('trash',14)+' Delete</button>':'')+'<span style="flex:1"></span><button class="btn" data-close>Cancel</button><button class="btn pri" id="ok">Save</button>'});
@@ -1546,6 +1563,11 @@ function contractForm(id,pre){
   $('[data-f="rateMode"] select',m).onchange=autoRate;
   rateEl.oninput=()=>{rateEl.dataset.auto=''};
   if(!c&&(!rateEl.value.trim()||parseAmount(rateEl.value)===0)){rateEl.value='';autoRate();}
+  const otNote=()=>{
+    const n=k=>parseAmount(V(m,k))||0, t={rateMode:V(m,'rateMode'),rate:n('rate'),minShift:n('minShift'),otAfter:n('otAfter'),otMult:n('otMult')};
+    $('#otNote',m).innerHTML='<b>The contract will say:</b> '+(t.rate>0?otText(t)+(minHours(t)?' Minimum charge of '+fmt(minHours(t),1)+' hours per shift.':''):'enter the rate first');
+  };
+  m.addEventListener('input',otNote); m.addEventListener('change',otNote); otNote();
   $('#ok',m).onclick=()=>{
     clearErrs(m); $('#conf',m).innerHTML='';
     const uid_=V(m,'unitId'), cid=V(m,'clientId');
@@ -1605,7 +1627,7 @@ function shiftForm(id,pre){
       if(!c||!isFinite(h)){$('#calc',mm).textContent='';return;}
       const tmp={hours:h}; const b=shiftBreak(c,tmp);
       $('#calc',mm).innerHTML='Charge for this shift, ex VAT: <b class="num">'+money(shiftAmount(c,tmp))+'</b> · rate per '+RATE[c.rateMode]+' '+money(c.rate)+
-        (b.minApplied?' · minimum charge '+fmt(c.minShift)+' h':'')+(b.ot>0?' · overtime '+fmt(b.ot,1)+' h × '+fmt(c.otMult,2):'');
+        (b.minApplied?' · minimum charge '+fmt(c.minShift)+' h':'')+(b.ot>0?' · '+otPart(c,b):'');
     };
     $$('select,input',mm).forEach(e=>{e.oninput=upd;e.onchange=upd}); upd();}});
   if(s)$('#del',m).onclick=()=>tryDelete('shifts',s,'Shift '+dmy(s.date));
@@ -1702,7 +1724,7 @@ function closeForm(id){
     '<tr><td><b>Owed for the hire</b></td><td class="n num '+(debt>0.004?'danger':'ok')+'"><b>'+money(debt)+'</b></td></tr>'+
     '<tr><td>Deposit held</td><td class="n num">'+money(dep)+'</td></tr></tbody></table>'+
     numField('hold','Withhold from deposit, £',Math.min(dep,Math.max(0,debt)),'No more than the deposit held: '+money(dep))+
-    F('why','Reason for withholding','<textarea rows="2" placeholder="Damage, unpaid charges, extra hours…">'+esc(c.note||'')+'</textarea>')+
+    F('why','Reason for withholding','<textarea rows="2" placeholder="Damage, cleaning, unpaid charges…">'+esc(c.note||'')+'</textarea>')+
     '<div id="res" class="note"></div>';
   const m=modal({title:'Close contract '+(c.no||''),body,onOpen:mm=>{
     const upd=()=>{
@@ -2127,12 +2149,12 @@ function renderContracts(){
    '<div class="card" style="padding:6px 4px"><table class="resp"><thead><tr><th>No.</th><th>Machine</th><th>Customer</th><th>Period</th><th>Charged by</th><th class="n">Charged inc VAT</th><th class="n">Paid</th><th class="n">Owed</th><th class="n">Deposit</th><th>Status</th></tr></thead><tbody>'+
    list.map(c=>{const a=contractGross(c),p=contractPaid(c),ov=contractOverdue(c);
      return '<tr class="clk" data-k="'+c.id+'"><td data-l="No.">'+esc(c.no||'—')+'</td><td data-l="Machine">'+esc(uName(c.unitId))+'</td><td data-l="Customer">'+esc(cName(c.clientId))+'</td>'+
-     '<td data-l="Period" class="num">'+dmy(c.from)+' – '+dmy(c.to)+'</td><td data-l="Charged by" class="num">'+money(c.rate)+'/'+RATE[c.rateMode]+(c.otMult>1?' ·×'+fmt(c.otMult,2):'')+'</td>'+
+     '<td data-l="Period" class="num">'+dmy(c.from)+' – '+dmy(c.to)+'</td><td data-l="Charged by" class="num">'+money(c.rate)+'/'+RATE[c.rateMode]+(otTerms(c).on&&c.otMult>1?' ·×'+fmt(c.otMult,2):'')+'</td>'+
      '<td class="n num" data-l="Charged inc VAT">'+money(a)+'</td><td class="n num dim" data-l="Paid">'+money(p)+'</td>'+
      '<td class="n num '+(ov?'danger':(a-p>0.004?'warn':'dim'))+'" data-l="Owed">'+money(a-p)+'</td>'+
      '<td class="n num dim" data-l="Deposit">'+(c.deposit?money(depositPaid(c)):'—')+'</td><td data-l="Status">'+statusTag(c)+'</td></tr>'}).join('')+
    '</tbody></table></div>':
-   '<div class="empty">'+ico('doc',30)+'<h3>No contracts</h3><p>A contract is a booking for a period plus the payment terms: rate, minimum shift, overtime multiplier, deposit and days to pay. Create the first one and the calendar shows it straight away.</p><button class="btn pri" id="e1">'+ico('plus')+' Create a contract</button></div>');
+   '<div class="empty">'+ico('doc',30)+'<h3>No contracts</h3><p>A contract is a booking for a period plus the payment terms: rate, minimum shift, extra hours, deposit and days to pay. Create the first one and the calendar shows it straight away.</p><button class="btn pri" id="e1">'+ico('plus')+' Create a contract</button></div>');
   const a=$('#add'); if(a)a.onclick=()=>contractForm(null,{});
   const e1=$('#e1'); if(e1)e1.onclick=()=>contractForm(null,{});
   $$('#kf [data-f]').forEach(b=>b.onclick=()=>{kFilter=b.dataset.f;render()});
@@ -2142,7 +2164,7 @@ function renderContract(){
   const c=contract(route.id); if(!c)return go('contracts');
   const sh=cShifts(c.id).sort((a,b)=>a.date<b.date?1:-1);
   const net=contractAccrued(c), accr=incVat(net), paid=contractPaid(c), debt=r2(accr-paid), dep=depositPaid(c);
-  const ov=contractOverdue(c), due=contractDue(c), cl=client(c.clientId);
+  const ov=contractOverdue(c), due=contractDue(c), cl=client(c.clientId), t=otTerms(c), normal=t.mult===1;
   head('<button class="x" id="bk" style="vertical-align:-3px">'+ico('back',18)+'</button> Contract '+esc(c.no||''),uName(c.unitId)+' · '+cName(c.clientId),
     '<button class="btn" id="ed">Edit</button><button class="btn" id="ash">'+ico('plus',14)+' Shift</button><button class="btn" id="apay">'+ico('money',14)+' Payment</button>'+
     '<button class="btn" id="pdog">'+ico('print',14)+' Contract</button><button class="btn" id="pact">'+ico('print',14)+' Timesheet</button><button class="btn" id="pinv">'+ico('print',14)+' Invoice</button>'+
@@ -2157,9 +2179,10 @@ function renderContract(){
    (c.note?'<div class="note" style="margin-top:14px"><b>Terms and notes.</b> '+esc(c.note)+'</div>':'')+
    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));margin-top:16px"><div class="card"><h3>How hire is charged</h3><table><tbody>'+
      '<tr><td>Charged by</td><td class="n num">'+money(c.rate)+' per '+RATE[c.rateMode]+'</td></tr>'+
-     '<tr><td>Minimum shift</td><td class="n num">'+(c.minShift?fmt(c.minShift,1)+' h':'none')+'</td></tr>'+
-     '<tr><td>Overtime after</td><td class="n num">'+fmt(c.otAfter,1)+' h</td></tr>'+
-     '<tr><td>Overtime multiplier</td><td class="n num">'+fmt(c.otMult,2)+'</td></tr>'+
+     (c.rateMode==='hour'?'<tr><td>Minimum shift</td><td class="n num">'+(c.minShift?fmt(c.minShift,1)+' h':'none')+'</td></tr>':'')+
+     (t.on?'<tr><td>'+(normal?'Extra hours after':'Overtime after')+'</td><td class="n num">'+fmt(t.after,1)+' h</td></tr>'+
+       '<tr><td>'+(normal?'Extra hours rate':'Overtime rate')+'</td><td class="n num" style="white-space:normal">'+money(t.rate)+' per hour ('+(normal?'normal rate':'× '+fmt(t.mult,2))+')</td></tr>':
+       '<tr><td>Extra hours</td><td class="n" style="white-space:normal">'+(c.rateMode==='hour'?'charged at the hourly rate':'none, the rate covers '+t.after+' hours')+'</td></tr>')+
      '<tr><td>Deposit agreed</td><td class="n num">'+money(c.deposit)+'</td></tr>'+
      '<tr><td>Customer payment terms</td><td class="n num">'+dayN((cl?cl.defer:0))+'</td></tr></tbody></table></div>'+
     '<div class="card"><h3>Payments</h3>'+paymentsTable(db.payments.filter(p=>p.contractId===c.id))+'</div></div>'+
@@ -2167,7 +2190,7 @@ function renderContract(){
    (sh.length?'<div class="card" style="padding:6px 4px"><table class="resp"><thead><tr><th>Date</th><th>Operator</th><th class="n">Hours</th><th class="n">Charge ex VAT</th><th>How it was worked out</th><th class="n">Meter</th></tr></thead><tbody>'+
      sh.map(s=>{const b=shiftBreak(c,s);return '<tr class="clk" data-s="'+s.id+'"><td class="num" data-l="Date">'+dmy(s.date)+'</td><td data-l="Operator">'+esc(s.operator||'—')+'</td>'+
      '<td class="n num" data-l="Hours">'+fmt(s.hours,1)+'</td><td class="n num" data-l="Charge ex VAT">'+money(shiftAmount(c,s))+'</td>'+
-     '<td class="dim" data-l="How it was worked out">'+fmt(b.base,b.unit==='h'?1:0)+' '+b.unit+' × '+money(c.rate)+(b.ot?' + overtime '+fmt(b.ot,1)+' h × '+fmt(c.otMult,2):'')+(b.minApplied?' · minimum shift':'')+'</td>'+
+     '<td class="dim" data-l="How it was worked out">'+worked(c,b)+(b.minApplied?' · minimum shift':'')+'</td>'+
      '<td class="n num dim" data-l="Meter">'+(s.meterEnd!=null?fmt(s.meterEnd,1):'—')+'</td></tr>'}).join('')+
      '<tr><td colspan="3" style="text-align:right"><b>Total ex VAT</b></td><td class="n num"><b>'+money(net)+'</b></td><td colspan="2"></td></tr>'+
      '</tbody></table></div>':'<div class="card muted">No shifts logged, so nothing has been charged on this contract. There is nothing to invoice until hours are logged.</div>');
@@ -2198,7 +2221,7 @@ function renderShifts(){
      '<div style="flex:1">'+F('qo','Operator','<input>')+'</div>'+
      '<div style="flex:0 0 auto;margin-bottom:12px"><button class="btn pri" id="qs">Save</button></div></div>'+
      '<div id="qcalc" class="note"></div></div>'
-    :'<div class="empty">'+ico('clock',30)+'<h3>No active contracts</h3><p>Hours are logged against a contract: they are multiplied by the rate, allowing for the minimum shift and overtime. Create a booking in the calendar and it appears here.</p><button class="btn pri" id="e1">Go to the calendar</button></div>')+
+    :'<div class="empty">'+ico('clock',30)+'<h3>No active contracts</h3><p>Hours are logged against a contract: they are multiplied by the rate, allowing for the minimum shift and extra hours. Create a booking in the calendar and it appears here.</p><button class="btn pri" id="e1">Go to the calendar</button></div>')+
    (recent.length?'<div class="hd"><h2>Recent shifts</h2><span class="dim">all shifts: '+fmt(db.shifts.length)+'</span></div>'+
     '<div class="card" style="padding:6px 4px"><table class="resp"><thead><tr><th>Date</th><th>Machine</th><th>Customer</th><th>Operator</th><th class="n">Hours</th><th class="n">Charge ex VAT</th></tr></thead><tbody>'+
     recent.map(s=>{const c=contract(s.contractId);if(!c)return '';
@@ -2216,7 +2239,7 @@ function renderShifts(){
     const bad=d&&(d<c.from||d>c.to);
     $('#qcalc').className='note'+(bad?' dgr':'');
     $('#qcalc').innerHTML=bad?'The date is outside the contract period ('+dmy(c.from)+' – '+dmy(c.to)+')':
-      (isFinite(h)?'Charge ex VAT: <b class="num">'+money(shiftAmount(c,{hours:h}))+'</b> · '+money(c.rate)+' per '+RATE[c.rateMode]+(c.minShift?' · minimum '+fmt(c.minShift,1)+' h':'')+(c.otMult>1?' · overtime after '+fmt(c.otAfter,1)+' h ×'+fmt(c.otMult,2):''):'Enter the hours');
+      (isFinite(h)?'Charge ex VAT: <b class="num">'+money(shiftAmount(c,{hours:h}))+'</b> · '+money(c.rate)+' per '+RATE[c.rateMode]+(minHours(c)?' · minimum '+fmt(c.minShift,1)+' h':'')+'. '+otText(c):'Enter the hours');
   };
   ['qc','qd','qh'].forEach(n=>{const el=$('[data-f="'+n+'"] select,[data-f="'+n+'"] input');el.oninput=upd;el.onchange=upd;});
   const saveQuick=()=>{
@@ -2500,7 +2523,6 @@ function doPrint(html){
   setTimeout(()=>{$('#print').innerHTML=''},1200);
 }
 
-/* The terms a contract prints are the terms shiftAmount() bills by: same rate, minimum shift and overtime multiplier. */
 const demoNote='<div class="meta" style="margin-top:14px;opacity:.7">Demonstration document. The companies, addresses, VAT numbers and bank details are made up.</div>';
 const R=v=>'<td style="text-align:right">'+v+'</td>';
 function printContract(id){
@@ -2508,9 +2530,8 @@ function printContract(id){
   const u=unit(c.unitId), cl=client(c.clientId), o=db.ui.org||{};
   const days=dayCount(c.from,c.to);
   const terms=[];
-  if(c.rateMode==='hour'&&c.minShift) terms.push('minimum charge of '+fmt(c.minShift,1)+' hours per shift');
-  if((c.otMult||1)>1) terms.push('overtime beyond '+fmt(c.otAfter||(c.rateMode==='day'?24:8),1)+' hours charged at '+fmt(c.otMult,2)+' times the standard rate');
-  if(c.deposit>0) terms.push('refundable deposit of '+money(c.deposit,2)+' (no VAT)');
+  if(minHours(c)) terms.push('minimum charge of '+fmt(c.minShift,1)+' hours per shift');
+  if(c.deposit>0) terms.push('refundable deposit of '+money(c.deposit,2)+' (no VAT), less any damage or unpaid charges');
   terms.push(cl&&cl.defer?'payment due within '+cl.defer+' days of the end of the hire':'payment due at the end of the hire');
   doPrint('<div class="doc"><h1>Plant hire contract no. '+esc(c.no||c.id)+'</h1>'+
    '<div class="meta" style="text-align:right">'+dlong(c.from)+'</div><hr>'+
@@ -2524,7 +2545,7 @@ function printContract(id){
    '<div class="meta">From '+dlong(c.from)+' to '+dlong(c.to)+' inclusive ('+days+' '+plural(days,['day','days'])+').</div>'+
    '<h2>3. Charges and payment</h2>'+
    '<div class="meta">The hire rate is <b>'+money(c.rate,2)+'</b> per '+RATE[c.rateMode]+', excluding VAT. VAT is added at 20%. '+
-     'Also agreed: '+terms.join('; ')+'. Hours worked are confirmed by signed timesheets.</div>'+
+     otText(c)+' Also agreed: '+terms.join('; ')+'. Hours worked are confirmed by signed timesheets.</div>'+
    '<h2>4. Responsibilities</h2>'+
    '<div class="meta">The Owner supplies the Plant in good working order. The Hirer uses the Plant only for its intended '+
      'purpose, makes sure that it is operated by a trained and competent person, and returns it in good working order, '+
@@ -2550,12 +2571,11 @@ function printAct(id){
    '<div class="meta"><b>Hire period:</b> '+dlong(c.from)+' to '+dlong(c.to)+'</div>'+
    '<div class="meta"><b>Machine:</b> '+esc(u?u.name+' (fleet no. '+u.inv+', '+u.type.toLowerCase()+')':'—')+'</div>'+
    '<div class="meta"><b>Rate:</b> '+money(c.rate)+' per '+RATE[c.rateMode]+' ex VAT'+
-     (c.minShift?', minimum shift '+fmt(c.minShift,1)+' h':'')+
-     (c.otMult>1?', overtime beyond '+fmt(c.otAfter,1)+' h at × '+fmt(c.otMult,2):'')+'</div>'+
+     (minHours(c)?', minimum charge of '+fmt(c.minShift,1)+' hours per shift':'')+'. '+otText(c)+'</div>'+
    (sh.length?'<table><thead><tr><th>No.</th><th>Date</th><th>Operator</th><th>Hours</th><th>How it was worked out</th><th>Charge ex VAT, £</th></tr></thead><tbody>'+
      sh.map((s,i)=>{const b=shiftBreak(c,s);
        return '<tr><td>'+(i+1)+'</td><td>'+dmy(s.date)+'</td><td>'+esc(s.operator||'—')+'</td><td>'+fmt(s.hours,1)+'</td>'+
-       '<td>'+fmt(b.base,b.unit==='h'?1:0)+' '+b.unit+' × '+money(c.rate)+(b.ot?' + overtime '+fmt(b.ot,1)+' h × '+fmt(c.otMult,2):'')+(b.minApplied?' (minimum shift)':'')+'</td>'+
+       '<td>'+worked(c,b)+(b.minApplied?' (minimum shift)':'')+'</td>'+
        R(fmt(shiftAmount(c,s),2))+'</tr>'}).join('')+
      '<tr><td colspan="3"><b>Total</b></td><td><b>'+fmt(hours,1)+'</b></td><td></td><td style="text-align:right"><b>'+fmt(net,2)+'</b></td></tr>'+
      foot('VAT at 20%',fmt(vatOf(net),2))+foot('Total inc VAT',fmt(total,2))+'</tbody></table>'
@@ -2579,14 +2599,11 @@ function printInvoice(id){
   const u=unit(c.unitId), cl=client(c.clientId);
   const net=contractAccrued(c), gross=incVat(net), paid=contractPaid(c), debt=r2(gross-paid);
   const sh=cShifts(c.id);
-  /* Overtime is its own line, counted in hours at its own hourly rate, so every row multiplies out and the rows add up
-     to the total. The overtime amount is the remainder, which keeps penny rounding out of the sum. */
-  const norm=c.rateMode==='hour'?(+c.otAfter||1e9):(+c.otAfter||(c.rateMode==='day'?24:8));
-  const billed=s=>c.rateMode==='hour'?Math.max(+s.hours||0,+c.minShift||0):(+s.hours||0);
-  const otQty=r2(sh.reduce((a,s)=>a+Math.max(0,billed(s)-norm),0));
-  const baseQty=c.rateMode==='hour'?r2(sh.reduce((a,s)=>a+Math.min(billed(s),norm),0)):sh.length;
-  const baseSum=r2(baseQty*c.rate), otSum=r2(net-baseSum);
-  const otRate=r2(c.rate/(c.rateMode==='hour'?1:norm)*(+c.otMult||1));
+  /* Extra hours are their own line, with the hours and rate the contract states. Their amount is the remainder, which
+     keeps penny rounding out of the sum, so the rows always add up to the total. */
+  const t=otTerms(c), sumOf=k=>r2(sh.reduce((a,s)=>a+shiftBreak(c,s)[k],0));
+  const baseQty=sumOf('base'), otQty=sumOf('ot');
+  const baseSum=otQty>0?r2(baseQty*c.rate):net, otSum=r2(net-baseSum);
   const o=db.ui.org||{};
   const sum=(l,v,b)=>'<tr><td colspan="5">'+(b?'<b>'+l+'</b>':l)+'</td><td style="text-align:right">'+(b?'<b>'+v+'</b>':v)+'</td></tr>';
   doPrint('<div class="doc"><h1>VAT invoice no. '+esc(c.no||c.id)+'</h1>'+
@@ -2597,8 +2614,8 @@ function printInvoice(id){
    '<table><thead><tr><th>No.</th><th>Description</th><th>Quantity</th><th>Unit</th><th>Unit price ex VAT, £</th><th>Amount ex VAT, £</th></tr></thead><tbody>'+
    '<tr><td>1</td><td>Hire of '+esc(u?u.name+' (fleet no. '+u.inv+')':'—')+', '+dmy(c.from)+' to '+dmy(c.to)+'</td>'+
    R(fmt(baseQty,c.rateMode==='hour'?1:0))+'<td>'+RATE[c.rateMode]+'</td>'+R(fmt(c.rate,2))+R(fmt(baseSum,2))+'</tr>'+
-   (otQty>0.001?'<tr><td>2</td><td>Overtime (× '+fmt(c.otMult||1,2)+')</td>'+
-     R(fmt(otQty,1))+'<td>hour</td>'+R(fmt(otRate,2))+R(fmt(otSum,2))+'</tr>':'')+
+   (otQty>0?'<tr><td>2</td><td>'+(t.mult===1?'Extra hours at the normal rate':'Overtime (× '+fmt(t.mult,2)+')')+', after '+t.after+' '+plural(t.after,['hour','hours'])+' in a '+(c.rateMode==='day'?'day':'shift')+'</td>'+
+     R(fmt(otQty,1))+'<td>hour</td>'+R(fmt(t.rate,2))+R(fmt(otSum,2))+'</tr>':'')+
    sum('Total ex VAT',fmt(net,2))+sum('VAT at 20%',fmt(vatOf(net),2))+sum('Total inc VAT',fmt(gross,2),1)+
    (paid>0?sum('Already paid','−'+fmt(paid,2))+sum('Amount due',fmt(debt,2),1):'')+
    '</tbody></table>'+
