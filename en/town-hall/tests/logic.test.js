@@ -282,6 +282,7 @@ test('D4 seeded data is sound on any day of the year', () => {
     }
     assert.equal(new Set(db.bookings.map(b => b.ref)).size, db.bookings.length);
     assert.ok(db.ledger.every(l => l.at <= now));
+    for (const b of db.bookings) assert.ok(b.lines.some(l => ['full', 'conc', 'free'].includes(l.id)), `${b.ref} has an adult`);
     assert.ok(coming.some(e => H.left(db, e) === 0) && db.waiting.length >= 2);
     assert.equal(H.sweep(structuredClone(db), now), false, 'nothing is waiting to happen');
   }

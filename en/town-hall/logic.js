@@ -328,11 +328,10 @@ const Hall = (() => {
         let want = Math.min(room, pick([1, 2, 2, 2, 3, 4]));
         go += want;
         if (want > 1 && e.companion && !e.free && rnd() < 0.08) { lines.push({ id: 'companion', ...PRICES.companion, pence: 0, qty: 1 }); want--; }
-        const types = prices(e).filter(p => p.id !== 'companion'), main = types[rnd() < 0.62 ? 0 : Math.floor(rnd() * types.length)];
-        const kids = types.find(p => p.id === 'under16'), k = kids && e.kind === 'family' && want > 1 ? Math.ceil(want / 2) : 0;
+        const types = prices(e).filter(p => p.id === 'full' || p.id === 'conc' || p.id === 'free'), main = types[rnd() < 0.62 ? 0 : Math.floor(rnd() * types.length)];
+        const kids = prices(e).find(p => p.id === 'under16'), k = kids && want > 1 && (e.kind === 'family' || rnd() < 0.15) ? Math.floor(want / 2) : 0; // always with an adult
         if (k) lines.push({ id: 'under16', label: kids.label, pence: kids.pence, qty: k });
-        if (main.id === 'under16' && k) lines[lines.length - 1].qty += want - k;
-        else lines.unshift({ id: main.id, label: main.label, pence: main.pence, qty: want - k });
+        lines.unshift({ id: main.id, label: main.label, pence: main.pence, qty: want - k });
         const at = Math.min(now - 36e5, utc(e.date)) - Math.floor(rnd() * 18 * 864e5);
         const b = { ref: newRef(db, 'TH', rnd), eventId: e.id, ...person(), phone: '', needs: rnd() < 0.07 ? pick(NEEDS) : '', lines, total: total(lines), status: 'confirmed', at, key: '', arrived: e.date < today && rnd() < 0.93 };
         db.bookings.push(b);
