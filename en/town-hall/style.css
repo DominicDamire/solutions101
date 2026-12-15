@@ -13,7 +13,7 @@
 html { scroll-padding-top: 20px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--plaster); color: var(--ink); font: 400 1.125rem/1.5 Bricolage, 'Gill Sans', 'Trebuchet MS', sans-serif; overflow-wrap: break-word; min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; display: block; }
-main:focus { outline: 0; }
+main:focus, h1:focus { outline: 0; } /* moved to for screen readers, not controls */
 h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 fieldset { border: 0; min-width: 0; }

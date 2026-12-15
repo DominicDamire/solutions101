@@ -76,3 +76,11 @@ Tests carry the same letters as the criteria: `tests/logic.test.js` for the rule
 - F1. Anything a person types is shown as plain text everywhere, on both sides.
 - F2. Pages ask for nothing from any other site.
 - F3. All data stays in this browser.
+
+## Where the look comes from
+
+- **THE1, Amsterdam** (read through Refero) leads: poster-sized lettering at regular weight, flat blocks of colour, square corners, one bright practical band. Its colours, typeface, pictures and layouts are not used.
+- **Battersea Arts Centre**: a plain what's on list with kind and date filters, and a note when places are limited.
+- **Barbican**: short date choices such as the next 7 days, and "Free" said up front.
+- **Encaustic tile floors**: the shapes. The logo, posters, hall drawing and footer are all built from squares and quarter circles.
+- **Typeface**: Bricolage Grotesque, under the Open Font License in `fonts/OFL.txt`.
