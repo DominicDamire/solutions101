@@ -25,3 +25,17 @@ test('no machine is hired to two customers on the same day', () => {
     runs.forEach((x, i) => assert.ok(!i || runs[i - 1].to < x.from, u.name + ' ' + x.from));
   }
 });
+test('most machines have something booked from today on', () => {
+  const ahead = new Set(d.contracts.filter(x => x.to >= today).map(x => x.unitId));
+  assert.ok(ahead.size >= d.units.length - 2, ahead.size + ' of ' + d.units.length);
+  assert.equal(new Set(d.contracts.map(x => x.no)).size, d.contracts.length, 'contract numbers');
+});
+test('older saved data only gains hires, and loses nothing', () => {
+  const old = JSON.parse(JSON.stringify(d)); old.contracts = old.contracts.filter(x => !x.id.startsWith('ka'));
+  const mine = { ...old.contracts[0], id: 'k_mine', no: 'HC-151/26', from: today, to: today, unitId: 'u2', status: 'active' }; old.contracts.push(mine);
+  const was = JSON.stringify(old.contracts), n = old.contracts.length;
+  c.old = old; vm.runInContext('bookAhead(old)', c);
+  assert.ok(old.contracts.length >= n + 10);
+  assert.equal(JSON.stringify(old.contracts.slice(0, n)), was);
+  assert.equal(new Set(old.contracts.map(x => x.no)).size, old.contracts.length);
+});
