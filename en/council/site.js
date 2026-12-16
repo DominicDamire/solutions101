@@ -76,13 +76,13 @@ const makeMap = (el, { onmove, label = true } = {}) => {
   let pin = null, view = { x: 640, y: 560 }, others = [], zoom = 1;
   const draw = () => {
     inner.style.setProperty('--zoom', zoom);
-    const halfX = el.clientWidth / inner.offsetWidth * 600, halfY = el.clientHeight / inner.offsetHeight * 500;
-    // Look at the pin, but never past the edge of the drawing. A little above it, to leave room for the nameplate.
-    const at = { x: limit((pin || view).x, halfX, 1200 - halfX), y: limit((pin || view).y - halfY * (label ? .12 : 0), Math.min(halfY, 500), Math.max(1000 - halfY, 500)) };
+    const halfX = Math.min(el.clientWidth / inner.offsetWidth * 600, 600), halfY = Math.min(el.clientHeight / inner.offsetHeight * 500, 500);
+    // Look at the pin, but never past the edge of the drawing.
+    const at = { x: limit((pin || view).x, halfX, 1200 - halfX), y: limit((pin || view).y, halfY, 1000 - halfY) };
     view = pin ? { ...pin } : view;
     inner.style.transform = `translate(${(-at.x / 12).toFixed(3)}%, ${(-at.y / 10).toFixed(3)}%)`;
     put($('.pins', el), html`${others.map((r, i) => html`<span class="pin" style="${spotAt(r)}">${PIN('#fff', '#14211c')}<b>${'ABCD'[i]}</b></span>`)}${
-      pin ? html`<span class="pin you" style="${spotAt(pin)}">${PIN('#0a4f3d', '#fff')}</span>${label ? html`<span class="plate spot" style="${spotAt(pin)}">${C.nearest(pin.x, pin.y).street.name}</span>` : ''}` : ''}`);
+      pin ? html`<span class="pin you" style="${spotAt(pin)}">${PIN('#0a4f3d', '#fff')}</span>${label ? html`<span class="plate spot ${pin.y / 1000 * inner.offsetHeight < parseFloat(getComputedStyle(document.documentElement).fontSize) * 9 ? 'under' : ''}" style="${spotAt(pin)}">${C.nearest(pin.x, pin.y).street.name}</span>` : ''}` : ''}`);
   };
   const go = (p, done = true) => { pin = { x: limit(p.x, 0, 1200), y: limit(p.y, 0, 1000) }; draw(); if (onmove) onmove(pin, done); };
   if (onmove) {

@@ -53,7 +53,7 @@ textarea.input { min-height: 8.25rem; resize: vertical; }
 .notice { background: var(--green); color: var(--white); padding-block: .8125rem; } .notice a { color: inherit; } .notice strong { font-weight: 700; }
 
 /* Home: the street */
-.hero { position: relative; height: clamp(32.5rem, 45vw, 47.5rem); }
+.hero { position: relative; height: clamp(32.5rem, min(45vw, 100svh - 15.5rem), 47.5rem); }
 .hero > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 .hero .say { position: relative; padding-top: clamp(2.25rem, 4vw, 3.75rem); }
 .hero h1 { max-width: 9.2em; }
@@ -83,7 +83,7 @@ textarea.input { min-height: 8.25rem; resize: vertical; }
 .bins img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
 .bins > div { padding: 3.75rem var(--side) 4rem 4rem; } .bins a { color: inherit; }
 .dates { width: 100%; border-collapse: collapse; margin: 1.375rem 0 1.125rem; }
-.dates th, .dates td { text-align: left; font-weight: 400; padding: .5625rem 0; border-top: 1px solid rgb(255 255 255 / .38); } .dates thead th { border: 0; font-weight: 600; } .dates td { font-weight: 700; }
+.dates th, .dates td { text-align: left; font-weight: 400; padding: .5625rem 0; border-top: 1px solid rgb(255 255 255 / .38); } .dates :is(th, td):first-child { padding-right: 1rem; } .dates thead th { border: 0; font-weight: 600; } .dates td { font-weight: 700; }
 .dates .mine > * { border-top: 2px solid var(--white); } .dates .mine + tr > * { border-top: 2px solid var(--white); }
 .dates small { display: block; font-size: 1.125rem; } .dates .mine th { font-weight: 700; } .dates .mine small { font-weight: 400; }
 
@@ -134,7 +134,7 @@ footer { background: var(--deep); color: var(--white); padding-block: 3.75rem 4r
 .pin { position: absolute; transform: translate(-50%, -100%); filter: drop-shadow(0 2px 3px rgb(0 0 0 / .35)); display: block; width: 2.375rem; height: 3rem; } .pin svg { width: 100%; height: 100%; display: block; } .pin b { position: absolute; inset: 5px 0 auto; text-align: center; font-size: 1.125rem; line-height: 1.5; }
 .pin.you { width: 3.375rem; height: 4.25rem; z-index: 2; } .spot { position: absolute; transform: translate(-50%, calc(-100% - 5.25rem)); z-index: 2; white-space: nowrap; padding: .625rem .875rem .5rem; font-size: 1.5rem; }
 .zoom { position: absolute; right: 1.5rem; top: 1.5rem; display: grid; } .zoom button { width: 3rem; height: 3rem; border: 2px solid var(--ink); background: var(--white); color: var(--ink); font: 600 1.6rem/1 Schibsted, Arial, sans-serif; cursor: pointer; } .zoom button + button { border-top: 0; }
-.near { padding: 2.125rem var(--side) 0 0; } .near h2 { font-size: 1.75rem; letter-spacing: -.025em; } .near > p { margin: 6px 0 1rem; }
+.near { padding: 2.125rem var(--side) 0 0; } .near h2 { font-size: 1.75rem; letter-spacing: -.025em; } #near > p { margin: 6px 0 1rem; }
 .near li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 12.5rem); gap: 2px .875rem; border-top: 1px solid var(--rule); padding: .875rem 0; } .near li > b { font-size: 1.375rem; line-height: 1.2; color: var(--green); } .near strong { display: block; } .near .state { font-weight: 700; }
 .intro .danger { border-left: .5rem solid var(--green); padding: 2px 0 2px 1.25rem; font-size: 1.1875rem; align-self: start; margin-right: var(--side); }
 
@@ -169,7 +169,7 @@ footer { background: var(--deep); color: var(--white); padding-block: 3.75rem 4r
 /* Lists of links keep the approved spacing. The part that can be pressed is taller than the words. */
 :is(.index, .foot, .head, .meet, .who, .crumb, .listing, .views, .links, .results, .near, .answers, .news h3, .problem, .found, .collections) a:not(.button), .textlink { position: relative; }
 :is(.index, .foot, .head, .meet, .who, .crumb, .listing, .views, .links, .results, .near, .answers, .news h3, .problem, .found, .collections) a:not(.button)::after, .textlink::after { content: ''; position: absolute; inset: -.65rem -.25rem; }
-.links a, .links .textlink, .near strong a, .problem a { display: inline-block; }
+.links a, .links .textlink, .near strong a, .problem a, .collections p a { display: inline-block; }
 
 /* A long street name gets a smaller sign, not a longer one */
 .street h2 { container-type: inline-size; } .street .plate { font-size: min(clamp(2.6rem, 5vw, 4.5rem), calc((100cqi - 3.9rem) / (var(--len, 4) * .69))); }
@@ -183,6 +183,7 @@ footer { background: var(--deep); color: var(--white); padding-block: 3.75rem 4r
 
 /* The map. --zoom grows the drawing, the pins stay the same size */
 .map { user-select: none; -webkit-user-select: none; height: min(41.25rem, 80svh); } .map[role=application] { touch-action: none; cursor: grab; } .map.dragging { cursor: grabbing; } .map:focus-visible { z-index: 3; }
+.spot.under { transform: translate(-50%, .75rem); }
 .map-in { --zoom: 1; width: calc(97.5rem * var(--zoom)); } .map-in img { pointer-events: none; } .pins { position: absolute; inset: 0; pointer-events: none; }
 .zoom button:hover { background: var(--pale); }
 @media (prefers-reduced-motion: no-preference) { .map:not(.mini, .dragging) .map-in { transition: transform .22s cubic-bezier(.2, .8, .2, 1); } }

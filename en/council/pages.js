@@ -116,10 +116,11 @@ const PAGE = {
     // What is typed counts once it names a street. Until then the old pin must not be sent by mistake.
     const placed = () => !!map.pin && where.value === said0;
     const locate = () => {
-      if (!where.value.trim() || where.value === said0) return;
+      if (!where.value.trim() || placed()) return;
       const s = C.findStreet(where.value);
       if (s) map.go(s); else said.textContent = `We can’t find “${where.value.trim().slice(0, 40)}”. Check the spelling, or use the map.`;
     };
+    where.addEventListener('input', () => { said.textContent = ''; if (map.pin && !placed()) map.show(null); });
     where.addEventListener('change', locate);
     where.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); locate(); } });
     $('#here').addEventListener('click', () => {
@@ -203,7 +204,7 @@ const PAGE = {
         ${fresh ? html`<div><dt>The problem</dt><dd><strong>${C.title(r)}</strong></dd></div>` : ''}
         <div><dt>Where</dt><dd><strong>${r.place}</strong></dd></div>
         <div><dt>Reference</dt><dd><strong>${r.ref}</strong></dd></div>
-        ${r.more ? html`<div><dt>Told to us</dt><dd class="typed">${r.more}</dd></div>` : ''}
+        ${r.more ? html`<div><dt>Details</dt><dd class="typed">${r.more}</dd></div>` : ''}
         ${r.photos.length ? html`<div><dt>${r.photos.length > 1 ? 'Photos' : 'Photo'}</dt><dd class="shots">${r.photos.map((p, i) => html`<img src="${p}" alt="Photo ${i + 1} of the problem">`)}</dd></div>` : ''}
         <div><dt>So far</dt><dd><ul class="log">${r.log.map(l => html`<li>${nb(C.short(Hall.uk(l.at).date))}: ${l.state === 'reported' ? 'reported' : l.state === 'booked' ? html`booked for ${full(l.on)}` : 'fixed'}</li>`)}</ul></dd></div>`);
     };
@@ -249,7 +250,7 @@ const PAGE = {
       if (!x) return location.replace('staff.html');
       put($('.answers'), html`<div class="now"><dt>Now</dt><dd><strong>${nb(C.stateText(x, now))}</strong></dd></div>
         <div><dt>Reported</dt><dd><strong>${full(Hall.uk(x.at).date)}</strong>at ${Hall.time(Hall.uk(x.at).time)}</dd></div><div><dt>Reference</dt><dd><strong>${x.ref}</strong><a href="${problemUrl(x)}">See what residents see</a></dd></div>
-        <div><dt>Told to us</dt><dd class="typed">${x.more || 'Nothing more'}</dd></div>
+        <div><dt>Details</dt><dd class="typed">${x.more || 'Nothing more'}</dd></div>
         <div><dt>Photos</dt><dd class="shots">${x.photos.length ? x.photos.map((p, i) => html`<img src="${p}" alt="Photo ${i + 1} of the problem">`) : 'None'}</dd></div>
         <div><dt>Email</dt><dd>${x.email ? html`<span class="typed">${x.email}</span><br>Wants to know when it’s fixed. The demo sends nothing.` : 'Not given'}</dd></div>
         <div><dt>So far</dt><dd><ul class="log">${x.log.map(l => html`<li>${nb(C.short(Hall.uk(l.at).date))}: ${l.state === 'booked' ? html`booked for ${full(l.on)}` : C.STATES[l.state].toLowerCase()}</li>`)}</ul></dd></div>`);

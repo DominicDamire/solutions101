@@ -331,7 +331,7 @@ const pages = {
       if (focus) $('#done').focus();
     };
     await draw();
-    Store.watch(() => { if (!$('#ask').open && !$('#done') && (document.hidden || /^wl/i.test(ref))) draw(); });
+    Store.watch(() => { if (!$('#ask')?.open && !$('#done') && (document.hidden || /^wl/i.test(ref))) draw(); });
   },
 };
 

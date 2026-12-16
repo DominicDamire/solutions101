@@ -133,7 +133,7 @@ const Council = (Hall => {
   const news = today => {
     const lastSat = n => { let d = addDays(month(today, n + 1), -1); while (dow(d) !== 6) d = addDays(d, -1); return d; };
     let xmas = `${today.slice(0, 4)}-12-24`; while (dow(xmas) !== 6) xmas = addDays(xmas, -1);
-    const festive = today.slice(5, 7) === '12' && today <= xmas, late = festive ? xmas : [0, 1].map(lastSat).find(d => d >= today && !Hall.isShut(d)), end = addDays(month(today, 2), -1), sunday = nth(month(today, 1), 0, 2);
+    const festive = today.slice(5, 7) === '12' && today <= xmas, late = festive ? xmas : [0, 1, 2].map(lastSat).find(d => d >= today && !Hall.isShut(d)), end = addDays(month(today, 2), -1), sunday = nth(month(today, 1), 0, 2);
     return [
       { date: addDays(today, -1), until: late, img: 'market', alt: 'Shoppers buying fruit and bread at a striped market stall', size: [1300, 867],
         title: festive ? 'Saturday market stays open late for the last weekend before Christmas' : `Saturday market stays open late on ${short(late)}`, text: `Stalls on Market Place will trade until 7pm on ${day(late)}. Parking at Mill Lane is free from 3pm.` },

@@ -108,7 +108,7 @@ test('A1 meetings and the councillors’ surgery match the design, and stay ahea
 test('A1 news is never about a day that has gone', () => {
   assert.match(C.news(TODAY)[0].title, /last weekend before Christmas/);
   assert.match(C.news(TODAY)[0].text, /Saturday 19 December/);
-  for (const d of ['2026-12-20', '2026-12-25', '2027-01-31', '2027-03-06', '2027-07-01', '2028-02-29']) for (const n of C.news(d)) { assert.ok(n.date < d); assert.ok(n.until >= d, `${n.title} ${n.until} on ${d}`); }
+  for (let d = '2026-11-01', i = 0; i < 1500; i++, d = Hall.addDays(d, 1)) for (const n of C.news(d)) { assert.ok(n.date < d); assert.ok(n.until >= d, `${n.title} ${n.until} on ${d}`); }
 });
 
 /* C. Places */
