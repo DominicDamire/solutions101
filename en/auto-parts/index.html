@@ -2126,10 +2126,10 @@ window.FITS = {};
 // Photos go by KIND of part, so every brake disc shows the same brake disc. photos/<kind>.webp exists for the kinds
 // listed in PHOTOS; any other kind shows a small photo of its category, marked "No photo yet". The kind is the start of
 // the part number (BMW-US8: its end). Who took each photo: photos/SOURCES.md.
-window.PHOTOS = ['air-filter', 'brake-disc', 'cabin-filter', 'car-battery', 'clutch-kit', 'fa-120', 'hk-18', 'mirror-glass', 'nb-120', 'oil-filter', 'shock-absorber', 'spark-plug', 'ss-94', 'track-rod-end', 'tw-210', 'undertray-screws', 'wd-25', 'wiper-blades'];
+window.PHOTOS = ['air-filter', 'anti-roll-bar-link', 'brake-disc', 'brake-pads', 'cabin-filter', 'car-battery', 'clutch-kit', 'fa-120', 'hk-18', 'mirror-glass', 'mirror-glass-right', 'nb-120', 'oil-filter', 'rear-shock-absorber', 'shock-absorber', 'spark-plug', 'ss-94', 'track-rod-end', 'tw-210', 'undertray-screws', 'wd-25', 'wheel-arch-liners', 'wiper-blades'];
 window.PHOTO_FULL = ['fa-120','nb-120','undertray-screws'];   // these pictures fill the frame, the others are cut out
 const KINDS = {FBP:'brake-pads',RBP:'brake-pads',RBS:'brake-shoes',FBD:'brake-disc',OFP:'oil-filter',OFD:'oil-filter',AF:'air-filter',CF:'cabin-filter',SP:'spark-plug',
-  ARL:'anti-roll-bar-link',TRE:'track-rod-end',FSA:'shock-absorber',RSA:'shock-absorber',MGL:'mirror-glass',MGR:'mirror-glass',WAL:'wheel-arch-liners',CK:'clutch-kit',VB:'car-battery',WB:'wiper-blades',TC:'trim-clips',US8:'undertray-screws',
+  ARL:'anti-roll-bar-link',TRE:'track-rod-end',FSA:'shock-absorber',RSA:'rear-shock-absorber',MGL:'mirror-glass',MGR:'mirror-glass-right',WAL:'wheel-arch-liners',CK:'clutch-kit',VB:'car-battery',WB:'wiper-blades',TC:'trim-clips',US8:'undertray-screws',
   'OM-530':'engine-oil-5-litre','OM-1040':'engine-oil-5-litre','OM-540':'engine-oil-5-litre','OM-020':'engine-oil-5-litre'};
 window.kindOf = function(code){ const a = code.split('-'); return KINDS[code] || KINDS[a[0]] || KINDS[a[1]] || code.toLowerCase(); };
 // Shop window order: parts with a photo first, then the most popular of every kind, the second most popular of every kind, and so on.

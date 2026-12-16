@@ -1,7 +1,7 @@
 # Photos used in this shop
 
 Every photo is free for commercial use. The CC BY ones need the credit below.
-We cropped the photos, adjusted their colour, and cut most of the parts out of their background.
+We cropped the photos, adjusted their colour, and cut most of the parts out of their background. Pictures marked as painted were made with an image model: they show the kind of part, not one real item.
 
 | File | Photo page | Author | Licence |
 |---|---|---|---|
@@ -17,20 +17,25 @@ We cropped the photos, adjusted their colour, and cut most of the parts out of t
 | cat-tormoz.webp | https://www.flickr.com/photos/12394349@N06/4959793922 | Bryn Pinzgauer | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | hero.webp | https://commons.wikimedia.org/wiki/File:Classic_car_restoration_project_taking_place_in_a_garage_with_focus_on_an_orange_Beetle_car.jpg | Ivan Radic (Shixart1985) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | air-filter.webp | https://commons.wikimedia.org/wiki/File:Filtro_aria_pannello.JPG | Elwood | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| anti-roll-bar-link.webp |  | Painted for this demo with an image model | own picture |
 | brake-disc.webp | https://www.pexels.com/photo/4022543/ | Jae Park | [Pexels License](https://www.pexels.com/license/) |
+| brake-pads.webp |  | Painted for this demo with an image model | own picture |
 | cabin-filter.webp | https://www.flickr.com/photos/13113029@N08/10789771066 | Ryan Gsell | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | car-battery.webp | https://commons.wikimedia.org/wiki/File:Starterbatterie.jpg | Thomas Wydra | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
 | clutch-kit.webp | https://www.flickr.com/photos/51035620553@N01/11669166713 | jhiner | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | fa-120.webp | https://www.pexels.com/photo/4617591/ | Maxi Gagliano | [Pexels License](https://www.pexels.com/license/) |
 | hk-18.webp | https://www.pexels.com/photo/5691647/ | Ksenia Chernaya | [Pexels License](https://www.pexels.com/license/) |
-| mirror-glass.webp | https://commons.wikimedia.org/wiki/File:Lone_tree_-_Flickr_-_eye_of_einstein.jpg | Alan L from Keaau HI, USA | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| mirror-glass.webp |  | Painted for this demo with an image model | own picture |
+| mirror-glass-right.webp |  | Painted for this demo with an image model | own picture |
 | nb-120.webp | https://unsplash.com/photos/qHhJkxare7A | Edge2Edge Media | [Unsplash License](https://unsplash.com/license) |
 | oil-filter.webp | https://unsplash.com/photos/a-yellow-pleated-oil-filter-with-gray-ends-0_TINhcZOK0 | Nihat Kan | [Unsplash License](https://unsplash.com/license) |
+| rear-shock-absorber.webp |  | Painted for this demo with an image model | own picture |
 | shock-absorber.webp | https://commons.wikimedia.org/wiki/File:Amortiguador_Corven_Renault_Clio_-_(2).jpg | Just a Man | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | spark-plug.webp | https://unsplash.com/photos/a-new-spark-plug-against-a-grey-background-f2fQCpiEQLM | ObjectType RAW | [Unsplash License](https://unsplash.com/license) |
 | ss-94.webp | https://unsplash.com/photos/orange-and-white-plastic-toy-kk9iK0cw5CQ | Tekton | [Unsplash License](https://unsplash.com/license) |
-| track-rod-end.webp | https://commons.wikimedia.org/wiki/File:Tie_rod_end.jpeg | Craig Howell | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| track-rod-end.webp |  | Painted for this demo with an image model | own picture |
 | tw-210.webp | https://www.flickr.com/photos/32659528@N00/353771860 | exfordy | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | undertray-screws.webp | https://www.rawpixel.com/image/5907188/pile-screws-free-public-domain-cc0-photo | author not named (rawpixel.com) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | wd-25.webp | https://www.flickr.com/photos/140612216@N06/37191983505 | FastCap | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| wheel-arch-liners.webp |  | Painted for this demo with an image model | own picture |
 | wiper-blades.webp | https://commons.wikimedia.org/wiki/File:Windshield_Wipers_1.jpg | Wesha | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
