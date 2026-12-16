@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
+<title>Search - Demoford Council</title>
+<meta name="description" content="Search the demo council website.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a4f3d' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M9 7h7.500c5 0 8 3.500 8 9s-3 9-8 9H9zm4.500 4v10h2.700c2.500 0 3.700-1.800 3.700-5s-1.200-5-3.700-5z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="search">
+<noscript><p class="demo in">Demo website. Demoford is not a real place. It keeps its reports in your browser, so it needs JavaScript.</p></noscript>
+<script src="../town-hall/logic.js"></script>
+<script src="../town-hall/kit.js"></script>
+<script src="rules.js"></script>
+<script src="site.js"></script>
+<main id="main" tabindex="-1">
+<nav class="crumb in" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Search</li></ol></nav>
+<div class="intro in solo"><h1>Search</h1><form role="search" action="search.html"><label class="vh" for="q">Search the council’s website</label><div class="join"><input class="input" id="q" name="q" type="search" placeholder="Try “missed bin”"><button class="button">Search</button></div></form></div>
+<div class="next in" id="results"></div>
+</main>
+<script src="pages.js"></script>
+</body>
+</html>

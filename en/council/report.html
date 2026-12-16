@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
+<title>Report a problem - Demoford Council</title>
+<meta name="description" content="Report a pothole, street light, fly-tipping or graffiti in the invented town of Demoford.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a4f3d' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M9 7h7.500c5 0 8 3.500 8 9s-3 9-8 9H9zm4.500 4v10h2.700c2.500 0 3.700-1.800 3.700-5s-1.200-5-3.700-5z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="report">
+<noscript><p class="demo in">Demo website. Demoford is not a real place. It keeps its reports in your browser, so it needs JavaScript.</p></noscript>
+<script src="../town-hall/logic.js"></script>
+<script src="../town-hall/kit.js"></script>
+<script src="rules.js"></script>
+<script src="site.js"></script>
+<main id="main" tabindex="-1">
+<nav class="crumb in" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Report a problem</li></ol></nav>
+<div class="intro in"><h1>Report a problem</h1><p>Tell us about something broken, dumped or damaged on the street. You don’t need an account.</p><p class="danger"><b>Is it dangerous right now?</b> Don’t use this form. Call <a href="tel:+441632960199">01632 960 199</a>, day or night. If someone is hurt, call 999.</p></div>
+<form class="report in" novalidate>
+<fieldset class="q"><legend>What’s the problem?</legend><div id="kinds" data-field="kind"></div></fieldset>
+<div class="where"><div class="q"><h2>Where is it?</h2><div data-field="where"><label for="where">Street or postcode</label><input class="input" id="where" list="streets" autocomplete="off" spellcheck="false"><datalist id="streets"></datalist></div><p class="hint" id="map-help">Then move the map until the pin is in the right place. You can also tap the map, or use the arrow keys.</p><p class="note" id="where-said" role="status"></p><button type="button" class="button line" id="here">Use where I am now</button></div>
+<div class="map" role="application" tabindex="0" aria-label="Map of Demoford. Arrow keys move the pin, plus and minus zoom" aria-describedby="map-help"><div class="map-in"><img src="img/map.svg" alt=""><div class="pins" aria-hidden="true"></div></div><div class="zoom"><button type="button" data-zoom="1.35" aria-label="Zoom in">+</button><button type="button" data-zoom="0.74" aria-label="Zoom out">−</button></div></div>
+<section class="near" aria-labelledby="near-h"><h2 id="near-h">Already reported near here</h2><div id="near"></div></section></div>
+<div class="q" data-field="photo"><h2>Add a photo</h2><p class="hint">It helps the crew bring the right tools. Try to show what’s around it too. In this demo, photos stay in your browser.</p><ul id="photos"></ul><div id="photo-pick"><input class="vh" type="file" id="photo" accept="image/*" multiple><label for="photo" class="button line">Add a photo</label></div><p class="note" id="photo-said" role="status"></p></div>
+<div class="q" data-field="more"><h2>Anything else?</h2><label for="more">What should we know? <span class="hint">You can leave this empty</span></label><textarea class="input" id="more" maxlength="1000" aria-describedby="more-hint"></textarea><p class="hint" id="more-hint">Anyone can read this, so leave out names and phone numbers.</p></div>
+<div class="q" data-field="mail"><h2>Want to know when it’s fixed?</h2><label for="mail">Email address <span class="hint">You can leave this empty</span></label><input class="input" id="mail" type="email" autocomplete="email"><p class="go"><button class="button send">Send report</button></p></div>
+</form>
+</main>
+<script src="pages.js"></script>
+</body>
+</html>
