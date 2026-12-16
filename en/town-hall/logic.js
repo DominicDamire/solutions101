@@ -101,9 +101,10 @@ const Hall = (() => {
 
   // Checks shared by booking, changing and joining the list.
   const ALPHABET = 'ABCDEFGHJKMNPQRTUVWXY346789';
-  const newRef = (db, prefix, rnd = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32) => {
+  const code6 = (rnd = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32) => Array.from({ length: 6 }, () => ALPHABET[Math.floor(rnd() * ALPHABET.length)]).join('');
+  const newRef = (db, prefix, rnd) => {
     for (;;) {
-      const ref = prefix + '-' + Array.from({ length: 6 }, () => ALPHABET[Math.floor(rnd() * ALPHABET.length)]).join('');
+      const ref = prefix + '-' + code6(rnd);
       if (!findBooking(db, ref) && !findWait(db, ref)) return ref;
     }
   };
@@ -391,6 +392,6 @@ const Hall = (() => {
     return db;
   };
 
-  return { RuleError, KINDS, ACCESS, ROOMS, PRICES, VAT, ARTS, INKS, DAYS, MONTHS, uk, addDays, dow, isDate, day, time, money, pence, places, isShut, hours, openState, findEvent, findBooking, findWait, lookup, count, total, prices, sold, held, left, started, ended, isPublic, state, isEmail, book, changeCost, change, cancelBooking, join, leave, ahead, sweep, blank, toForm, saveEvent, cancelEvent, arrive, sales, ledgerFor, split, csvCell, accountsCsv, seed };
+  return { RuleError, KINDS, ACCESS, ROOMS, PRICES, VAT, ARTS, INKS, DAYS, MONTHS, uk, addDays, dow, isDate, day, time, money, pence, places, isShut, hours, openState, findEvent, findBooking, findWait, lookup, count, total, prices, sold, held, left, started, ended, isPublic, state, isEmail, code6, book, changeCost, change, cancelBooking, join, leave, ahead, sweep, blank, toForm, saveEvent, cancelEvent, arrive, sales, ledgerFor, split, csvCell, accountsCsv, seed };
 })();
 if (typeof module !== 'undefined') module.exports = Hall;
