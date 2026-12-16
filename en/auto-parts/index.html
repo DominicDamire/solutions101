@@ -2126,12 +2126,12 @@ window.FITS = {};
 // Photos go by KIND of part, so every brake disc shows the same brake disc. photos/<kind>.webp exists for the kinds
 // listed in PHOTOS; any other kind shows a small photo of its category, marked "No photo yet". The kind is the start of
 // the part number (BMW-US8: its end). Who took each photo: photos/SOURCES.md.
-window.PHOTOS = ['air-filter', 'anti-roll-bar-link', 'brake-disc', 'brake-pads', 'brake-shoes', 'cabin-filter', 'car-battery', 'clutch-kit', 'engine-oil-5-litre', 'fa-120', 'hk-18', 'mirror-glass', 'nb-120', 'oil-filter', 'om-sw5', 'rear-shock-absorber', 'shock-absorber', 'spark-plug', 'ss-94', 'track-rod-end', 'trim-clips', 'tw-210', 'undertray-screws', 'wd-25', 'wheel-arch-liners', 'wiper-blades'];
-window.PAINTED = ['anti-roll-bar-link', 'brake-pads', 'brake-shoes', 'engine-oil-5-litre', 'om-sw5', 'rear-shock-absorber', 'trim-clips', 'wheel-arch-liners'];   // example pictures made with an image model, not photos: they come after the true photos
+window.PHOTOS = ['air-filter', 'anti-roll-bar-link', 'brake-disc', 'brake-pads', 'brake-shoes', 'cabin-filter', 'car-battery', 'clutch-kit', 'engine-oil-5-litre', 'fa-120', 'hk-18', 'lb-h1', 'lb-h11', 'lb-h4', 'lb-h7', 'mirror-glass', 'nb-120', 'oil-filter', 'om-af5', 'om-sw5', 'pg-75', 'rear-shock-absorber', 'shock-absorber', 'spark-plug', 'spray-can', 'ss-94', 'track-rod-end', 'trim-clips', 'tw-210', 'undertray-screws', 'wd-25', 'wheel-arch-liners', 'wiper-blades', 'workshop-bottle'];
+window.PAINTED = ['anti-roll-bar-link', 'brake-pads', 'brake-shoes', 'engine-oil-5-litre', 'lb-h1', 'lb-h11', 'lb-h4', 'lb-h7', 'om-af5', 'om-sw5', 'pg-75', 'rear-shock-absorber', 'spray-can', 'trim-clips', 'wheel-arch-liners', 'workshop-bottle'];   // example pictures made with an image model, not photos: they come after the true photos
 window.PHOTO_FULL = ['fa-120','nb-120','undertray-screws'];   // these pictures fill the frame, the others are cut out
 const KINDS = {FBP:'brake-pads',RBP:'brake-pads',RBS:'brake-shoes',FBD:'brake-disc',OFP:'oil-filter',OFD:'oil-filter',AF:'air-filter',CF:'cabin-filter',SP:'spark-plug',
   ARL:'anti-roll-bar-link',TRE:'track-rod-end',FSA:'shock-absorber',RSA:'rear-shock-absorber',MGL:'mirror-glass',MGR:'mirror-glass',WAL:'wheel-arch-liners',CK:'clutch-kit',VB:'car-battery',WB:'wiper-blades',TC:'trim-clips',TA:'trim-clips',US8:'undertray-screws',
-  'OM-530':'engine-oil-5-litre','OM-1040':'engine-oil-5-litre','OM-540':'engine-oil-5-litre','OM-020':'engine-oil-5-litre'};
+  'OM-530':'engine-oil-5-litre','OM-1040':'engine-oil-5-litre','OM-540':'engine-oil-5-litre','OM-020':'engine-oil-5-litre','OM-PO400':'spray-can','OM-BC500':'spray-can','OM-DI600':'spray-can','OM-DOT4':'workshop-bottle','OM-ATF1':'workshop-bottle','OM-7590':'workshop-bottle'};
 window.kindOf = function(code){ const a = code.split('-'); return KINDS[code] || KINDS[a[0]] || KINDS[a[1]] || code.toLowerCase(); };
 // Shop window order: parts with a photo first, then the most popular of every kind, the second most popular of every kind, and so on.
 window.shopOrder = function(list){
@@ -2978,7 +2978,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
   <section style="margin-top:48px">
     <h2 style="font-family:'Oswald',sans-serif;font-weight:600;font-size:26px;text-transform:uppercase;margin:0 0 14px;border-bottom:3px solid #141414;padding-bottom:10px">Fits these vehicles</h2>
     <div style="border:1px solid #E4E4E8;overflow:auto">
-      <table style="width:100%;border-collapse:collapse;min-width:640px">
+      <table style="width:100%;border-collapse:collapse">
         <thead><tr style="background:#141414">
           <th style="text-align:left;padding:11px 14px;font:700 10.5px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff">Make</th>
           <th style="text-align:left;padding:11px 14px;font:700 10.5px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff">Model</th>
@@ -3471,7 +3471,7 @@ class Component extends DCLogic {
 
   // ——— navigation
   go(screen){ this.setState({screen:screen}); toTop(); }
-  openCat(cat){ this.setState({screen:'catalog',cat:cat,limit:12,catQ:'',catFocus:false,fBrands:[],fAvail:[],fSide:[],fType:[],fWarr:[],fOrig:[],pMin:0,pMax:PMAX}); toTop(); }
+  openCat(cat){ this.setState({screen:'catalog',fOpen:false,cat:cat,limit:12,catQ:'',catFocus:false,fBrands:[],fAvail:[],fSide:[],fType:[],fWarr:[],fOrig:[],pMin:0,pMax:PMAX}); toTop(); }
   openProduct(id){ this.setState({screen:'product',productId:id,qty:1}); toTop(); }
   add(id,n){
     const max = limitOf(byId(id));

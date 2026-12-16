@@ -27,13 +27,20 @@ We cropped the photos, adjusted their colour, and cut most of the parts out of t
 | engine-oil-5-litre.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | fa-120.webp | https://www.pexels.com/photo/4617591/ | Maxi Gagliano | [Pexels License](https://www.pexels.com/license/) |
 | hk-18.webp | https://www.pexels.com/photo/5691647/ | Ksenia Chernaya | [Pexels License](https://www.pexels.com/license/) |
+| lb-h1.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
+| lb-h11.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
+| lb-h4.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
+| lb-h7.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | mirror-glass.webp | https://commons.wikimedia.org/wiki/File:Lone_tree_-_Flickr_-_eye_of_einstein.jpg | Alan L from Keaau HI, USA | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | nb-120.webp | https://unsplash.com/photos/qHhJkxare7A | Edge2Edge Media | [Unsplash License](https://unsplash.com/license) |
 | oil-filter.webp | https://unsplash.com/photos/a-yellow-pleated-oil-filter-with-gray-ends-0_TINhcZOK0 | Nihat Kan | [Unsplash License](https://unsplash.com/license) |
+| om-af5.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | om-sw5.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
+| pg-75.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | rear-shock-absorber.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | shock-absorber.webp | https://commons.wikimedia.org/wiki/File:Amortiguador_Corven_Renault_Clio_-_(2).jpg | Just a Man | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | spark-plug.webp | https://unsplash.com/photos/a-new-spark-plug-against-a-grey-background-f2fQCpiEQLM | ObjectType RAW | [Unsplash License](https://unsplash.com/license) |
+| spray-can.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | ss-94.webp | https://unsplash.com/photos/orange-and-white-plastic-toy-kk9iK0cw5CQ | Tekton | [Unsplash License](https://unsplash.com/license) |
 | track-rod-end.webp | https://commons.wikimedia.org/wiki/File:Tie_rod_end.jpeg | Craig Howell | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | trim-clips.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
@@ -42,3 +49,4 @@ We cropped the photos, adjusted their colour, and cut most of the parts out of t
 | wd-25.webp | https://www.flickr.com/photos/140612216@N06/37191983505 | FastCap | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | wheel-arch-liners.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | wiper-blades.webp | https://commons.wikimedia.org/wiki/File:Windshield_Wipers_1.jpg | Wesha | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| workshop-bottle.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
