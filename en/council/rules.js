@@ -71,37 +71,54 @@ const Council = (Hall => {
   };
   const placeText = (x, y) => { const { street, by } = nearest(x, y); return street.name + (by ? `, by ${by.name}` : ''); };
 
-  // Bin days. Crews are off on the bank holidays and, in years when those fall at a weekend, on the
-  // weekdays that stand in for them. Each collection then goes to the next day with a free crew.
+  // Bin days. Crews are off on every bank holiday in England and on 25 and 26 December and 1 January
+  // whatever day those fall on. Each collection then goes to the next day with a free crew, so a
+  // Friday holiday uses the Saturday, and a Monday holiday moves the whole week along by a day.
   const WASTE = { recycling: { name: 'Recycling', text: 'Recycling: paper, card, tins and glass' }, rubbish: { name: 'Rubbish and food waste', text: 'Rubbish and food waste' } };
   const weekend = iso => dow(iso) % 6 === 0;
+  const easter = y => { // Sunday, by the Gregorian rule (Meeus, Jones and Butcher)
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+    const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, m = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+    return `${y}-${String(Math.floor(m / 31)).padStart(2, '0')}-${String(m % 31 + 1).padStart(2, '0')}`;
+  };
+  // ponytail: the eight usual holidays. One-off ones, like a coronation, are announced by the government, so add them here by hand.
   const holidays = y => {
-    const list = [`${y}-12-25`, `${y}-12-26`, `${y + 1}-01-01`], all = new Set(list);
-    for (const h of list) if (weekend(h)) { let d = h; while (weekend(d) || all.has(d)) d = addDays(d, 1); all.add(d); }
+    const monday = iso => addDays(iso, (8 - dow(iso)) % 7), before = iso => addDays(monday(addDays(iso, 1)), -7), e = easter(y);
+    const fixed = [`${y}-01-01`, `${y}-12-25`, `${y}-12-26`], all = new Set([...fixed, addDays(e, -2), addDays(e, 1), monday(`${y}-05-01`), before(`${y}-05-31`), before(`${y}-08-31`)]);
+    for (const h of fixed) if (weekend(h)) { let d = h; while (weekend(d) || all.has(d)) d = addDays(d, 1); all.add(d); }
     return [...all].sort();
   };
-  const season = y => {
-    const off = new Set(holidays(y)), rows = [], used = new Set();
-    let last = '';
-    for (let d = `${y}-12-25`; d < `${y + 1}-01-20`; d = addDays(d, 1)) {
-      if (weekend(d)) continue;
-      let date = d;
-      while (off.has(date) || used.has(date)) date = addDays(date, 1);
-      used.add(date);
-      if (date !== d) { rows.push({ usual: d, date }); last = d; }
+  // Worked out from one February to the next: nothing is ever moved at the start of February.
+  const years = new Map();
+  const moves = iso => {
+    const y = +iso.slice(0, 4) - (iso.slice(5, 7) === '01');
+    if (!years.has(y)) {
+      const off = new Set([...holidays(y), ...holidays(y + 1)]), used = new Set(), rows = [];
+      for (let d = `${y}-02-01`; d < `${y + 1}-02-01`; d = addDays(d, 1)) {
+        if (weekend(d)) continue;
+        let date = d;
+        while (off.has(date) || used.has(date)) date = addDays(date, 1);
+        used.add(date);
+        if (date !== d) rows.push({ usual: d, date });
+      }
+      years.set(y, rows);
     }
-    let back = addDays(last, 1);
-    while (weekend(back)) back = addDays(back, 1);
-    return { rows, back };
+    return years.get(y);
   };
-  const seasonOf = iso => { const y = +iso.slice(0, 4), m = iso.slice(5, 7); return m === '12' ? season(y) : m === '01' ? season(y - 1) : null; };
-  const christmas = today => { const s = seasonOf(today); return s && today < s.back ? s : null; };
+  const christmas = today => {
+    const m = today.slice(5, 7);
+    if (m !== '12' && m !== '01') return null;
+    const rows = moves(today).filter(r => r.usual.slice(5) >= '12-25' || r.usual.slice(5, 7) === '01');
+    let back = addDays(rows.at(-1).usual, 1);
+    while (weekend(back)) back = addDays(back, 1);
+    return today < back ? { rows, back } : null;
+  };
   const ANCHOR = Date.parse('2026-12-14'); // a Monday in a recycling week for round 0
   const from = (street, start) => {
     const first = addDays(start, (street.day - dow(start) + 7) % 7);
     return i => {
       const usual = addDays(first, i * 7), week = Math.floor((Date.parse(usual) - ANCHOR) / 6048e5);
-      return { date: seasonOf(usual)?.rows.find(r => r.usual === usual)?.date || usual, usual, what: (((week + street.round) % 2) + 2) % 2 ? 'rubbish' : 'recycling' };
+      return { date: moves(usual).find(r => r.usual === usual)?.date || usual, usual, what: (((week + street.round) % 2) + 2) % 2 ? 'rubbish' : 'recycling' };
     };
   };
   const collections = (street, today, n) => {
@@ -255,14 +272,16 @@ const Council = (Hall => {
     entry('Roadworks', 'road closed works street traffic', 'index.html#street'),
     entry('What’s on at the Town Hall', 'events tickets book show music dance theatre family', '../town-hall/whats-on.html'),
     entry('Change or cancel a booking', 'tickets events refund', '../town-hall/booking.html', 'What’s on at the Town Hall'),
-    entry('Visit the Town Hall', 'opening times directions access help desk', '../town-hall/visit.html'),
+    entry('Visit the Town Hall', 'opening times directions access help desk lift toilets quiet cafe', '../town-hall/visit.html'),
+    entry('Rooms to hire at the Town Hall', 'book room hire wedding party meeting venue', '../town-hall/rooms.html', 'What’s on at the Town Hall'),
     entry('Council meetings', 'cabinet committee planning agenda', 'index.html#council', 'Your council'),
     entry('Find your councillor', 'councillors ward contact', 'index.html#council', 'Your council'),
     entry('News', 'latest stories', 'index.html#news'),
-    entry('Accessibility', 'screen reader contrast keyboard', 'about.html#accessibility'),
+    entry('Accessibility', 'screen reader contrast keyboard', '../town-hall/accessibility.html'),
     entry('Privacy', 'data personal information', 'about.html#privacy'),
     entry('Cookies', 'storage tracking', 'about.html#cookies'),
     entry('Reports for staff', 'admin council staff', 'staff.html'),
+    entry('Events for staff', 'admin door list sales accounts', '../town-hall/staff.html'),
     entry('My account', 'sign in login log password'),
     entry('All news', 'latest stories archive'),
     entry('Full news stories', 'article'),
@@ -294,6 +313,6 @@ const Council = (Hall => {
     return hits.filter(h => h.found === best).sort((a, b) => b.score - a.score).map(h => h.p);
   };
 
-  return { WARDS, STREETS, WASTE, KINDS, STATES, PHOTOS, SERVICES: services, PAGES, byName, short, when, postcode, findStreet, nearest, placeText, holidays, christmas, collections, lastCollection, worksEnd, roadworks, meetings, surgery, news, title, findReport, addReport, publicView, setState, stateText, near, forStreet, seed, sweep, page, toPage, search };
+  return { WARDS, STREETS, WASTE, KINDS, STATES, PHOTOS, SERVICES: services, PAGES, byName, short, when, postcode, findStreet, nearest, placeText, easter, holidays, christmas, collections, lastCollection, worksEnd, roadworks, meetings, surgery, news, title, findReport, addReport, publicView, setState, stateText, near, forStreet, seed, sweep, page, toPage, search };
 })(typeof Hall === 'undefined' ? require('../town-hall/logic.js') : Hall);
 if (typeof module !== 'undefined') module.exports = Council;

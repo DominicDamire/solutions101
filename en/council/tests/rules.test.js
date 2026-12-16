@@ -58,22 +58,35 @@ test('B3 the 2026 table is the one in the approved design', () => {
 test('B3 a year when Christmas falls on a Thursday only moves the days that clash', () => {
   assert.deepEqual(C.christmas('2025-12-10').rows.map(r => [r.usual, r.date]), [['2025-12-25', '2025-12-27'], ['2025-12-26', '2025-12-28'], ['2026-01-01', '2026-01-02'], ['2026-01-02', '2026-01-03']]);
 });
+// The same days as gov.uk/bank-holidays.json, checked on 16 December 2026 for 2021 to 2029. Only one-off holidays (2022, 2023) differ.
+test('B3 bank holidays in England, weekends and stand-in days included', () => {
+  const of = y => C.holidays(y).map(d => d.slice(5));
+  assert.deepEqual(of(2026), ['01-01', '04-03', '04-06', '05-04', '05-25', '08-31', '12-25', '12-26', '12-28']);
+  assert.deepEqual(of(2027), ['01-01', '03-26', '03-29', '05-03', '05-31', '08-30', '12-25', '12-26', '12-27', '12-28']);
+  assert.deepEqual(of(2028), ['01-01', '01-03', '04-14', '04-17', '05-01', '05-29', '08-28', '12-25', '12-26']);
+  assert.deepEqual([2024, 2025, 2026, 2027, 2028, 2030, 2035, 2038].map(C.easter), ['2024-03-31', '2025-04-20', '2026-04-05', '2027-03-28', '2028-04-16', '2030-04-21', '2035-03-25', '2038-04-25']);
+});
+test('B3 Good Friday uses the Saturday, and Easter Monday moves the week along', () => {
+  const next = (day, today, n) => C.collections({ ...mill, day }, today, n).map(c => c.date);
+  assert.deepEqual(next(5, '2027-03-22', 3), ['2027-03-27', '2027-04-03', '2027-04-09']);
+  assert.deepEqual([1, 2, 3, 4, 5].map(d => next(d, '2027-03-29', 1)[0]), ['2027-03-30', '2027-03-31', '2027-04-01', '2027-04-02', '2027-04-03']);
+  assert.deepEqual([1, 2, 3, 4, 5].map(d => next(d, '2027-08-30', 1)[0]), ['2027-08-31', '2027-09-01', '2027-09-02', '2027-09-03', '2027-09-04']);
+});
 test('B3 for 30 years: no crew on a holiday, no day doubled, nothing early, nothing lost', () => {
   for (let y = 2025; y < 2055; y++) {
-    const x = C.christmas(`${y}-12-20`), off = new Set(C.holidays(y));
+    const x = C.christmas(`${y}-12-20`), off = new Set([...C.holidays(y), ...C.holidays(y + 1)]);
     assert.ok([`${y}-12-25`, `${y}-12-26`, `${y + 1}-01-01`].every(d => off.has(d)));
-    assert.ok(x.rows.length, y);
-    const used = new Set();
-    for (const r of x.rows) {
-      assert.ok(!off.has(r.date), `${y}: crew out on ${r.date}`);
-      assert.ok(r.date > r.usual);
-      assert.ok(!used.has(r.date)); used.add(r.date);
-    }
+    assert.equal(C.holidays(y).filter(d => Hall.dow(d) % 6).length, 8, `${y}: eight weekdays off`);
+    assert.ok(x.rows.length && x.rows[0].usual >= `${y}-12-25`, y);
     assert.ok([1, 2, 3, 4, 5].includes(Hall.dow(x.back)) && x.back > x.rows.at(-1).date, `${y}: ${x.back}`);
+    const crew = new Set();
     for (const day of [1, 2, 3, 4, 5]) {
-      const run = C.collections({ ...mill, day }, `${y}-12-01`, 9);
-      assert.equal(new Set(run.map(r => r.date)).size, 9);
-      run.forEach((r, i) => { assert.ok(!off.has(r.date)); if (i) { assert.notEqual(r.what, run[i - 1].what); assert.equal(r.usual, Hall.addDays(run[i - 1].usual, 7)); assert.ok(r.date > run[i - 1].date); } });
+      const run = C.collections({ ...mill, day }, `${y}-02-01`, 52);
+      run.forEach((r, i) => {
+        assert.ok(!off.has(r.date), `${y}: crew out on ${r.date}`); assert.ok(r.date >= r.usual && r.date <= Hall.addDays(r.usual, 4), r.usual);
+        assert.ok(!crew.has(r.date), `${y}: two rounds on ${r.date}`); crew.add(r.date);
+        if (i) { assert.notEqual(r.what, run[i - 1].what); assert.equal(r.usual, Hall.addDays(run[i - 1].usual, 7)); }
+      });
     }
   }
 });
