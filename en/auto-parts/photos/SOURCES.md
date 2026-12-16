@@ -22,11 +22,14 @@ We cropped the photos, adjusted their colour, and cut most of the parts out of t
 | brake-disc.webp | https://www.pexels.com/photo/4022543/ | Jae Park | [Pexels License](https://www.pexels.com/license/) |
 | brake-pads.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | brake-shoes.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
+| bt-2.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | cabin-filter.webp | https://www.flickr.com/photos/13113029@N08/10789771066 | Ryan Gsell | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | car-battery.webp | https://commons.wikimedia.org/wiki/File:Starterbatterie.jpg | Thomas Wydra | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
 | clutch-kit.webp | https://www.flickr.com/photos/51035620553@N01/11669166713 | jhiner | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| ct-200.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | engine-oil-5-litre.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | fa-120.webp | https://www.pexels.com/photo/4617591/ | Maxi Gagliano | [Pexels License](https://www.pexels.com/license/) |
+| hc-26.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | hk-18.webp | https://www.pexels.com/photo/5691647/ | Ksenia Chernaya | [Pexels License](https://www.pexels.com/license/) |
 | jl-25.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | lb-c5.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
@@ -44,6 +47,7 @@ We cropped the photos, adjusted their colour, and cut most of the parts out of t
 | om-sw5.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | pg-75.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | rear-shock-absorber.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
+| rl-40.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | shock-absorber.webp | https://commons.wikimedia.org/wiki/File:Amortiguador_Corven_Renault_Clio_-_(2).jpg | Just a Man | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | spark-plug.webp | https://unsplash.com/photos/a-new-spark-plug-against-a-grey-background-f2fQCpiEQLM | ObjectType RAW | [Unsplash License](https://unsplash.com/license) |
 | spray-can.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
