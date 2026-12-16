@@ -2038,7 +2038,7 @@ window.enginesOf = function(make,model,year){
   return m.slice(2).filter(function(e){ return (!e[1] || +year>=e[1]) && (!e[2] || +year<=e[2]); }).map(function(e){ return e[0]; });
 };
 
-// Cars that take the same parts: [range 1-3, manual gearbox, battery, wipers (mm), front disc (mm), rear brakes D disc / S shoes / - not stocked, "Make|Model|first|last; ..."]
+// Cars that take the same parts: [not read any more: every car now gets every kind, manual gearbox, battery, wipers (mm), front disc (mm), rear brakes D disc / S shoes / - not stocked, "Make|Model|first|last; ..."]
 const PLATFORMS = [
  [3,1,0,'650/400','257 x 22','S','Vauxhall|Corsa|2008|2019'],
  [3,1,1,'650/400','283 x 26','D','Vauxhall|Corsa|2020|2024;Vauxhall|Mokka|2020|2024;Peugeot|208|2020|2024'],
@@ -2121,6 +2121,13 @@ const BATTERIES = [['44 Ah','440 A','Standard',58.95],['60 Ah','540 A','Standard
 window.RAW = [];
 // fitment per part: rows as described above fitsRow, or ["Universal", note] for parts that aren't car-specific
 window.FITS = {};
+// Photos go by KIND of part, so every brake disc shows the same brake disc. photos/<kind>.webp exists for the kinds
+// listed in PHOTOS; any other kind keeps its line drawing. The kind is the start of the part number (BMW-US8: its end).
+window.PHOTOS = [];
+const KINDS = {FBP:'brake-pads',RBP:'brake-pads',RBS:'brake-shoes',FBD:'brake-disc',OFP:'oil-filter',OFD:'oil-filter',AF:'air-filter',CF:'cabin-filter',SP:'spark-plug',
+  ARL:'anti-roll-bar-link',TRE:'track-rod-end',FSA:'shock-absorber',RSA:'shock-absorber',MGL:'mirror-glass',MGR:'mirror-glass',WAL:'wheel-arch-liners',CK:'clutch-kit',VB:'car-battery',WB:'wiper-blades',TC:'trim-clips',US8:'undertray-screws',
+  'OM-530':'engine-oil-5-litre','OM-1040':'engine-oil-5-litre','OM-540':'engine-oil-5-litre','OM-020':'engine-oil-5-litre'};
+window.kindOf = function(code){ const a = code.split('-'); return KINDS[code] || KINDS[a[0]] || KINDS[a[1]] || code.toLowerCase(); };
 (function(){
   let n = 0;
   const STOCK = [12,5,8,0,24,3,6,15,2,0,9,4,18], NONE = 'Not side-specific';
@@ -2148,7 +2155,7 @@ window.FITS = {};
   }
   const batteryCars = BATTERIES.map(function(){ return []; }), wiperCars = {};
   PLATFORMS.forEach(function(p,i){
-    const range = p[0], disc = p[4], mm = disc.split(' x ')[0], no = 1001+i;
+    const disc = p[4], mm = disc.split(' x ')[0], no = 1001+i;
     const cars = p[6].split(';').map(function(s){ const a = s.split('|'); return [a[0],a[1],+a[2],+a[3]]; });
     const hybrid = rows(cars,['hybrid']).length>0;
     const alt = function(a,b){ return i%2 ? a : b; };
@@ -2162,7 +2169,8 @@ window.FITS = {};
     part('dvig',alt('Fenmoor','Pellow'),'Oil filter','OFP',6.95+i%5,NONE,'Oil filters','12 months','Oil filter for petrol engines. Fit a new one at every oil change.',[['Engine type',hybrid?'Petrol and hybrid':'Petrol'],['Filter element','Pleated paper']],hybrid?['petrol','hybrid']:['petrol']);
     part('dvig',alt('Fenmoor','Pellow'),'Oil filter','OFD',8.95+i%5,NONE,'Oil filters','12 months','Oil filter for diesel engines. Fit a new one at every oil change.',[['Engine type','Diesel'],['Filter element','Pleated paper']],['diesel']);
     part('dvig',alt('Pellow','Fenmoor'),'Air filter','AF',10.95+i%6,NONE,'Air filters','24 months','Panel air filter that keeps dust and grit out of the engine.',[['Filter element','Pleated paper'],['Filter type','Panel']]);
-    if(range<2) return;
+    part('dvig',alt('Fenmoor','Pellow'),'Cabin filter','CF',9.95+i%6,NONE,'Cabin filters','24 months','Keeps pollen and dust out of the car’s ventilation. Fit a new one once a year.',[['Filter element','Pleated'],['Pack size','1']]);
+    part('dvig',alt('Sparrowby','Voltmere'),'Spark plug','SP',5.45+i%5*.5,NONE,'Spark plugs','12 months','Sold singly: change the whole set together. For petrol engines.',[['Engine type',hybrid?'Petrol and hybrid':'Petrol'],['Pack size','1']],hybrid?['petrol','hybrid']:['petrol']);
     part('tormoz',alt('Ardenby','Stopwell'),'Front brake disc','FBD',31.95+i%8*3,'Front','Brake discs','24 months','Vented front brake disc. Sold singly: replace discs in pairs, with new pads.',[['Diameter',mm+' mm'],['Thickness',disc.split(' x ')[1]+' mm'],['Type','Vented'],['Pack size','1']]);
     if(p[5]==='D') part('tormoz',alt('Stopwell','Ardenby'),'Rear brake pads','RBP',21.95+i%6*2,'Rear','Brake pads and shoes','12 months','Set of four rear pads for one axle.',[['Axle','Rear'],['Pads in set','4']]);
     if(p[5]==='S') part('tormoz',alt('Stopwell','Ardenby'),'Rear brake shoes','RBS',26.95+i%6*2,'Rear','Brake pads and shoes','12 months','Set of four shoes for the rear drum brakes.',[['Axle','Rear'],['Shoes in set','4'],['Type','Drum']]);
@@ -2170,8 +2178,9 @@ window.FITS = {};
     part('kuzov',alt('Panelwick','Glasby'),'Door mirror glass, left','MGL',14.95+i%5*2,'Left (nearside)','Mirror glass','12 months','Replacement glass on a backing plate for the left-hand (nearside) door mirror.',[['Side','Left (nearside)'],['Pack size','1']]);
     part('kuzov',alt('Panelwick','Glasby'),'Door mirror glass, right','MGR',14.95+i%5*2,'Right (offside)','Mirror glass','12 months','Replacement glass on a backing plate for the right-hand (offside) door mirror.',[['Side','Right (offside)'],['Pack size','1']]);
     if(p[1]) part('kpp',alt('Gearsby','Coghurst'),'Clutch kit','CK',109+i%9*9,NONE,'Clutch kits','24 months','Clutch plate, pressure plate and release bearing. For manual gearboxes only.',[['Gearbox','Manual'],['Includes','Clutch plate, pressure plate, release bearing']],['petrol','diesel'],'manual gearbox');
-    if(range<3) return;
     part('podvesk',alt('Wexcombe','Tarnside'),'Front shock absorber','FSA',42.95+i%7*4,'Front','Shock absorbers','24 months','Gas shock absorber that damps the front suspension over bumps. We recommend replacing shock absorbers in pairs.',[['Axle','Front'],['Type','Gas'],['Pack size','1']]);
+    part('podvesk',alt('Tarnside','Wexcombe'),'Rear shock absorber','RSA',38.95+i%7*4,'Rear','Shock absorbers','24 months','Gas shock absorber for the rear suspension. We recommend replacing shock absorbers in pairs.',[['Axle','Rear'],['Type','Gas'],['Pack size','1']]);
+    part('podvesk',alt('Wexcombe','Tarnside'),'Track rod end','TRE',15.95+i%6*2,'Front, either side','Steering joints','12 months','Outer joint between the steering rack and the front wheel. Have the wheel alignment checked after fitting.',[['Axle','Front'],['Pack size','1']]);
     part('kuzov',alt('Glasby','Panelwick'),'Front wheel arch liners, pair','WAL',34.95+i%6*3,'Front','Wheel arch liners','12 months','Left and right plastic liners that keep water, salt and stones off the bodywork.',[['Axle','Front'],['Material','Plastic'],['Pack size','2']]);
   });
   BATTERIES.forEach(function(b,i){
@@ -2209,6 +2218,46 @@ window.FITS = {};
   put('masla','Oakmere','Brake fluid DOT 4, 1 litre','OM-DOT4',7.95,NONE,'Brake fluid','12 months','Aftermarket','Brake and clutch fluid for systems that need DOT 4. Use a fresh, sealed bottle.',[['Grade','DOT 4'],['Volume','1 litre']],U('check the grade in your handbook'));
   put('masla','Oakmere','Gear oil 75W-90 GL-4, 2 litres','OM-7590',18.95,NONE,'Gear oils','12 months','Aftermarket','For manual gearboxes that need a GL-4 75W-90 oil.',[['Viscosity','75W-90'],['API','GL-4'],['Volume','2 litres']],U('check the grade in your handbook'));
   put('masla','Holtwick','Plastic fuel can, 10 litres, child-resistant cap','FC-10',14.95,NONE,'Fuel cans and funnels','12 months','Aftermarket','Red plastic can with a child-resistant cap, for petrol.',[['Volume','10 litres'],['Colour','Red'],['Material','Plastic']],U('any petrol car'));
+  put('rashod','Clipley','Sump plug washers, copper, pack of 50','CW-50',5.49,NONE,'Washers','12 months','Aftermarket','Copper sealing washers for sump plugs and banjo bolts. Use a new one each time.',[['Pack size','50'],['Sizes','8–20 mm'],['Material','Copper']],U('match the washer to your bolt'));
+  put('rashod','Clipley','Nut and bolt set, M5 to M8, 120-piece','NB-120',9.95,NONE,'Screws','12 months','Aftermarket','Zinc-plated bolts, nuts and washers in a divided box.',[['Pieces','120'],['Sizes','M5, M6 and M8'],['Material','Zinc-plated steel']],U('general workshop use'));
+  put('rashod','Clipley','Door trim clip assortment, 100-piece','TA-100',8.45,NONE,'Trim clips','12 months','Aftermarket','The most common shapes of door card and trim clip in one box.',[['Pieces','100'],['Material','Nylon']],U('match the clip to your old one'));
+  put('rashod','Clipley','Heat-shrink tubing set, 127-piece','HT-127',5.95,NONE,'Cable ties','12 months','Aftermarket','Seals and insulates repaired wiring.',[['Pieces','127'],['Sizes','2–13 mm']],U('general workshop use'));
+  put('elektr','Voltmere','Battery charger, 12 V, 4 A','BC-4',34.95,NONE,'Battery care','24 months','Aftermarket','Charges and maintains standard and AGM batteries, then switches itself to a trickle.',[['Voltage','12 V'],['Output','4 A'],['Suits','Standard and AGM']],U('any 12 V car battery'));
+  put('elektr','Voltmere','Jump leads, 3 m, 25 mm²','JL-25',18.95,NONE,'Battery care','24 months','Aftermarket','Insulated clamps and a storage bag.',[['Length','3 m'],['Cable','25 mm²']],U('any 12 V car battery'));
+  put('elektr','Voltmere','Relay, 12 V 40 A, 4-pin','RL-40',4.25,NONE,'Fuses and relays','12 months','Aftermarket','Standard relay for lights, horn or fans.',[['Voltage','12 V'],['Rating','40 A'],['Pins','4']],U('match the pin layout to your old one'));
+  put('elektr','Voltmere','Blade fuse assortment, 120-piece','FA-120',6.95,NONE,'Fuses and relays','6 months','Aftermarket','Mini and standard blade fuses from 5 A to 30 A, with a puller.',[['Pieces','120'],['Ratings','5–30 A']],U('match the fuse type and rating to your old one'));
+  put('elektr','Voltmere','Battery terminal clamps, pair','BT-2',4.95,NONE,'Battery care','12 months','Aftermarket','Positive and negative clamps for round battery posts.',[['Pack size','2'],['Material','Brass']],U('round battery posts'));
+  put('tormoz','Stopwell','Brake pad grease, 75 ml tube','PG-75',5.45,NONE,'Brake care','12 months','Aftermarket','Ceramic grease for the backs and edges of the pads. Keep it off the discs.',[['Volume','75 ml'],['Type','Ceramic']],U('any disc brakes'));
+  put('tormoz','Stopwell','Brake bleeding kit, one-person','BB-1',8.95,NONE,'Brake care','12 months','Aftermarket','Hose with a one-way valve and a catch bottle, so one person can bleed the brakes.',[['Hose','1 m'],['Bottle','350 ml']],U('tool'));
+  put('tormoz','Ardenby','Brake pipe, copper-nickel, 7.6 m coil','BP-76',16.95,NONE,'Brake pipes','24 months','Aftermarket','Corrosion-resistant pipe for making up new brake lines.',[['Length','7.6 m'],['Diameter','4.75 mm (3/16 in)'],['Material','Copper-nickel']],U('check the pipe size against your old one'));
+  put('kpp','Gearsby','CV joint grease, 90 g sachet','CG-90',2.45,NONE,'CV joint boots','12 months','Aftermarket','Molybdenum grease for one driveshaft joint.',[['Weight','90 g'],['Type','Molybdenum']],U('any driveshaft joint'));
+  put('kpp','Gearsby','CV boot clamps, pack of 10','BC-10',4.95,NONE,'CV joint boots','12 months','Aftermarket','Stainless clamps for driveshaft boots, five large and five small.',[['Pack size','10'],['Material','Stainless steel']],U('check the size against your boot'));
+  put('kpp','Coghurst','Clutch alignment tool set, 17-piece','CA-17',16.95,NONE,'Clutch tools','12 months','Aftermarket','Centres the clutch plate before the gearbox goes back on.',[['Pieces','17'],['Packaging','Carry case']],U('tool'));
+  put('instr','Holtwick','Torque wrench, 1/2 in drive, 40–210 Nm','TW-210',39.95,NONE,'Torque wrenches','24 months','Aftermarket','Clicks when the set torque is reached. Check the setting in your handbook before tightening wheel bolts.',[['Drive','1/2 in'],['Range','40–210 Nm'],['Packaging','Case']],U('tool'));
+  put('instr','Holtwick','Axle stands, 3 tonne, pair','AS-3',29.95,NONE,'Jacks','24 months','Aftermarket','Ratchet stands that hold the car once it is jacked up.',[['Capacity','3 tonnes per pair'],['Height','280–410 mm'],['Pack size','2']],U('check your car’s weight and jacking points'));
+  put('instr','Holtwick','Socket set, 1/4 and 1/2 in drive, 94-piece','SS-94',54.95,NONE,'Sockets','24 months','Aftermarket','Metric sockets, bits, extensions and two ratchets in a case.',[['Pieces','94'],['Sizes','4–32 mm'],['Material','Chrome vanadium steel']],U('tool'));
+  put('instr','Holtwick','Oil filter wrench, adjustable strap','FW-1',7.95,NONE,'Hand tools','12 months','Aftermarket','Grips filters from 60 to 140 mm across.',[['Filter size','60–140 mm'],['Drive','1/2 in']],U('tool'));
+  put('instr','Holtwick','Brake piston wind-back set, 11-piece','BW-11',19.95,NONE,'Hand tools','12 months','Aftermarket','Winds back rear caliper pistons when you fit new pads.',[['Pieces','11'],['Packaging','Carry case']],U('tool'));
+  put('instr','Holtwick','Trim removal tools, plastic, 5-piece','TR-5',6.95,NONE,'Hand tools','12 months','Aftermarket','Lifts clips and door cards without marking the paint.',[['Pieces','5'],['Material','Nylon']],U('tool'));
+  put('instr','Holtwick','Hex and Torx key set, 18-piece','HK-18',9.45,NONE,'Spanners','12 months','Aftermarket','Long-arm keys in two holders.',[['Pieces','18'],['Hex','1.5–10 mm'],['Torx','T10–T50']],U('tool'));
+  put('instr','Lumeby','Rechargeable inspection lamp, 500 lumens','IL-500',22.95,NONE,'Workshop lighting','12 months','Aftermarket','Magnetic base and hook, charges by USB-C.',[['Output','500 lumens'],['Run time','3 hours'],['Charging','USB-C']],U('tool'));
+  put('instr','Gritstone','Wet and dry paper, assorted, 25 sheets','WD-25',5.95,NONE,'Abrasives','6 months','Aftermarket','For rubbing down paint and filler before spraying.',[['Grits','P180–P2000'],['Sheets','25']],U('tool'));
+  put('svet','Lumeby','H1 headlight bulbs, 12 V 55 W, twin pack','LB-H1',9.95,NONE,'Bulbs','6 months','Aftermarket','Pair of halogen main beam bulbs for lamps that take an H1 bulb.',[['Cap','P14.5s'],['Power','55 W'],['Voltage','12 V'],['Pack size','2']],U('only for lamps that take an H1 bulb'));
+  put('svet','Lumeby','H11 bulb, 12 V 55 W','LB-H11',7.95,NONE,'Bulbs','6 months','Aftermarket','Halogen bulb for fog lights and some dipped beams.',[['Cap','PGJ19-2'],['Power','55 W'],['Voltage','12 V']],U('only for lamps that take an H11 bulb'));
+  put('svet','Lumeby','PY21W indicator bulb, amber, 12 V 21 W','LB-PY21',1.75,NONE,'Bulbs','6 months','Aftermarket','Amber bulb for indicators behind a clear lens.',[['Cap','BAU15s'],['Power','21 W'],['Colour','Amber']],U('match the cap and voltage to your old bulb'));
+  put('svet','Lumeby','P21/5W brake and tail bulb, 12 V','LB-P215',1.65,NONE,'Bulbs','6 months','Aftermarket','Two-filament bulb for a combined brake and tail light.',[['Cap','BAY15d'],['Power','21/5 W'],['Voltage','12 V']],U('match the cap and voltage to your old bulb'));
+  put('svet','Lumeby','W5W sidelight bulbs, 12 V 5 W, pack of 10','LB-W5',4.95,NONE,'Bulbs','6 months','Aftermarket','Capless bulbs for sidelights and number plate lights.',[['Cap','W2.1x9.5d'],['Power','5 W'],['Pack size','10']],U('match the cap and voltage to your old bulb'));
+  put('svet','Lumeby','Spare bulb kit, H7, 12 V','LB-KIT7',8.95,NONE,'Bulb kits','6 months','Aftermarket','One of each common bulb and spare fuses in a case. Handy for driving in Europe.',[['Includes','H7, P21W, PY21W, P21/5W, W5W, fuses'],['Voltage','12 V']],U('only for cars with H7 headlights'));
+  put('svet','Lumeby','Headlight restoration kit','HR-1',14.95,NONE,'Lamp care','12 months','Aftermarket','Sanding discs, polish and sealant for cloudy plastic headlights.',[['Includes','Discs, pad, polish, sealant'],['Treats','2 headlights']],U('plastic headlight lenses'));
+  put('masla','Oakmere','Fully synthetic engine oil 5W-40, 5 litres','OM-540',29.95,NONE,'Engine oils','12 months','Aftermarket','Fully synthetic oil for petrol and diesel engines that need a 5W-40 grade.',[['Viscosity','5W-40'],['Base','Fully synthetic'],['Volume','5 litres']],U('check the grade and approval in your handbook'));
+  put('masla','Oakmere','Fully synthetic engine oil 0W-20, 5 litres','OM-020',38.95,NONE,'Engine oils','12 months','Aftermarket','Thin oil for newer petrol and hybrid engines that need a 0W-20 grade.',[['Viscosity','0W-20'],['Base','Fully synthetic'],['Volume','5 litres']],U('check the grade and approval in your handbook'));
+  put('masla','Oakmere','Antifreeze and coolant, ready to use, 5 litres','OM-AF5',13.95,NONE,'Coolant','12 months','Aftermarket','Protects down to −36 °C. Never open a hot cooling system.',[['Volume','5 litres'],['Protects to','−36 °C']],U('check the coolant type in your handbook'));
+  put('masla','Oakmere','Automatic gearbox fluid, 1 litre','OM-ATF1',9.95,NONE,'Gear oils','12 months','Aftermarket','For topping up automatic gearboxes and some power steering systems.',[['Volume','1 litre'],['Type','Multi-vehicle']],U('check the fluid type in your handbook'));
+  put('masla','Oakmere','Diesel exhaust fluid, 10 litres','OM-DEF10',14.95,NONE,'Diesel exhaust fluid','12 months','Aftermarket','Urea solution for diesel cars with a separate blue filler. Never pour it into the fuel tank.',[['Volume','10 litres'],['Includes','Pouring spout']],U('diesel cars with an exhaust fluid tank'));
+  put('masla','Oakmere','Brake cleaner spray, 500 ml','OM-BC500',3.95,NONE,'Workshop sprays','12 months','Aftermarket','Removes oil and brake dust and leaves no residue.',[['Volume','500 ml']],U('general workshop use'));
+  put('masla','Oakmere','Multi-purpose grease, 400 g cartridge','OM-G400',4.95,NONE,'Greases','12 months','Aftermarket','Lithium grease for hinges, joints and bearings.',[['Weight','400 g'],['Type','Lithium']],U('general workshop use'));
+  put('masla','Oakmere','De-icer spray, 600 ml','OM-DI600',3.45,NONE,'Screenwash','12 months','Aftermarket','Clears ice from the windscreen and frozen locks.',[['Volume','600 ml']],U('any windscreen'));
+  put('masla','Oakmere','Penetrating oil spray, 400 ml','OM-PO400',4.45,NONE,'Workshop sprays','12 months','Aftermarket','Frees rusted nuts and bolts.',[['Volume','400 ml']],U('general workshop use'));
 })();
 
 window.TIPS = {"dvig": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "rashod": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "podvesk": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "kuzov": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "elektr": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "tormoz": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "instr": "Check the size and the part number before you order.", "kpp": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "svet": "Match the cap type and the voltage to your old bulb before you order.", "masla": "Check the grade in your owner’s handbook before you order."};
@@ -3268,11 +3317,12 @@ const CARS=window.CARS,POPULAR=window.POPULAR_MAKES,fitsRow=window.fitsRow,years
 
 
 const IMG = {};
+RAW.forEach(function(r){ const k = window.kindOf(r[4]); if(window.PHOTOS.indexOf(k)>=0) IMG[r[0]] = 'photos/'+k+'.webp'; });
 
 function makeImg(id,pct){
   const src = IMG[id];
   if(!src) return null;
-  return React.createElement('img',{src:src,alt:'',style:{maxWidth:pct+'%',maxHeight:pct+'%',objectFit:'contain',mixBlendMode:'multiply'}});
+  return React.createElement('img',{src:src,alt:'',loading:'lazy',decoding:'async',style:{maxWidth:pct+'%',maxHeight:pct+'%',objectFit:'contain',mixBlendMode:'multiply'}});
 }
 const PRODUCTS = RAW.map(function(r){
   return {id:r[0],cat:r[1],brand:r[2],name:r[3],oem:r[4],price:r[5],old:r[6],qty:r[7],days:r[8],side:r[9],type:r[10],warranty:r[11],orig:r[12],pop:r[13],desc:r[14],specs:r[15]};
@@ -3692,6 +3742,8 @@ class Component extends DCLogic {
       orderNumber:s.orderNo, orderLead:s.orderLead, hasOrderLead:!!s.orderLead,
       submitOrder:function(){
         if(!(s.items.length>0 && s.orderName.trim().length>1 && s.orderPhone.replace(/\D/g,'').length>=10)) return;
+        // what was bought leaves the shelf
+        s.items.forEach(function(it){ const p = byId(it.id); if(p.qty>0){ p.qty -= it.n; if(!p.qty) p.days = 2; } });
         self.setState({ordered:true,orderLead:lead,waySwitched:false,orderNo:'CP-'+(4820+s.items.length+self.cartCount()),items:[],cartKey:s.cartKey+1,orderName:'',orderPhone:'',orderComment:''});
         toTop();
       },
