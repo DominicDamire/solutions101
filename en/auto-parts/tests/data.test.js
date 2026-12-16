@@ -29,6 +29,15 @@ test('every photo in the list is really there, and belongs to a part', () => {
     assert.ok(PARTS.some(p => p.kind === k), k + ' is nobody’s photo');
   }
 });
+test('a shelf opens with parts that have a photo, and never two of a kind side by side while there is a choice', () => {
+  const pop = new Map(w.RAW.map(r => [r[0], r[13]])), items = PARTS.map(p => ({ ...p, oem: p.no, pop: pop.get(p.id) })), photo = p => w.PHOTOS.includes(p.kind);
+  for (const c of ['all', ...cats]) {
+    const shelf = w.shopOrder(items.filter(p => c === 'all' || p.cat === c)), shown = shelf.filter(photo), first = shelf.slice(0, 12);
+    assert.deepEqual(shelf.slice(0, shown.length).filter(p => !photo(p)), [], c + ': a part without a photo is ahead of one with');
+    const kinds = new Set(shown.map(p => p.kind)).size;
+    if (kinds) assert.equal(new Set(first.map(p => p.kind)).size >= Math.min(12, kinds), true, c + ': the first page repeats a kind too early');
+  }
+});
 if (process.env.KINDS) for (const k of new Set(PARTS.map(p => p.kind))) if (!w.PHOTOS.includes(k)) {
   const of = PARTS.filter(p => p.kind === k); console.log('| `' + k + '.webp` | ' + of[0].name.split(' for ')[0] + ' | ' + of.length + ' | ' + of.slice(0, 3).map(p => p.no).join(', ') + ' |');
 }

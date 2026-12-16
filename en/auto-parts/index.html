@@ -1922,6 +1922,8 @@
 
 /* ---- catalog data (moved out of .dc.html) ---- */
 window.CATS = [["dvig", "Engine parts", "M3 12h3V9h3V7h6v3h3l3 3v5H3zM9 7V5h6v2"], ["rashod", "Fixings and trim clips", "M4 6h16M4 12h10M4 18h16M17 10l3 3-3 3"], ["podvesk", "Suspension", "M8 3v6l-3 3v9M16 3v6l3 3v9M8 12h8M6 15h12"], ["kuzov", "Body and protection", "M3 16l2-6h14l2 6zM6 16v3M18 16v3M8 10l1-4h6l1 4"], ["elektr", "Electrical", "M3 8h18v10H3zM7 8V5h4v3M14 12h4M16 10v4"], ["tormoz", "Brakes", "M12 2a10 10 0 100 20 10 10 0 000-20M12 8a4 4 0 100 8 4 4 0 000-8"], ["instr", "Tools", "M14 7l3 3-7 7-3-3zM17 10l4-4-3-3-4 4M3 21l4-1 1-4"], ["kpp", "Gearbox and transmission", "M12 3a9 9 0 100 18 9 9 0 000-18M12 8a4 4 0 100 8 4 4 0 000-8M12 3v5M21 12h-5"], ["svet", "Bulbs and lighting", "M9 18h6M10 21h4M12 3a6 6 0 00-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 00-4-10z"], ["masla", "Oils and fluids", "M6 8h9l4 4v6H6zM9 4h4v4H9zM3 12h3"]];
+window.CATALT = {dvig:'Spark plugs and leads on an engine',rashod:'Bolts, clips and clamps on a workshop floor',podvesk:'Mechanic holding a suspension strut',kuzov:'Car masked up for painting',elektr:'Mechanic fitting a car battery',
+  tormoz:'Drilled brake disc on a hub',instr:'Spanners on a red workshop wall',kpp:'Gears inside a gearbox',svet:'Car headlight, close up',masla:'Golden oil being poured'};
 window.CATNAME = {}; window.CATICON = {};
 window.CATS.forEach(function(c){ window.CATNAME[c[0]]=c[1]; window.CATICON[c[0]]=c[2]; });
 
@@ -2122,12 +2124,21 @@ window.RAW = [];
 // fitment per part: rows as described above fitsRow, or ["Universal", note] for parts that aren't car-specific
 window.FITS = {};
 // Photos go by KIND of part, so every brake disc shows the same brake disc. photos/<kind>.webp exists for the kinds
-// listed in PHOTOS; any other kind keeps its line drawing. The kind is the start of the part number (BMW-US8: its end).
-window.PHOTOS = ['brake-disc', 'hk-18', 'nb-120', 'oil-filter', 'spark-plug', 'ss-94'];
+// listed in PHOTOS; any other kind shows a small photo of its category, marked "No photo yet". The kind is the start of
+// the part number (BMW-US8: its end). Who took each photo: photos/SOURCES.md.
+window.PHOTOS = ['air-filter', 'brake-disc', 'car-battery', 'clutch-kit', 'hk-18', 'mirror-glass', 'nb-120', 'oil-filter', 'shock-absorber', 'spark-plug', 'ss-94', 'wiper-blades'];
 const KINDS = {FBP:'brake-pads',RBP:'brake-pads',RBS:'brake-shoes',FBD:'brake-disc',OFP:'oil-filter',OFD:'oil-filter',AF:'air-filter',CF:'cabin-filter',SP:'spark-plug',
   ARL:'anti-roll-bar-link',TRE:'track-rod-end',FSA:'shock-absorber',RSA:'shock-absorber',MGL:'mirror-glass',MGR:'mirror-glass',WAL:'wheel-arch-liners',CK:'clutch-kit',VB:'car-battery',WB:'wiper-blades',TC:'trim-clips',US8:'undertray-screws',
   'OM-530':'engine-oil-5-litre','OM-1040':'engine-oil-5-litre','OM-540':'engine-oil-5-litre','OM-020':'engine-oil-5-litre'};
 window.kindOf = function(code){ const a = code.split('-'); return KINDS[code] || KINDS[a[0]] || KINDS[a[1]] || code.toLowerCase(); };
+// Shop window order: parts with a photo first, then the most popular of every kind, the second most popular of every kind, and so on.
+window.shopOrder = function(list){
+  const turn = {}, key = new Map();
+  list.slice().sort(function(a,b){ return b.pop-a.pop; }).forEach(function(p){
+    const k = window.kindOf(p.oem); turn[k] = (turn[k]||0)+1; key.set(p,(window.PHOTOS.indexOf(k)<0?1e6:0)+turn[k]);
+  });
+  return list.slice().sort(function(a,b){ return key.get(a)-key.get(b) || b.pop-a.pop; });
+};
 (function(){
   let n = 0;
   const STOCK = [12,5,8,0,24,3,6,15,2,0,9,4,18], NONE = 'Not side-specific';
@@ -2402,6 +2413,14 @@ input[type=range][data-rng]::-webkit-slider-thumb{pointer-events:auto;-webkit-ap
 input[type=range][data-rng]::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(20,20,20,.35);cursor:grab;background:#E01F26}
 input[type=range][data-rng="max"]::-webkit-slider-thumb{background:#141414}
 input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
+.hero-pic{position:absolute;left:0;top:110px;width:100%;height:470px;object-fit:cover;object-position:30% 50%;opacity:.6;-webkit-mask-image:linear-gradient(transparent,#000 22% 62%,transparent);mask-image:linear-gradient(transparent,#000 22% 62%,transparent)}
+@media(min-width:1000px){
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,500px)!important}
+  .hero-pic{left:auto;right:0;top:0;width:76%;height:100%;object-position:0 46%;opacity:1;-webkit-mask-image:linear-gradient(90deg,transparent 4%,rgba(0,0,0,.3) 20%,#000 40%);mask-image:linear-gradient(90deg,transparent 4%,rgba(0,0,0,.3) 20%,#000 40%)}
+}
+.tile-pic{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:#EDEDF0;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.tile:hover .tile-pic{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){.tile:hover .tile-pic{transform:none}}
 @keyframes shimmer{0%{background-position:-200px 0}100%{background-position:400px 0}}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -2468,8 +2487,8 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <div>
   <section style="background:#141414;background-image:radial-gradient(circle at 18% 8%,rgba(224,31,38,.35),transparent 46%),repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px);position:relative;overflow:hidden">
-    
-    <div style="max-width:1320px;margin:0 auto;padding:52px 20px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:44px;align-items:center">
+    <img class="hero-pic" src="photos/hero.webp" width="1920" height="1120" fetchpriority="high" alt="A red car with its bonnet open, up on a lift in a workshop">
+    <div class="hero-in" style="max-width:1320px;margin:0 auto;padding:52px 20px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:44px;align-items:center;position:relative">
       <div style="max-width:520px">
         <div style="display:inline-flex;align-items:center;gap:8px;background:#E01F26;padding:5px 11px;margin-bottom:20px">
           <span style="font:600 11px 'Manrope',sans-serif;letter-spacing:.16em;color:#fff;text-transform:uppercase">Demoford · Exampleshire</span>
@@ -2477,14 +2496,14 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         
         <h1 style="font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(38px,5.2vw,64px);line-height:1.14;letter-spacing:.018em;text-transform:uppercase;color:#fff;margin:0 0 18px"><span style="color:#E01F26">Car parts</span><br><span style="white-space:nowrap">that fit your</span><br><span style="white-space:nowrap">make, model</span><br>and engine</h1><p style="font:500 16.5px/1.55 'Manrope',sans-serif;color:#b9b9c2;margin:0 0 26px;max-width:430px;text-wrap:pretty">Search by VIN, by car or by part number. Order for UK delivery, or collect from 1 Station Road, Demoford.</p>
         <div style="display:flex;flex-wrap:wrap;gap:26px">
-          <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">{{ makeCount }}</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#7d7d88;margin-top:4px">car makes</div></div>
-          <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">2–5 days</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#7d7d88;margin-top:4px">for special orders</div></div>
-          <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">14 days</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#7d7d88;margin-top:4px">to return a part</div></div>
+          <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">{{ makeCount }}</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#a9a9b4;margin-top:4px">car makes</div></div>
+          <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">2–5 days</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#a9a9b4;margin-top:4px">for special orders</div></div>
+          <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">14 days</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#a9a9b4;margin-top:4px">to return a part</div></div>
         </div>
       </div>
 
       <div id="poisk">
-      <div style="font:700 11px 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#b9b9c2;margin-bottom:10px">Find your parts</div>
+      <div style="font:700 11px 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:10px">Find your parts</div>
       <div style="background:#fff;border-top:4px solid #E01F26;box-shadow:0 24px 60px rgba(0,0,0,.45)">
         <div style="display:flex;border-bottom:1px solid #E4E4E8">
           <button onClick="{{ tabCar }}" aria-pressed="{{ isTabCar }}" style="flex:1;background:{{ tabCarBg }};color:{{ tabCarFg }};border:none;border-right:1px solid #E4E4E8;padding:15px 10px;cursor:pointer;font:700 12.5px 'Manrope',sans-serif;letter-spacing:.07em;text-transform:uppercase;transition:background .16s,color .16s">By car</button>
@@ -2647,7 +2666,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         </div>
       </div>
       </div>
-    </div><div style="height:26px;background:#E01F26;clip-path:polygon(0 100%,100% 0,100% 100%)"></div>
+    </div><div style="height:26px;background:#E01F26;clip-path:polygon(0 100%,100% 0,100% 100%);position:relative"></div>
   </section>
 
   <section style="max-width:1320px;margin:0 auto;padding:56px 20px 10px">
@@ -2656,11 +2675,11 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
       <span style="height:2px;flex:1;background:#E4E4E8"></span>
       <button type="button" class="b" onClick="{{ goCatalogAll }}" style="font:700 12px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#E01F26">See all parts →</button>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(236px,calc(50% - 6px)),1fr));gap:12px">
       <sc-for list="{{ categories }}" as="c" hint-placeholder-count="12">
-        <button type="button" class="b" onClick="{{ c.open }}" style="width:100%;border:1px solid #E4E4E8;background:#fff;padding:18px 16px;display:flex;flex-direction:column;gap:14px;min-height:118px;transition:border-color .18s,box-shadow .18s,transform .18s" style-hover="border-color:#E01F26;box-shadow:0 8px 20px rgba(20,20,20,.09);transform:translateY(-2px)">
-          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#E01F26" stroke-width="1.4" stroke-linecap="round"><path sc-camel-d="{{ c.icon }}"></path></svg>
-          <div>
+        <button type="button" class="b tile" onClick="{{ c.open }}" aria-label="{{ c.label }}" style="width:100%;border:1px solid #E4E4E8;background:#fff;display:flex;flex-direction:column;transition:border-color .18s,box-shadow .18s,transform .18s" style-hover="border-color:#E01F26;box-shadow:0 8px 20px rgba(20,20,20,.09);transform:translateY(-2px)">
+          <span style="display:block;position:relative;overflow:hidden">{{ c.photo }}<span style="position:absolute;left:0;bottom:0;width:40px;height:38px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E01F26" stroke-width="1.5" stroke-linecap="round"><path sc-camel-d="{{ c.icon }}"></path></svg></span></span>
+          <div style="padding:8px 14px 15px 12px">
             <div style="font:700 14px/1.3 'Manrope',sans-serif;color:#141414">{{ c.name }}</div>
             <div style="font:500 12px 'Manrope',sans-serif;color:#8b8b95;margin-top:4px">{{ c.countLabel }}</div>
           </div>
@@ -2828,7 +2847,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
           <sc-for list="{{ page }}" as="p" hint-placeholder-count="9">
             <div style="border:1px solid #E4E4E8;background:#fff;display:flex;flex-direction:column;animation:fadeup .22s ease both;transition:transform .18s,box-shadow .18s,border-color .18s" style-hover="transform:translateY(-4px);box-shadow:0 12px 26px rgba(20,20,20,.13);border-color:#d3d3da">
               <button type="button" class="b in" onClick="{{ p.open }}" aria-label="{{ p.openLabel }}" style="width:100%;position:relative;background:#F4F4F6;border-bottom:1px solid #E4E4E8;height:158px;display:grid;place-items:center">
-                {{ p.photo }}<sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="58" height="58" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ p.icon }}"></path></svg></sc-if>
+                {{ p.photo }}
                 <span style="position:absolute;left:0;top:0;background:#141414;color:#fff;font:700 9px 'Manrope',sans-serif;letter-spacing:.1em;padding:5px 7px;text-transform:uppercase">{{ p.catName }}</span>
               </button>
               <div style="padding:12px 13px 14px;display:flex;flex-direction:column;gap:7px;flex:1">
@@ -2854,7 +2873,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         <div style="display:flex;flex-direction:column;gap:10px">
           <sc-for list="{{ page }}" as="p" hint-placeholder-count="6">
             <div style="border:1px solid #E4E4E8;background:#fff;display:flex;gap:16px;padding:14px;flex-wrap:wrap;animation:fadeup .22s ease both;transition:border-color .18s,box-shadow .18s" style-hover="border-color:#d3d3da;box-shadow:0 8px 18px rgba(20,20,20,.09)">
-              <button type="button" class="b" onClick="{{ p.open }}" aria-label="{{ p.openLabel }}" style="flex:none;width:118px;height:100px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ p.photo }}<sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ p.icon }}"></path></svg></sc-if></button>
+              <button type="button" class="b" onClick="{{ p.open }}" aria-label="{{ p.openLabel }}" style="flex:none;width:118px;height:100px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ p.photoSmall }}</button>
               <div style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px">
                 <div style="font:700 11px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8b8b95">{{ p.brand }} · {{ p.orig }}</div>
                 <button type="button" class="b" onClick="{{ p.open }}" style="width:100%;display:flex;align-items:flex-start;font:700 15.5px/1.3 'Manrope',sans-serif">{{ p.name }}</button>
@@ -2896,14 +2915,9 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
   <div style="display:flex;gap:34px;flex-wrap:wrap;align-items:flex-start">
     <div style="flex:1 1 420px;min-width:300px">
       <div style="border:1px solid #E4E4E8;background:#F4F4F6;aspect-ratio:4/3;display:grid;place-items:center;position:relative">
-        {{ pr.photoBig }}<sc-if value="{{ pr.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="150" height="150" fill="none" stroke="#a0a0aa" stroke-width=".9"><path sc-camel-d="{{ pr.icon }}"></path></svg></sc-if>
+        {{ pr.photoBig }}
         <span style="position:absolute;left:0;top:0;background:#141414;color:#fff;font:700 10px 'Manrope',sans-serif;letter-spacing:.1em;padding:6px 9px;text-transform:uppercase">{{ pr.catName }}</span>
         <span style="position:absolute;right:12px;bottom:12px;font:500 11.5px 'Manrope',sans-serif;color:#9a9aa4">ask for a photo on WhatsApp</span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px">
-        <sc-for list="{{ pr.thumbs }}" as="t" hint-placeholder-count="4">
-          <div style="border:1px solid {{ t.bd }};background:#F4F4F6;aspect-ratio:1;display:grid;place-items:center">{{ t.photo }}<sc-if value="{{ t.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ t.icon }}"></path></svg></sc-if></div>
-        </sc-for>
       </div>
     </div>
 
@@ -3013,7 +3027,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         <tbody>
           <sc-for list="{{ pr.analogs }}" as="a" hint-placeholder-count="4">
             <tr style="border-bottom:1px solid #F0F0F3">
-              <td style="padding:12px 14px"><div style="display:flex;align-items:center;gap:11px"><button type="button" class="b" onClick="{{ a.open }}" aria-label="{{ a.openLabel }}" style="flex:none;width:52px;height:44px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ a.photo }}<sc-if value="{{ a.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ a.icon }}"></path></svg></sc-if></button><div><button type="button" class="b" onClick="{{ a.open }}" aria-label="{{ a.brandLabel }}" style="font:700 13.5px 'Manrope',sans-serif">{{ a.brand }}</button><div style="font:500 12px 'Manrope',sans-serif;color:#8b8b95;margin-top:2px">{{ a.type }}</div></div></div></td>
+              <td style="padding:12px 14px"><div style="display:flex;align-items:center;gap:11px"><button type="button" class="b" onClick="{{ a.open }}" aria-label="{{ a.openLabel }}" style="flex:none;width:52px;height:44px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ a.photoSmall }}</button><div><button type="button" class="b" onClick="{{ a.open }}" aria-label="{{ a.brandLabel }}" style="font:700 13.5px 'Manrope',sans-serif">{{ a.brand }}</button><div style="font:500 12px 'Manrope',sans-serif;color:#8b8b95;margin-top:2px">{{ a.type }}</div></div></div></td>
               <td style="padding:12px 14px;font:500 13px 'JetBrains Mono',monospace;white-space:nowrap;color:#E01F26">{{ a.oem }}</td>
               <td style="padding:12px 14px">
                 <sc-if value="{{ a.inStock }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;white-space:nowrap;font:700 11px 'Manrope',sans-serif;color:#1E9E5A;background:#E8F6EE;padding:4px 8px">{{ a.stockLabel }}</span></sc-if>
@@ -3040,7 +3054,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">
       <sc-for list="{{ pr.related }}" as="p" hint-placeholder-count="4">
         <div style="border:1px solid #E4E4E8;background:#fff;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s" style-hover="transform:translateY(-4px);box-shadow:0 12px 26px rgba(20,20,20,.13)">
-          <button type="button" class="b in" onClick="{{ p.open }}" aria-label="{{ p.openLabel }}" style="width:100%;background:#F4F4F6;border-bottom:1px solid #E4E4E8;height:130px;display:grid;place-items:center">{{ p.photo }}<sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ p.icon }}"></path></svg></sc-if></button>
+          <button type="button" class="b in" onClick="{{ p.open }}" aria-label="{{ p.openLabel }}" style="width:100%;background:#F4F4F6;border-bottom:1px solid #E4E4E8;height:130px;display:grid;place-items:center">{{ p.photo }}</button>
           <div style="padding:12px 13px 14px;display:flex;flex-direction:column;gap:6px;flex:1">
             <div style="font:700 11px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8b8b95">{{ p.brand }}</div>
             <button type="button" class="b" onClick="{{ p.open }}" style="width:100%;display:flex;align-items:flex-start;font:600 13.5px/1.35 'Manrope',sans-serif;min-height:36px">{{ p.name }}</button>
@@ -3204,7 +3218,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         </sc-if>
         <sc-for list="{{ cartRows }}" as="r" hint-placeholder-count="0">
           <div style="border:1px solid #E4E4E8;background:#fff;padding:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
-            <button type="button" class="b" onClick="{{ r.open }}" aria-label="{{ r.openLabel }}" style="flex:none;width:92px;height:80px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ r.photo }}<sc-if value="{{ r.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ r.icon }}"></path></svg></sc-if></button>
+            <button type="button" class="b" onClick="{{ r.open }}" aria-label="{{ r.openLabel }}" style="flex:none;width:92px;height:80px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ r.photoSmall }}</button>
             <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:5px">
               <div style="font:700 11px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8b8b95">{{ r.brand }}</div>
               <button type="button" class="b" onClick="{{ r.open }}" style="width:100%;display:flex;align-items:flex-start;font:700 14.5px/1.35 'Manrope',sans-serif">{{ r.name }}</button>
@@ -3304,6 +3318,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
   <div style="border-top:1px solid #2a2a2a">
     <div style="max-width:1320px;margin:0 auto;padding:16px 20px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;font:500 12px 'Manrope',sans-serif;color:#6f6f79">
       <span>Company no. 00000000 · VAT no. GB 000 0000 00</span>
+      <a href="photos/credits.html" style="color:#9a9aa4;text-decoration:underline">Photo credits</a>
       <span>© 2026 Cogsby Car Parts. Demo shop: orders are not real</span>
     </div>
   </div>
@@ -3316,13 +3331,12 @@ const CATS=window.CATS,CATNAME=window.CATNAME,CATICON=window.CATICON,RAW=window.
 const CARS=window.CARS,POPULAR=window.POPULAR_MAKES,fitsRow=window.fitsRow,yearsOf=window.yearsOf,enginesOf=window.enginesOf;
 
 
-const IMG = {};
-RAW.forEach(function(r){ const k = window.kindOf(r[4]); if(window.PHOTOS.indexOf(k)>=0) IMG[r[0]] = 'photos/'+k+'.webp'; });
-
-function makeImg(id,pct){
-  const src = IMG[id];
-  if(!src) return null;
-  return React.createElement('img',{src:src,alt:'',loading:'lazy',decoding:'async',style:{maxWidth:pct+'%',maxHeight:pct+'%',objectFit:'contain',mixBlendMode:'multiply'}});
+// a true photo of the part, or a small photo of its category that says there is no photo of the part itself
+function makeImg(p,pct,small){
+  const k = window.kindOf(p.oem), h = React.createElement;
+  if(window.PHOTOS.indexOf(k)>=0) return h('img',{src:'photos/'+k+'.webp',alt:p.name,width:900,height:675,loading:'lazy',decoding:'async',style:{width:'auto',height:'auto',maxWidth:pct+'%',maxHeight:pct+'%',objectFit:'contain',mixBlendMode:'multiply'}});
+  const pic = h('img',{key:'i',src:'photos/cat-'+p.cat+'.webp',alt:'',width:560,height:350,loading:'lazy',decoding:'async',style:{display:'block',width:'100%',height:'auto',opacity:.62,filter:'saturate(.45)'}});
+  return h('span',{style:{display:'block',width:small?'78%':'50%',maxWidth:300}},pic,small?null:h('span',{key:'t',style:{display:'block',marginTop:8,textAlign:'center',font:"600 11px 'Manrope',sans-serif",color:'#6b6b75'}},'No photo yet'));
 }
 const PRODUCTS = RAW.map(function(r){
   return {id:r[0],cat:r[1],brand:r[2],name:r[3],oem:r[4],price:r[5],old:r[6],qty:r[7],days:r[8],side:r[9],type:r[10],warranty:r[11],orig:r[12],pop:r[13],desc:r[14],specs:r[15]};
@@ -3520,8 +3534,7 @@ class Component extends DCLogic {
     return {
       id:p.id, brand:p.brand, name:p.name, oem:p.oem, orig:p.orig,
       catName:CATNAME[p.cat], icon:CATICON[p.cat],
-      img:IMG[p.id]||null, hasImg:!!IMG[p.id], noImg:!IMG[p.id],
-      photo:makeImg(p.id,86), photoBig:makeImg(p.id,82),
+      photo:makeImg(p,88), photoSmall:makeImg(p,88,true), photoBig:makeImg(p,88),
       priceFmt:money(p.price), hasOld:p.old>0, oldFmt:p.old>0?money(p.old):'',
       inStock:p.qty>0, onOrder:p.qty===0,
       stockLabel: p.qty>0 ? (p.qty+' in stock') : ('To order: '+p.days+'–'+(p.days+1)+' days'),
@@ -3548,7 +3561,7 @@ class Component extends DCLogic {
     const base = (cq || s.cat==='all') ? POOL.slice() : catProducts;
     let results = base.filter(function(p){ return self.matches(p); });
     if(cq) results = results.filter(function(p){ return textHit(p,cq); });
-    if(s.sort==='pop') results.sort(function(a,b){ return b.pop-a.pop; });
+    results = window.shopOrder(results); // the other sorts keep this order among equals
     if(s.sort==='cheap') results.sort(function(a,b){ return a.price-b.price; });
     if(s.sort==='exp') results.sort(function(a,b){ return b.price-a.price; });
     if(s.sort==='fast') results.sort(function(a,b){ return (a.qty>0?0:a.days)-(b.qty>0?0:b.days); });
@@ -3631,14 +3644,13 @@ class Component extends DCLogic {
     const pd = this.deco(p);
     const inCart = s.items.filter(function(it){ return it.id===p.id; }).reduce(function(t,it){ return t+it.n; },0);
     const spare = Math.max(0,limitOf(p)-inCart), qty = Math.min(s.qty,Math.max(1,spare)), qtyAtMax = qty>=spare;
-    const analogs = POOL.filter(function(x){ return x.cat===p.cat && x.id!==p.id && sharesCar(p,x); }).slice(0,4).map(function(x){ return self.deco(x); });
+    const analogs = window.shopOrder(POOL.filter(function(x){ return x.cat===p.cat && x.id!==p.id && sharesCar(p,x); })).slice(0,4).map(function(x){ return self.deco(x); });
     const relCats = {dvig:'masla',rashod:'rashod',podvesk:'tormoz',kuzov:'svet',elektr:'dvig',tormoz:'podvesk',instr:'rashod',kpp:'dvig',svet:'kuzov',masla:'dvig'};
-    const related = POOL.filter(function(x){ return x.cat===(relCats[p.cat]||'rashod') && x.id!==p.id && sharesCar(p,x); }).slice(0,4).map(function(x){ return self.deco(x); });
+    const related = window.shopOrder(POOL.filter(function(x){ return x.cat===(relCats[p.cat]||'rashod') && x.id!==p.id && sharesCar(p,x); })).slice(0,4).map(function(x){ return self.deco(x); });
     const fitRows = FITS[p.id].map(function(r){
       const hit = fitsRow(r,s.car);
       return {brand:r[0],model:r[1],bg:hit?'#E8F6EE':'#fff',fg:hit?'#14663c':'#141414'};
     });
-    const thumbs = [0,1,2,3].map(function(i){ return {icon:CATICON[p.cat],img:IMG[p.id]||null,hasImg:!!IMG[p.id],noImg:!IMG[p.id],photo:makeImg(p.id,86),bd:i===0?'#E01F26':'#E4E4E8'}; });
 
     // part search suggestions
     const q = s.partQ.trim().toUpperCase();
@@ -3656,7 +3668,9 @@ class Component extends DCLogic {
     const engines = enginesOf(s.brand,s.model,s.year);
 
     const catList = CATS.map(function(c){
-      return {name:c[1],icon:c[2],countLabel:(function(n){ return n===1 ? '1 part' : n+' parts'; })(POOL.filter(function(p){ return p.cat===c[0]; }).length),open:function(){ self.openCat(c[0]); }};
+      const n = POOL.filter(function(p){ return p.cat===c[0]; }).length, countLabel = n===1 ? '1 part' : n+' parts';
+      return {name:c[1],icon:c[2],countLabel:countLabel,label:c[1]+', '+countLabel,
+        photo:React.createElement('img',{className:'tile-pic',src:'photos/cat-'+c[0]+'.webp',alt:window.CATALT[c[0]],width:560,height:350,loading:'lazy',decoding:'async'}),open:function(){ self.openCat(c[0]); }};
     });
 
     const vinLen = s.vin.length;
@@ -3874,7 +3888,7 @@ class Component extends DCLogic {
       showMore:function(){ self.setState(function(st){ return {limit:st.limit+12}; }); },
 
       pr:Object.assign({},pd,{
-        fitRows:fitRows, specs:[{k:'Brand',v:p.brand},{k:'Part number',v:p.oem},{k:'Category',v:CATNAME[p.cat]},{k:'Warranty',v:p.warranty}].concat(p.specs.map(function(sp){return {k:sp[0],v:sp[1]};})), analogs:analogs, related:related, thumbs:thumbs,
+        fitRows:fitRows, specs:[{k:'Brand',v:p.brand},{k:'Part number',v:p.oem},{k:'Category',v:CATNAME[p.cat]},{k:'Warranty',v:p.warranty}].concat(p.specs.map(function(sp){return {k:sp[0],v:sp[1]};})), analogs:analogs, related:related,
         desc:p.desc, tip:TIPS[p.cat],
         hasAnalogs:analogs.length>0, hasRelated:related.length>0,
         collectLine:p.qty>0 ? 'free, same day if in stock' : 'free, once the part reaches us in '+leadOf(p),
