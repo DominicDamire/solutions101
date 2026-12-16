@@ -107,7 +107,7 @@ const pages = {
         ${roomPicture(ev.room)}
         <div class="more"><section><h2>About this event</h2><div>${paras(ev.about)}</div></section>
         <section><h2>${ev.free ? 'Price' : 'Prices'}</h2><div>${ev.free ? html`<p>Free, but please book so we know how many chairs to put out.</p>` : html`<table class="prices"><caption class="vh">Ticket prices</caption><thead class="vh"><tr><th scope="col">Ticket</th><th scope="col">Price</th></tr></thead><tbody>${Hall.prices(ev).map(p => html`<tr><th scope="row">${p.label}${p.note ? html`<span>${p.note}</span>` : ''}</th><td>${p.pence ? Hall.money(p.pence) : 'Free'}</td></tr>`)}</tbody></table><p>There is no booking fee. You can cancel for a full refund until the event starts.</p>`}</div></section>
-        <section><h2>Access</h2><div><p>You can reach the ${room.name} without using steps.</p>${ev.access.length ? html`<ul>${ev.access.map(a => html`<li><strong>${Hall.ACCESS[a]}.</strong> ${HELP[a]}</li>`)}</ul>` : ''}<p><a href="visit.html#access">More about access at the hall</a></p></div></section>
+        <section><h2>Access</h2><div><p>You can reach the ${room.name} without using steps.</p>${ev.access.length ? html`<ul>${ev.access.map(a => html`<li><strong>${Hall.ACCESS[a]}.</strong> ${HELP[a]}</li>`)}</ul>` : ''}<p class="links"><a href="visit.html#access">More about access at the hall</a></p></div></section>
         ${others.length ? html`<section><h2>Other dates</h2><div><ul class="links">${others.map(e => html`<li><a href="${url('event', { id: e.id })}">${nb(Hall.day(e.date))}, ${Hall.time(e.start)}</a> ${tag(Hall.state(db, e, now()))}</li>`)}</ul></div></section>` : ''}</div></article>`);
     };
     await draw(); Store.watch(draw);

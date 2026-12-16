@@ -65,7 +65,7 @@ Tests carry the same letters as the criteria: `tests/logic.test.js` for the rule
 - E3. Every control has a name that matches its visible text. Every picture is either described or hidden.
 - E4. Text contrast is at least 4.5 to 1, or 3 to 1 for large text and for the edges of controls.
 - E5. At 320 pixels wide, which is 400% zoom on a 1280-pixel screen, nothing scrolls sideways and nothing is lost. The calendar becomes a list of days.
-- E6. Every target is at least 44 pixels tall, or is a link inside a sentence. Body text is at least 18 pixels.
+- E6. Links, buttons and fields are at least 44 pixels tall to press, or sit inside a sentence. Tick boxes are at least 28, and their words can be pressed too. Body text is at least 18 pixels.
 - E7. Movement stops when the visitor asks for reduced motion.
 - E8. Colour is never the only signal.
 - E9. There is no time limit on booking.

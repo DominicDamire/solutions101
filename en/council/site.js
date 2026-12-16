@@ -20,6 +20,12 @@ const My = {
 
 const nb = s => String(s).replace(/(\d) (?=[A-Z])/g, '$1 '); // keeps "18 December" and "ZZ99 2AB" on one line
 const plate = (name, small) => html`<span class="plate" style="--len:${Math.max(...name.split(' ').map(w => w.length))}">${name}${small ? html`<small>${nb(small)}</small>` : ''}</span>`;
+const priceFrom = ev => {
+  if (ev.free) return 'Free';
+  const p = Hall.prices(ev).filter(x => x.id !== 'companion').map(x => x.pence);
+  if (!p.length) return 'Price to come';
+  return Math.min(...p) === Math.max(...p) ? Hall.money(p[0]) : `${Hall.money(Math.min(...p))} to ${Hall.money(Math.max(...p))}`;
+};
 const dayBlock = iso => html`<p class="day">${Hall.DAYS[Hall.dow(iso)].slice(0, 3)}<b>${+iso.slice(8)}</b>${Hall.MONTHS[+iso.slice(5, 7) - 1].slice(0, 3)}</p>`;
 const reported = r => nb(C.short(Hall.uk(r.at).date));
 const problemUrl = r => url('problem', { ref: r.ref });

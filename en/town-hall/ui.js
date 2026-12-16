@@ -13,12 +13,6 @@ const photo = (room, alt) => { const [name, w, h, text] = PHOTOS[room] || OUTSID
 const roomPicture = room => html`<figure class="room">${photo(room)}<figcaption>${plate(PHOTOS[room] ? Hall.ROOMS[room].name : 'Town Hall')}</figcaption></figure>`;
 
 const tag = s => html`<span class="state ${s.id}">${s.text}</span>`;
-const priceFrom = ev => {
-  if (ev.free) return 'Free';
-  const p = Hall.prices(ev).filter(x => x.id !== 'companion').map(x => x.pence);
-  if (!p.length) return 'Price to come';
-  return Math.min(...p) === Math.max(...p) ? Hall.money(p[0]) : `${Hall.money(Math.min(...p))} to ${Hall.money(Math.max(...p))}`;
-};
 // The council's list of dates, as on the home page. Staff see the same one as a preview.
 const eventRow = (db, ev, now, level = 'h3', link = true) => {
   const s = Hall.state(db, ev, now), known = ev.date && Hall.isDate(ev.date), H = new Safe(level), hidden = html`<span class="vh"> for ${ev.title}${known ? `, ${C.short(ev.date)}` : ''}</span>`;

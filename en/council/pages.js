@@ -80,7 +80,7 @@ const PAGE = {
       const db = await Events.read(), t = Date.now();
       const next = db.events.filter(e => e.status === 'published' && !Hall.started(e, t) && Hall.left(db, e)).sort((a, b) => a.date + a.start < b.date + b.start ? -1 : 1).slice(0, 4);
       const to = (p, e) => `${HALL}${p}.html?id=${encodeURIComponent(e.id)}`;
-      put($('.listing'), next.map(e => html`<li>${dayBlock(e.date)}<div><h3><a href="${to('event', e)}">${e.title}</a></h3><p>${e.strap}</p><p class="soft">${Hall.time(e.start)}, ${Hall.ROOMS[e.room].name}</p></div><p class="act"><b>${e.free ? 'Free' : Hall.money(e.full)}</b><a class="button small" href="${to('book', e)}">Book tickets<span class="vh"> for ${e.title}</span></a></p></li>`));
+      put($('.listing'), next.map(e => html`<li>${dayBlock(e.date)}<div><h3><a href="${to('event', e)}">${e.title}</a></h3><p>${e.strap}</p><p class="soft">${Hall.time(e.start)}, ${Hall.ROOMS[e.room].name}</p></div><p class="act"><b>${priceFrom(e)}</b><a class="button small" href="${to('book', e)}">${e.free ? 'Book a place' : 'Book tickets'}<span class="vh"> for ${e.title}</span></a></p></li>`));
     };
     Store.watch(streetParts);
     return Promise.all([streetParts(), events()]);
