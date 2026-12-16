@@ -18,6 +18,7 @@ We cropped the photos, adjusted their colour, and cut most of the parts out of t
 | hero.webp | https://commons.wikimedia.org/wiki/File:Classic_car_restoration_project_taking_place_in_a_garage_with_focus_on_an_orange_Beetle_car.jpg | Ivan Radic (Shixart1985) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | air-filter.webp | https://commons.wikimedia.org/wiki/File:Filtro_aria_pannello.JPG | Elwood | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
 | anti-roll-bar-link.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
+| as-3.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | brake-disc.webp | https://www.pexels.com/photo/4022543/ | Jae Park | [Pexels License](https://www.pexels.com/license/) |
 | brake-pads.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | brake-shoes.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
@@ -27,10 +28,15 @@ We cropped the photos, adjusted their colour, and cut most of the parts out of t
 | engine-oil-5-litre.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | fa-120.webp | https://www.pexels.com/photo/4617591/ | Maxi Gagliano | [Pexels License](https://www.pexels.com/license/) |
 | hk-18.webp | https://www.pexels.com/photo/5691647/ | Ksenia Chernaya | [Pexels License](https://www.pexels.com/license/) |
+| jl-25.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
+| lb-c5.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | lb-h1.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | lb-h11.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | lb-h4.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | lb-h7.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
+| lb-p21.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
+| lb-py21.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
+| lb-w5.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | mirror-glass.webp | https://commons.wikimedia.org/wiki/File:Lone_tree_-_Flickr_-_eye_of_einstein.jpg | Alan L from Keaau HI, USA | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | nb-120.webp | https://unsplash.com/photos/qHhJkxare7A | Edge2Edge Media | [Unsplash License](https://unsplash.com/license) |
 | oil-filter.webp | https://unsplash.com/photos/a-yellow-pleated-oil-filter-with-gray-ends-0_TINhcZOK0 | Nihat Kan | [Unsplash License](https://unsplash.com/license) |
@@ -42,6 +48,7 @@ We cropped the photos, adjusted their colour, and cut most of the parts out of t
 | spark-plug.webp | https://unsplash.com/photos/a-new-spark-plug-against-a-grey-background-f2fQCpiEQLM | ObjectType RAW | [Unsplash License](https://unsplash.com/license) |
 | spray-can.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | ss-94.webp | https://unsplash.com/photos/orange-and-white-plastic-toy-kk9iK0cw5CQ | Tekton | [Unsplash License](https://unsplash.com/license) |
+| tj-23.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | track-rod-end.webp | https://commons.wikimedia.org/wiki/File:Tie_rod_end.jpeg | Craig Howell | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | trim-clips.webp |  | Example picture, not a photo: painted for this demo with an image model | own picture |
 | tw-210.webp | https://www.flickr.com/photos/32659528@N00/353771860 | exfordy | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
