@@ -167,8 +167,9 @@ footer { background: var(--deep); color: var(--white); padding-block: 3.75rem 4r
 #main:focus, h1:focus { outline: 0; box-shadow: none; }
 .textlink { display: inline; padding: 0; background: none; border: 0; color: var(--green); font: inherit; text-align: left; text-decoration: underline 1px; text-underline-offset: .2em; cursor: pointer; } .textlink:hover { text-decoration-thickness: 3px; } .bins .textlink { color: inherit; white-space: nowrap; }
 /* Lists of links keep the approved spacing. The part that can be pressed is taller than the words. */
-.index a, .foot li a, .foot p > a, .head a, .meet a, .who a, .crumb a, .listing h3 a, .listing h2 a, .views a, .links a, .links .textlink, .added .textlink, .bins .textlink, .collections .textlink, .results h3 a, .near strong a { position: relative; }
-.index a::after, .foot li a::after, .foot p > a::after, .head a::after, .meet a::after, .who a::after, .crumb a::after, .listing h3 a::after, .listing h2 a::after, .views a::after, .links a::after, .links .textlink::after, .added .textlink::after, .bins .textlink::after, .collections .textlink::after, .results h3 a::after, .near strong a::after { content: ''; position: absolute; inset: -.5rem -.25rem; }
+:is(.index, .foot, .head, .meet, .who, .crumb, .listing, .views, .links, .results, .near, .answers, .news h3, .problem, .found, .collections) a:not(.button), .textlink { position: relative; }
+:is(.index, .foot, .head, .meet, .who, .crumb, .listing, .views, .links, .results, .near, .answers, .news h3, .problem, .found, .collections) a:not(.button)::after, .textlink::after { content: ''; position: absolute; inset: -.65rem -.25rem; }
+.links a, .links .textlink, .near strong a, .problem a { display: inline-block; }
 
 /* A long street name gets a smaller sign, not a longer one */
 .street h2 { container-type: inline-size; } .street .plate { font-size: min(clamp(2.6rem, 5vw, 4.5rem), calc((100cqi - 3.9rem) / (var(--len, 4) * .69))); }
@@ -181,7 +182,7 @@ footer { background: var(--deep); color: var(--white); padding-block: 3.75rem 4r
 .note { font-weight: 600; } .note:empty { display: none; } .note:not(:empty) { margin-top: .625rem; }
 
 /* The map. --zoom grows the drawing, the pins stay the same size */
-.map { touch-action: none; user-select: none; -webkit-user-select: none; height: min(41.25rem, 80svh); } .map[role=application] { cursor: grab; } .map.dragging { cursor: grabbing; } .map:focus-visible { z-index: 3; }
+.map { user-select: none; -webkit-user-select: none; height: min(41.25rem, 80svh); } .map[role=application] { touch-action: none; cursor: grab; } .map.dragging { cursor: grabbing; } .map:focus-visible { z-index: 3; }
 .map-in { --zoom: 1; width: calc(97.5rem * var(--zoom)); } .map-in img { pointer-events: none; } .pins { position: absolute; inset: 0; pointer-events: none; }
 .zoom button:hover { background: var(--pale); }
 @media (prefers-reduced-motion: no-preference) { .map:not(.mini, .dragging) .map-in { transition: transform .22s cubic-bezier(.2, .8, .2, 1); } }
@@ -219,3 +220,4 @@ dialog { border: 3px solid var(--ink); border-radius: 7px; padding: 1.75rem; max
 @media print {
   body > :not(main), main > :not(.bins, .collections), .bins img, .textlink, .collections a { display: none !important; } .bins, .collections { display: block; background: none; color: #000; } .bins > div { padding: 0; } .dates th, .dates td { border-color: #000; } body[data-page=home] .collections { display: none; }
 }
+@media (max-width: 370px) { .top .find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .top .find svg { margin: 0; } .top .find { min-width: 2.875rem; justify-content: center; } }

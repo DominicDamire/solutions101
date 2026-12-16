@@ -33,7 +33,7 @@ const problemUrl = r => url('problem', { ref: r.ref });
     <header class="top in">
       <a class="plate logo" href="${staff ? 'staff' : 'index'}.html">Demoford<span>Council${staff ? ' staff' : ''}</span></a>
       <nav aria-label="Main"><ul class="menu">${links(menu)}</ul></nav>
-      ${staff ? '' : html`<a class="find" href="index.html#q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3a7.500 7.500 0 1 1 0 15 7.500 7.500 0 0 1 0-15zM16 16l5.500 5.500" fill="none" stroke="currentColor" stroke-width="2.600"/></svg>Search</a>
+      ${staff ? '' : html`<a class="find" href="index.html#q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3a7.500 7.500 0 1 1 0 15 7.500 7.500 0 0 1 0-15zM16 16l5.500 5.500" fill="none" stroke="currentColor" stroke-width="2.600"/></svg><span>Search</span></a>
       <a class="button line small account" href="${account[0]}">${account[1]}</a>`}
       <details class="phone-menu"><summary>Menu</summary><ul>${links(staff ? menu : [...menu, account])}</ul></details>
     </header>

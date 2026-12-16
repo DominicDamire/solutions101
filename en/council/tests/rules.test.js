@@ -24,7 +24,7 @@ test('A3 every street has its own postcode, a ward with two councillors, a bin d
     assert.equal(C.WARDS[s.ward].length, 2, s.name);
     assert.ok(s.day >= 1 && s.day <= 5, s.name);
     assert.ok(svg.includes(`>${s.name}<`), `${s.name} is not on the map`);
-    assert.equal(C.nearest(s.x, s.y).street, s, `${s.name} marks another street`);
+    assert.equal(C.placeText(s.x, s.y), s.name, `${s.name} marks a corner or another street`);
   }
 });
 test('A4 nothing typed, half a postcode and a postcode from somewhere else get different messages', () => {

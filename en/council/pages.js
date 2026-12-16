@@ -208,7 +208,7 @@ const PAGE = {
         <div><dt>So far</dt><dd><ul class="log">${r.log.map(l => html`<li>${nb(C.short(Hall.uk(l.at).date))}: ${l.state === 'reported' ? 'reported' : l.state === 'booked' ? html`booked for ${full(l.on)}` : 'fixed'}</li>`)}</ul></dd></div>`);
     };
     await facts();
-    Store.watch(() => facts().then(() => say('This report has changed')));
+    Store.watch(async () => { const was = $('.now strong').textContent; await facts(); const is = $('.now strong').textContent; if (is !== was) say(`This report has changed. ${is}`); });
     $('#to-street').addEventListener('click', () => { My.set(C.byName(r0.street)); location.href = 'index.html#street'; });
     if (fresh) {
       $('h1').focus();
