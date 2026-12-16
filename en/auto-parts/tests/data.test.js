@@ -35,6 +35,7 @@ test('a shelf opens with parts that have a photo, and never two of a kind side b
     const shelf = w.shopOrder(items.filter(p => c === 'all' || p.cat === c)), shown = shelf.filter(photo), first = shelf.slice(0, 12);
     assert.deepEqual(shelf.slice(0, shown.length).filter(p => !photo(p)), [], c + ': a part without a photo is ahead of one with');
     const kinds = new Set(shown.map(p => p.kind)).size;
+    shown.forEach((p, i) => { if (i && shown[i - 1].kind === p.kind) assert.equal(new Set(shown.slice(i).map(x => x.kind)).size, 1, c + ': two of ' + p.kind + ' side by side at ' + i); });
     if (kinds) assert.equal(new Set(first.map(p => p.kind)).size >= Math.min(12, kinds), true, c + ': the first page repeats a kind too early');
   }
 });
