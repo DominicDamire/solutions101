@@ -16,18 +16,27 @@ const ticketErrors = (form, types, message, more) => {
   s.setAttribute('aria-invalid', 'true'); s.setAttribute('aria-describedby', `q-${types[0].id}-error`);
 };
 
+// ponytail: three looks for the top of the first page, seen with ?look=a, b or c. When Damir has picked one, keep it and delete this switch and the other two.
+const OUTSIDE = 'The red brick and pale stone town hall with its clock tower, across the market place on a winter afternoon';
+const DANCE = 'The Assembly Room laid out for a tea dance, with tables round the floor and tall arched windows';
+const outside = html`<picture><source media="(max-width: 700px)" srcset="photos/outside-tall.webp" width="1080" height="1920"><img src="photos/outside.webp" width="1920" height="1080" alt="${OUTSIDE}"></picture>`;
+const wide = html`<img src="photos/outside.webp" width="1920" height="1080" alt="${OUTSIDE}">`;
+const LOOKS = { a: outside, b: wide, c: html`${wide}<img src="photos/dance.webp" width="1440" height="1080" alt="${DANCE}">` };
+
 const pages = {
   async index() {
+    const look = Object.hasOwn(LOOKS, param('look')) ? param('look') : 'c';
+    $('.hero').classList.add('look-' + look);
+    put($('#photos'), LOOKS[look]);
     const draw = async () => {
       const db = await Store.read(), list = coming(db).filter(e => e.status === 'published'), seen = new Set();
       // Four different things, soonest first, so a weekly class doesn't fill the row.
       const four = list.filter(e => !seen.has(e.title) && seen.add(e.title)).slice(0, 4);
-      put($('#next'), four.map(ev => html`<li><a href="${url('event', { id: ev.id })}">${Art.poster(ev)}<span class="cap"><strong>${ev.title}</strong> ${Hall.day(ev.date)}, ${Hall.time(ev.start)}</span></a>${tag(Hall.state(db, ev, now()))}</li>`));
+      put($('#next'), four.map(ev => html`<li><a href="${url('event', { id: ev.id })}"><span class="day">${Hall.DAYS[Hall.dow(ev.date)].slice(0, 3)} ${+ev.date.slice(8)} ${Hall.MONTHS[+ev.date.slice(5, 7) - 1].slice(0, 3)}</span> <strong>${ev.title}</strong></a><p>${ev.strap}</p><p>${Hall.time(ev.start)}, ${Hall.ROOMS[ev.room].name}</p>${tag(Hall.state(db, ev, now()))}</li>`));
     };
     const clock = () => {
       const { date, time } = Hall.uk(now()), h = +time.slice(0, 2);
       $('.hero').classList.toggle('night', h >= 17 || h < 7);
-      put($('#drawing'), drawHall(now()));
       const o = Hall.openState(now()).text;
       if ($('#open').textContent !== o) $('#open').textContent = o;
       $('#hours').innerHTML || put($('#hours'), hoursTable(date));

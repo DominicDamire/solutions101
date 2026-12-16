@@ -106,28 +106,6 @@ const Art = (() => {
   return { poster, crop };
 })();
 
-// The hall, drawn from the same shapes as the posters. Its clock is right and its windows light up after dark.
-const drawHall = now => {
-  const { time } = Hall.uk(now), [h, m] = time.split(':').map(Number);
-  const arch = (x, y, w, ht, c) => `<path class="${c}" d="M${x} ${y + ht} V${y + w / 2} A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y + w / 2} V${y + ht}Z"/>`;
-  const wing = x => `<path class="wall" d="M${x} 490 V286 H${x + 206} V490Z"/><path class="trim" d="M${x - 8} 276 H${x + 214} V288 H${x - 8}Z M${x} 384 H${x + 206} V390 H${x}Z"/>`
-    + Array.from({ length: 9 }, (_, i) => `<path class="trim" d="M${x + 2 + i * 23.4} 262 h15 v14 h-15z"/>`).join('') + `<path class="trim" d="M${x - 8} 256 H${x + 214} V263 H${x - 8}Z"/>`
-    + [0, 1, 2, 3].map(i => arch(x + 16 + i * 47, 304, 32, 68, (i * 3 + (x > 300)) % 4 ? 'lit' : 'pane') + `<path class="${(i + (x > 300)) % 3 ? 'lit' : 'pane'}" d="M${x + 16 + i * 47} 408 h32 v50 h-32z"/>`).join('');
-  const hand = (len, w, deg) => `<path class="roof" transform="rotate(${deg} 320 128)" d="M${320 - w / 2} ${128 - len} h${w} v${len + 5} h${-w}z"/>`;
-  return new Safe(`<svg class="hall" viewBox="0 0 640 520" role="img" aria-label="A drawing of the town hall. The clock on its tower shows the right time">
-    ${wing(24)}${wing(410)}
-    <path class="roof" d="M312 8 h6 v40 h-6z"/><path class="flag" d="M318 8 h46 l-12 12 12 12 h-46z"/>
-    <path class="roof" d="M266 74 A54 46 0 0 1 374 74Z"/><path class="trim" d="M258 74 H382 V84 H258Z"/>
-    <path class="wall" d="M268 84 H372 V230 H268Z"/><circle class="trim" cx="320" cy="128" r="40"/>
-    ${Array.from({ length: 12 }, (_, i) => `<path class="roof" transform="rotate(${i * 30} 320 128)" d="M318.500 91 h3 v${i % 3 ? 5 : 9} h-3z"/>`).join('')}
-    ${hand(21, 6, (h % 12) * 30 + m / 2)}${hand(32, 4, m * 6)}
-    ${[0, 1, 2].map(i => arch(280 + i * 29, 178, 22, 42, 'lit')).join('')}
-    <path class="wall" d="M222 300 H418 V490 H222Z"/><path class="roof" d="M208 300 L320 226 L432 300Z"/><circle class="trim" cx="320" cy="272" r="13"/><path class="trim" d="M208 300 H432 V312 H208Z"/>
-    ${[236, 280, 344, 388].map(x => `<path class="trim" d="M${x} 322 h16 v168 h-16z M${x - 4} 312 h24 v10 h-24z"/>`).join('')}
-    ${arch(299, 372, 42, 118, 'door')}<path class="lit" d="M303 393 A17 17 0 0 1 337 393Z"/>
-    <path class="trim" d="M212 490 H428 V500 H212Z M196 500 H444 V510 H196Z M180 510 H460 V520 H180Z"/></svg>`);
-};
-
 // Header, demo bar and footer.
 const ADDRESS = '1 Market Place, Demoford, ZZ99 1AA';
 const MARK = new Safe('<svg class="mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="m1" d="M0 0h40v40H0z"/><path class="m2" d="M0 0h20A20 20 0 0 1 0 20zM40 0v20A20 20 0 0 1 20 0zM40 40H20a20 20 0 0 1 20-20zM0 40V20a20 20 0 0 1 20 20z"/><path class="m3" d="M20 10l10 10-10 10-10-10z"/></svg>');
