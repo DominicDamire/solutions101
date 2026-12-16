@@ -588,7 +588,7 @@ function save(){ if(API.on)return apiSave(); clearTimeout(saveT); saveT=setTimeo
   try{ localStorage.setItem(KEY,JSON.stringify(db)); }
   catch(e){ toast('Could not save: '+e.message); }
 },60); }
-function commit(msg){ save(); render(); if(msg)toast(msg); }
+function commit(msg){ db.ui.touched=true; save(); render(); if(msg)toast(msg); }
 
 const API={on:false,user:null,snap:{},snapUi:'{}',cid:{},chain:Promise.resolve(),t:null,started:false};
 const MAP={
@@ -809,7 +809,7 @@ function removeWithUndo(coll,items,label){
   items.forEach(it=>{const i=arr.indexOf(it);if(i>=0)arr.splice(i,1);});
   const restore=()=>{snap.forEach(({it,i})=>arr.splice(Math.min(i,arr.length),0,it));commit('Deletion undone');};
   undoStack.push(restore);
-  save();render();
+  db.ui.touched=true;save();render();
   toast(label,()=>{const f=undoStack.pop();if(f)f();});
 }
 addEventListener('keydown',e=>{
@@ -1082,7 +1082,7 @@ function genDemo(){
   const rnd=mulberry32(7734211);
   const pick=a=>a[Math.floor(rnd()*a.length)];
   const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
-  const d=BLANK(); d.demo=true; d.demoVer=DEMO_VER;
+  const d=BLANK(); d.demo=true; d.demoVer=DEMO_VER; d.ui.made=today();
 
   const END=today(), START=addDays(monthStart(END),-730);
   const SPAN=Math.round((new Date(END)-new Date(START))/864e5);
@@ -2264,7 +2264,7 @@ function renderShifts(){
     if(!isFinite(h)||h<=0||h>24)return fieldErr(document,'qh','Hours: 0.1–24');
     if(db.shifts.some(x=>x.contractId===c.id&&x.date===d))return fieldErr(document,'qd','There is already a shift for this day');
     const s={id:uid('s'),contractId:c.id,date:d,hours:r2(h),operator:$('[data-f="qo"] input').value.trim(),meterEnd:null,meterStart:null};
-    db.shifts.push(s); save();
+    db.shifts.push(s); db.ui.touched=true; save();
     const amt=shiftAmount(c,s);
     render();
     toast('Shift '+dmy(d)+' logged: '+money(amt));
@@ -2493,7 +2493,7 @@ function renderData(){
       const st=[o.units.length+' machines',o.clients.length+' customers',o.contracts.length+' contracts',o.shifts.length+' shifts',o.payments.length+' payments'].join(', ');
       modal({title:'Import checked',body:'<p>The file is valid: '+st+'.</p><p class="muted">Everything in this browser will be replaced. This cannot be undone, so export first if you are unsure.</p>',
         footer:'<span style="flex:1"></span><button class="btn" data-close>Cancel</button><button class="btn term" id="ok">Replace data</button>'});
-      $('#ok',$('#modalWrap')).onclick=()=>{db=migrate(o);save();closeModal();route={v:'cal'};render();toast('Data loaded: '+st);};
+      $('#ok',$('#modalWrap')).onclick=()=>{db=migrate(o);db.ui.touched=true;save();closeModal();route={v:'cal'};render();toast('Data loaded: '+st);};
     };
     fr.readAsText(f); e.target.value='';
   };
@@ -2668,6 +2668,8 @@ $('#logout').onclick=async()=>{ try{ await apiSync(); await apiCall('POST','/api
 
   if(localStorage.getItem(KEY)===null){ db=genDemo(); save(); }
   else if(db.demo && (db.demoVer||0)<DEMO_VER){ db=genDemo(); save(); }
+  // sample data nobody has changed, made on another day: make today's, so the calendar never opens on an empty week
+  else if(db.demo && db.ui.made && !db.ui.touched && db.ui.made!==today()){ db=genDemo(); save(); }
   startApp();
 })();
 
