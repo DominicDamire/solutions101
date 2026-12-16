@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hire Fleet</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314150F'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='15' font-weight='700' fill='%23F5A524'%3EHF%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="../../tab/hire-fleet-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../tab/hire-fleet.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="../../tab/hire-fleet.png">
 <style>
 
   
@@ -553,7 +555,7 @@ const ico=(k,sz)=>'<svg width="'+(sz||16)+'" height="'+(sz||16)+'" viewBox="0 0 
 
 const KEY='hirefleet-uk';
 
-const DEMO_VER=3;
+const DEMO_VER=3; // raising this throws away what a visitor added to the sample data
 const BLANK=()=>({version:1,demo:false,demoVer:0,units:[],clients:[],contracts:[],shifts:[],maint:[],payments:[],ui:{}});
 let db=BLANK();
 
@@ -586,7 +588,7 @@ function save(){ if(API.on)return apiSave(); clearTimeout(saveT); saveT=setTimeo
   try{ localStorage.setItem(KEY,JSON.stringify(db)); }
   catch(e){ toast('Could not save: '+e.message); }
 },60); }
-function commit(msg){ save(); render(); if(msg)toast(msg); }
+function commit(msg){ db.ui.touched=true; save(); render(); if(msg)toast(msg); }
 
 const API={on:false,user:null,snap:{},snapUi:'{}',cid:{},chain:Promise.resolve(),t:null,started:false};
 const MAP={
@@ -807,7 +809,7 @@ function removeWithUndo(coll,items,label){
   items.forEach(it=>{const i=arr.indexOf(it);if(i>=0)arr.splice(i,1);});
   const restore=()=>{snap.forEach(({it,i})=>arr.splice(Math.min(i,arr.length),0,it));commit('Deletion undone');};
   undoStack.push(restore);
-  save();render();
+  db.ui.touched=true;save();render();
   toast(label,()=>{const f=undoStack.pop();if(f)f();});
 }
 addEventListener('keydown',e=>{
@@ -1080,7 +1082,7 @@ function genDemo(){
   const rnd=mulberry32(7734211);
   const pick=a=>a[Math.floor(rnd()*a.length)];
   const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
-  const d=BLANK(); d.demo=true; d.demoVer=DEMO_VER;
+  const d=BLANK(); d.demo=true; d.demoVer=DEMO_VER; d.ui.made=today();
 
   const END=today(), START=addDays(monthStart(END),-730);
   const SPAN=Math.round((new Date(END)-new Date(START))/864e5);
@@ -1258,7 +1260,24 @@ function genDemo(){
     c.status='closed'; c.closedAt=payDate>END?END:payDate;
     if(c.deposit>0){ addP(c.clientId,c.id,c.closedAt,c.deposit,'Deposit refund'); c.depWithheld=0; }
   });
+  bookAhead(d);
   return d;
+}
+// The next hire for every machine but the one that has stood idle for over a year, two for those with nothing on today.
+// Also run once on sample data saved before this existed: it only adds hires, so a visitor's own rows stay as they were.
+function bookAhead(d){
+  const END=today(); let n=Math.max(0,...d.contracts.map(c=>+(/^HC-(\d+)\//.exec(c.no)||[])[1]||0));
+  d.units.filter(u=>!u.archived).forEach((u,i)=>{
+    const past=d.contracts.filter(c=>c.unitId===u.id); if(!past.length||!d.clients.length)return;
+    const last=past.reduce((a,b)=>b.to>a.to?b:a), free=last.to<END; if(last.to<addDays(END,-500))return;
+    let from=addDays(free?END:last.to,1+i%4);
+    for(let k=0;k<(free?2:1);k++){
+      if(dow(from)===6)from=addDays(from,1);
+      const to=addDays(from,4+(i*5+k*3)%8), c=Object.assign({},last,{id:'ka'+(++n),no:'HC-'+n+'/'+from.slice(2,4),clientId:d.clients[(i*7+k*5+2)%d.clients.length].id,from,to,deposit:0,note:'',status:'active',depWithheld:0,created:addDays(END,-1-i%5)});
+      delete c.closedAt; d.contracts.push(c);
+      from=addDays(to,3+i%3);
+    }
+  });
 }
 function loadDemo(){
   db=genDemo(); save();
@@ -2262,7 +2281,7 @@ function renderShifts(){
     if(!isFinite(h)||h<=0||h>24)return fieldErr(document,'qh','Hours: 0.1–24');
     if(db.shifts.some(x=>x.contractId===c.id&&x.date===d))return fieldErr(document,'qd','There is already a shift for this day');
     const s={id:uid('s'),contractId:c.id,date:d,hours:r2(h),operator:$('[data-f="qo"] input').value.trim(),meterEnd:null,meterStart:null};
-    db.shifts.push(s); save();
+    db.shifts.push(s); db.ui.touched=true; save();
     const amt=shiftAmount(c,s);
     render();
     toast('Shift '+dmy(d)+' logged: '+money(amt));
@@ -2491,7 +2510,7 @@ function renderData(){
       const st=[o.units.length+' machines',o.clients.length+' customers',o.contracts.length+' contracts',o.shifts.length+' shifts',o.payments.length+' payments'].join(', ');
       modal({title:'Import checked',body:'<p>The file is valid: '+st+'.</p><p class="muted">Everything in this browser will be replaced. This cannot be undone, so export first if you are unsure.</p>',
         footer:'<span style="flex:1"></span><button class="btn" data-close>Cancel</button><button class="btn term" id="ok">Replace data</button>'});
-      $('#ok',$('#modalWrap')).onclick=()=>{db=migrate(o);save();closeModal();route={v:'cal'};render();toast('Data loaded: '+st);};
+      $('#ok',$('#modalWrap')).onclick=()=>{db=migrate(o);db.ui.touched=true;save();closeModal();route={v:'cal'};render();toast('Data loaded: '+st);};
     };
     fr.readAsText(f); e.target.value='';
   };
@@ -2666,6 +2685,10 @@ $('#logout').onclick=async()=>{ try{ await apiSync(); await apiCall('POST','/api
 
   if(localStorage.getItem(KEY)===null){ db=genDemo(); save(); }
   else if(db.demo && (db.demoVer||0)<DEMO_VER){ db=genDemo(); save(); }
+  // saved before hires were booked ahead, and maybe changed by the visitor since: only add to it
+  else if(db.demo && !db.ui.made){ bookAhead(db); db.ui.made=today(); db.ui.touched=true; save(); }
+  // sample data nobody has changed, made on another day: make today's, so the calendar never opens on an empty week
+  else if(db.demo && db.ui.made && !db.ui.touched && db.ui.made!==today()){ db=genDemo(); save(); }
   startApp();
 })();
 

@@ -4,7 +4,9 @@
 <title>Warehouse terminal</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23F1EFE9%22%3E%3C/rect%3E%3Crect x=%2230%22 y=%2220%22 width=%2260%22 height=%2280%22 fill=%22%23F1EFE9%22 stroke=%22%230B0B0B%22 stroke-width=%224%22%3E%3C/rect%3E%3Crect x=%2230%22 y=%2220%22 width=%2260%22 height=%2210%22 fill=%22%230B0B0B%22%3E%3C/rect%3E%3Crect x=%2238%22 y=%2242%22 width=%2244%22 height=%2216%22 fill=%22%230B0B0B%22%3E%3C/rect%3E%3Crect x=%2238%22 y=%2264%22 width=%2230%22 height=%225%22 fill=%22%235B5B57%22%3E%3C/rect%3E%3Crect x=%2238%22 y=%2273%22 width=%2238%22 height=%225%22 fill=%22%235B5B57%22%3E%3C/rect%3E%3Crect x=%2238%22 y=%2286%22 width=%2244%22 height=%228%22 fill=%22%23C81A1A%22%3E%3C/rect%3E%3C/svg%3E">
+<link rel="icon" href="../../tab/warehouse-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../tab/warehouse.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="../../tab/warehouse.png">
 <script>
 // Backend gate. When this page is served by server/server.py (GET /api/health answers), the terminal works on the
 // API after a login. Anywhere else (GitHub Pages, file://, python3 -m http.server) it stays in the localStorage demo.
@@ -2520,7 +2522,10 @@ class Component extends DCLogic {
     // seed ONLY on "nothing is stored". A visitor's own data is never regenerated:
     // the demo seed marks itself with demo:true, so only OUR stale seed is rebuilt.
     if (!db) { db = this.gen(); this.persist(db); fresh = true; }
-    else if (db.demo === true && db.v !== 4) { db = this.gen(); this.persist(db); fresh = true; }
+    else if (db.demo === true && !(db.v >= 4)) { db = this.gen(); this.persist(db); fresh = true; }
+    // nobody has touched this copy and it was made on another day: make today's, so its dates don't go stale
+    else if (db.demo === true && db.made && !db.touched && db.made !== this.today().toDateString()) { db = this.gen(); this.persist(db); fresh = true; }
+    else if (db.demo === true && db.v === 4) { this.pastCounts(db); db.v = 5; this.persist(db); }
     else if (!db.cells || !db.skus || !db.stock) { db = this.gen(); this.persist(db); fresh = true; }
     }
     let mute = false;
@@ -2628,7 +2633,7 @@ class Component extends DCLogic {
     else if (less) this.warn('None left at any location. Line closed short by ' + rest);
     else this.ok('Picked ' + this.uq(n, sk.u));
   }
-  up(mut){ const db = this.state.db; mut(db); this.persist(db); this.setState({ db: Object.assign({}, db) }); }
+  up(mut){ const db = this.state.db; mut(db); db.touched = true; this.persist(db); this.setState({ db: Object.assign({}, db) }); }
 
   p2(n){ return String(n).padStart(2, '0'); }
   fd(s){ if (!s) return '—'; const p = String(s).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
@@ -2927,7 +2932,7 @@ class Component extends DCLogic {
     o59.cli = 'Northwimble Retail Ltd'; o59.prio = 'URGENT'; o59.due = D(0);
 
     const log = [];
-    const db = { v: 4, demo: true, staff: WHO.slice(), cells: cells, skus: skus, batches: batches, stock: stock, phys: phys, receipts: receipts, orders: orders, moves: [], acts: [], log: log, seq: { mv: 1, act: 1 } };
+    const db = { v: 5, demo: true, made: this.today().toDateString(), staff: WHO.slice(), cells: cells, skus: skus, batches: batches, stock: stock, phys: phys, receipts: receipts, orders: orders, moves: [], acts: [], log: log, seq: { mv: 1, act: 1 } };
 
     // history log built from closed documents
     receipts.filter(r => r.st === 'CLOSED').forEach(r => r.lines.forEach(l => {
@@ -2942,13 +2947,15 @@ class Component extends DCLogic {
     }));
     log.sort((a, b) => a.ts < b.ts ? 1 : -1);
 
-    // one closed inventory act in history (C-01-1-01: system 99, counted 96)
+    // the latest stock count (C-01-1-01: system 99, counted 96); pastCounts() adds the older ones
     db.acts.push({ id: 'ACT-0001', no: 'SC-' + (9000 + 1), date: D(-9), cell: 'C-01-1-01', who: 'Callum Reid', st: 'APPLIED', lines: [{ s: skus[33].id, b: null, book: 99, fact: 96 }] });
     db.seq.act = 2;
     log.unshift({ ts: D(-9) + ' 16:12', t: 'STOCK LOSS', s: skus[33].id, b: null, q: -3, from: 'C-01-1-01', to: '—', doc: 'SC-9001', who: 'Callum Reid' });
 
     log.sort((a, b) => a.ts < b.ts ? 1 : -1);
     log.forEach(e => { e.ts = this.fd(e.ts) + e.ts.slice(10); });
+
+    this.pastCounts(db);
 
     // open the demo mid-task: build the route and close its first step
     this.startPick(db, o57);
@@ -2957,6 +2964,26 @@ class Component extends DCLogic {
       this.commitPick(db, o57, p0, p0.q);
     }
     return db;
+  }
+
+  // Eleven earlier stock counts that found a difference, numbered and dated before the first one on file. Also added to
+  // data saved before they existed, so a visitor's own scans and counts stay exactly as they were.
+  // [days before the first count, time, location, product, book, counted, who]
+  pastCounts(db){
+    if (!db.acts.length || db.acts.some(a => a.no === 'SC-9000')) return;
+    const first = new Date(db.acts[0].date + 'T12:00:00'), iso = ts => ts.slice(6, 10) + ts.slice(3, 5) + ts.slice(0, 2) + ts.slice(10);
+    const older = [[203, '15:40', 'B-03-1-02', 13, 64, 60, 'Tom Hadley'], [180, '11:05', 'A-02-2-03', 4, 38, 40, 'Priya Nair'], [158, '16:30', 'C-05-1-04', 36, 120, 112, 'Callum Reid'],
+      [134, '10:20', 'B-06-3-01', 20, 45, 44, 'Sam Okafor'], [112, '14:55', 'A-07-1-02', 8, 72, 66, 'Owen Pryce'], [89, '09:45', 'B-01-2-04', 27, 90, 96, 'Jess Whitlow'],
+      [67, '13:15', 'C-02-3-03', 39, 55, 52, 'Aisha Begum'], [48, '16:05', 'B-08-1-01', 23, 180, 174, 'Tom Hadley'], [32, '11:50', 'A-04-1-04', 1, 48, 45, 'Katie Lomax'],
+      [21, '15:10', 'B-05-2-02', 30, 66, 70, 'Priya Nair'], [10, '10:35', 'C-07-1-02', 34, 84, 80, 'Sam Okafor']].map((c, i) => {
+      const d = new Date(first); d.setDate(d.getDate() - c[0]);
+      const date = d.getFullYear() + '-' + this.p2(d.getMonth() + 1) + '-' + this.p2(d.getDate()), no = 'SC-' + (8990 + i), diff = c[5] - c[4], s = db.skus[c[3]].id;
+      const line = { ts: this.fd(date) + ' ' + c[1], t: diff < 0 ? 'STOCK LOSS' : 'STOCK GAIN', s: s, b: null, q: diff, from: diff < 0 ? c[2] : '—', to: diff < 0 ? '—' : c[2], doc: no, who: c[6] };
+      const at = db.log.findIndex(e => iso(e.ts) < iso(line.ts));
+      db.log.splice(at < 0 ? db.log.length : at, 0, line);
+      return { id: 'ACT-' + no, no: no, date: date, cell: c[2], who: c[6], st: 'APPLIED', lines: [{ s: s, b: null, book: c[4], fact: c[5] }] };
+    });
+    db.acts = older.concat(db.acts);
   }
 
   // ============ stock math ============

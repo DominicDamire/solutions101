@@ -4,7 +4,9 @@
 <title>Cogsby Car Parts: demo shop</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E01F26'/%3E%3Ctext x='16' y='24' font-family='Arial,sans-serif' font-size='22' font-weight='700' text-anchor='middle' fill='%23fff'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="../../tab/cogsby-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../tab/cogsby.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="../../tab/cogsby.png">
 <script>
 // GENERATED from dc-runtime/src/*.ts — do not edit. Rebuild with `cd dc-runtime && bun run build`.
 "use strict";
@@ -1920,6 +1922,8 @@
 
 /* ---- catalog data (moved out of .dc.html) ---- */
 window.CATS = [["dvig", "Engine parts", "M3 12h3V9h3V7h6v3h3l3 3v5H3zM9 7V5h6v2"], ["rashod", "Fixings and trim clips", "M4 6h16M4 12h10M4 18h16M17 10l3 3-3 3"], ["podvesk", "Suspension", "M8 3v6l-3 3v9M16 3v6l3 3v9M8 12h8M6 15h12"], ["kuzov", "Body and protection", "M3 16l2-6h14l2 6zM6 16v3M18 16v3M8 10l1-4h6l1 4"], ["elektr", "Electrical", "M3 8h18v10H3zM7 8V5h4v3M14 12h4M16 10v4"], ["tormoz", "Brakes", "M12 2a10 10 0 100 20 10 10 0 000-20M12 8a4 4 0 100 8 4 4 0 000-8"], ["instr", "Tools", "M14 7l3 3-7 7-3-3zM17 10l4-4-3-3-4 4M3 21l4-1 1-4"], ["kpp", "Gearbox and transmission", "M12 3a9 9 0 100 18 9 9 0 000-18M12 8a4 4 0 100 8 4 4 0 000-8M12 3v5M21 12h-5"], ["svet", "Bulbs and lighting", "M9 18h6M10 21h4M12 3a6 6 0 00-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 00-4-10z"], ["masla", "Oils and fluids", "M6 8h9l4 4v6H6zM9 4h4v4H9zM3 12h3"]];
+window.CATALT = {dvig:'Spark plugs and leads on an engine',rashod:'Bolts, clips and clamps on a workshop floor',podvesk:'Mechanic holding a suspension strut',kuzov:'Car masked up for painting',elektr:'Mechanic fitting a car battery',
+  tormoz:'Drilled brake disc on a hub',instr:'Spanners on a red workshop wall',kpp:'Gears inside a gearbox',svet:'Car headlight, close up',masla:'Golden oil being poured'};
 window.CATNAME = {}; window.CATICON = {};
 window.CATS.forEach(function(c){ window.CATNAME[c[0]]=c[1]; window.CATICON[c[0]]=c[2]; });
 
@@ -2036,7 +2040,7 @@ window.enginesOf = function(make,model,year){
   return m.slice(2).filter(function(e){ return (!e[1] || +year>=e[1]) && (!e[2] || +year<=e[2]); }).map(function(e){ return e[0]; });
 };
 
-// Cars that take the same parts: [range 1-3, manual gearbox, battery, wipers (mm), front disc (mm), rear brakes D disc / S shoes / - not stocked, "Make|Model|first|last; ..."]
+// Cars that take the same parts: [not read any more: every car now gets every kind, manual gearbox, battery, wipers (mm), front disc (mm), rear brakes D disc / S shoes / - not stocked, "Make|Model|first|last; ..."]
 const PLATFORMS = [
  [3,1,0,'650/400','257 x 22','S','Vauxhall|Corsa|2008|2019'],
  [3,1,1,'650/400','283 x 26','D','Vauxhall|Corsa|2020|2024;Vauxhall|Mokka|2020|2024;Peugeot|208|2020|2024'],
@@ -2119,6 +2123,25 @@ const BATTERIES = [['44 Ah','440 A','Standard',58.95],['60 Ah','540 A','Standard
 window.RAW = [];
 // fitment per part: rows as described above fitsRow, or ["Universal", note] for parts that aren't car-specific
 window.FITS = {};
+// Photos go by KIND of part, so every brake disc shows the same brake disc. photos/<kind>.webp exists for the kinds
+// listed in PHOTOS; any other kind shows a small photo of its category, marked "No photo yet". The kind is the start of
+// the part number (BMW-US8: its end). Who took each photo: photos/SOURCES.md.
+window.PHOTOS = ['air-filter', 'anti-roll-bar-link', 'as-3', 'brake-disc', 'brake-pads', 'brake-shoes', 'bt-2', 'cabin-filter', 'car-battery', 'clutch-kit', 'ct-200', 'engine-oil-5-litre', 'fa-120', 'hc-26', 'hk-18', 'jl-25', 'lb-c5', 'lb-h1', 'lb-h11', 'lb-h4', 'lb-h7', 'lb-p21', 'lb-py21', 'lb-w5', 'mirror-glass', 'mirror-glass-right', 'nb-120', 'oil-filter', 'om-af5', 'om-sw5', 'pg-75', 'rear-shock-absorber', 'rl-40', 'shock-absorber', 'spark-plug', 'spray-can', 'ss-94', 'tj-23', 'track-rod-end', 'trim-clips', 'tw-210', 'undertray-screws', 'wd-25', 'wheel-arch-liners', 'wiper-blades', 'workshop-bottle'];
+window.PAINTED = ['anti-roll-bar-link', 'as-3', 'brake-pads', 'brake-shoes', 'bt-2', 'clutch-kit', 'ct-200', 'engine-oil-5-litre', 'hc-26', 'jl-25', 'lb-c5', 'lb-h1', 'lb-h11', 'lb-h4', 'lb-h7', 'lb-p21', 'lb-py21', 'lb-w5', 'mirror-glass', 'mirror-glass-right', 'om-af5', 'om-sw5', 'pg-75', 'rear-shock-absorber', 'rl-40', 'spray-can', 'tj-23', 'track-rod-end', 'trim-clips', 'wheel-arch-liners', 'workshop-bottle'];   // example pictures made with an image model, not photos: they come after the true photos
+window.PHOTO_FULL = ['fa-120','nb-120','undertray-screws'];   // these pictures fill the frame, the others are cut out
+const KINDS = {FBP:'brake-pads',RBP:'brake-pads',RBS:'brake-shoes',FBD:'brake-disc',OFP:'oil-filter',OFD:'oil-filter',AF:'air-filter',CF:'cabin-filter',SP:'spark-plug',
+  ARL:'anti-roll-bar-link',TRE:'track-rod-end',FSA:'shock-absorber',RSA:'rear-shock-absorber',MGL:'mirror-glass',MGR:'mirror-glass-right',WAL:'wheel-arch-liners',CK:'clutch-kit',VB:'car-battery',WB:'wiper-blades',TC:'trim-clips',TA:'trim-clips',US8:'undertray-screws',
+  'OM-530':'engine-oil-5-litre','OM-1040':'engine-oil-5-litre','OM-540':'engine-oil-5-litre','OM-020':'engine-oil-5-litre','OM-PO400':'spray-can','OM-BC500':'spray-can','OM-DI600':'spray-can','OM-DOT4':'workshop-bottle','OM-ATF1':'workshop-bottle','OM-7590':'workshop-bottle'};
+window.kindOf = function(code){ const a = code.split('-'); return KINDS[code] || KINDS[a[0]] || KINDS[a[1]] || code.toLowerCase(); };
+// Shop window order: parts with a photo first, then the most popular of every kind, the second most popular of every kind, and so on.
+window.shopOrder = function(list){
+  const turn = {}, key = new Map(), rank = [];
+  list.slice().sort(function(a,b){ return b.pop-a.pop; }).forEach(function(p){
+    const k = window.kindOf(p.oem); turn[k] = (turn[k]||0)+1; if(turn[k]===1) rank.push(k);
+    key.set(p,(window.PHOTOS.indexOf(k)<0?1e6:0)+turn[k]+(rank.indexOf(k)+(window.PAINTED.indexOf(k)<0?0:500))/1e3);   // same order of kinds in every round, so a kind never follows itself
+  });
+  return list.slice().sort(function(a,b){ return key.get(a)-key.get(b); });
+};
 (function(){
   let n = 0;
   const STOCK = [12,5,8,0,24,3,6,15,2,0,9,4,18], NONE = 'Not side-specific';
@@ -2146,7 +2169,7 @@ window.FITS = {};
   }
   const batteryCars = BATTERIES.map(function(){ return []; }), wiperCars = {};
   PLATFORMS.forEach(function(p,i){
-    const range = p[0], disc = p[4], mm = disc.split(' x ')[0], no = 1001+i;
+    const disc = p[4], mm = disc.split(' x ')[0], no = 1001+i;
     const cars = p[6].split(';').map(function(s){ const a = s.split('|'); return [a[0],a[1],+a[2],+a[3]]; });
     const hybrid = rows(cars,['hybrid']).length>0;
     const alt = function(a,b){ return i%2 ? a : b; };
@@ -2160,7 +2183,8 @@ window.FITS = {};
     part('dvig',alt('Fenmoor','Pellow'),'Oil filter','OFP',6.95+i%5,NONE,'Oil filters','12 months','Oil filter for petrol engines. Fit a new one at every oil change.',[['Engine type',hybrid?'Petrol and hybrid':'Petrol'],['Filter element','Pleated paper']],hybrid?['petrol','hybrid']:['petrol']);
     part('dvig',alt('Fenmoor','Pellow'),'Oil filter','OFD',8.95+i%5,NONE,'Oil filters','12 months','Oil filter for diesel engines. Fit a new one at every oil change.',[['Engine type','Diesel'],['Filter element','Pleated paper']],['diesel']);
     part('dvig',alt('Pellow','Fenmoor'),'Air filter','AF',10.95+i%6,NONE,'Air filters','24 months','Panel air filter that keeps dust and grit out of the engine.',[['Filter element','Pleated paper'],['Filter type','Panel']]);
-    if(range<2) return;
+    part('dvig',alt('Fenmoor','Pellow'),'Cabin filter','CF',9.95+i%6,NONE,'Cabin filters','24 months','Keeps pollen and dust out of the car’s ventilation. Fit a new one once a year.',[['Filter element','Pleated'],['Pack size','1']]);
+    part('dvig',alt('Sparrowby','Voltmere'),'Spark plug','SP',5.45+i%5*.5,NONE,'Spark plugs','12 months','Sold singly: change the whole set together. For petrol engines.',[['Engine type',hybrid?'Petrol and hybrid':'Petrol'],['Pack size','1']],hybrid?['petrol','hybrid']:['petrol']);
     part('tormoz',alt('Ardenby','Stopwell'),'Front brake disc','FBD',31.95+i%8*3,'Front','Brake discs','24 months','Vented front brake disc. Sold singly: replace discs in pairs, with new pads.',[['Diameter',mm+' mm'],['Thickness',disc.split(' x ')[1]+' mm'],['Type','Vented'],['Pack size','1']]);
     if(p[5]==='D') part('tormoz',alt('Stopwell','Ardenby'),'Rear brake pads','RBP',21.95+i%6*2,'Rear','Brake pads and shoes','12 months','Set of four rear pads for one axle.',[['Axle','Rear'],['Pads in set','4']]);
     if(p[5]==='S') part('tormoz',alt('Stopwell','Ardenby'),'Rear brake shoes','RBS',26.95+i%6*2,'Rear','Brake pads and shoes','12 months','Set of four shoes for the rear drum brakes.',[['Axle','Rear'],['Shoes in set','4'],['Type','Drum']]);
@@ -2168,8 +2192,9 @@ window.FITS = {};
     part('kuzov',alt('Panelwick','Glasby'),'Door mirror glass, left','MGL',14.95+i%5*2,'Left (nearside)','Mirror glass','12 months','Replacement glass on a backing plate for the left-hand (nearside) door mirror.',[['Side','Left (nearside)'],['Pack size','1']]);
     part('kuzov',alt('Panelwick','Glasby'),'Door mirror glass, right','MGR',14.95+i%5*2,'Right (offside)','Mirror glass','12 months','Replacement glass on a backing plate for the right-hand (offside) door mirror.',[['Side','Right (offside)'],['Pack size','1']]);
     if(p[1]) part('kpp',alt('Gearsby','Coghurst'),'Clutch kit','CK',109+i%9*9,NONE,'Clutch kits','24 months','Clutch plate, pressure plate and release bearing. For manual gearboxes only.',[['Gearbox','Manual'],['Includes','Clutch plate, pressure plate, release bearing']],['petrol','diesel'],'manual gearbox');
-    if(range<3) return;
     part('podvesk',alt('Wexcombe','Tarnside'),'Front shock absorber','FSA',42.95+i%7*4,'Front','Shock absorbers','24 months','Gas shock absorber that damps the front suspension over bumps. We recommend replacing shock absorbers in pairs.',[['Axle','Front'],['Type','Gas'],['Pack size','1']]);
+    part('podvesk',alt('Tarnside','Wexcombe'),'Rear shock absorber','RSA',38.95+i%7*4,'Rear','Shock absorbers','24 months','Gas shock absorber for the rear suspension. We recommend replacing shock absorbers in pairs.',[['Axle','Rear'],['Type','Gas'],['Pack size','1']]);
+    part('podvesk',alt('Wexcombe','Tarnside'),'Track rod end','TRE',15.95+i%6*2,'Front, either side','Steering joints','12 months','Outer joint between the steering rack and the front wheel. Have the wheel alignment checked after fitting.',[['Axle','Front'],['Pack size','1']]);
     part('kuzov',alt('Glasby','Panelwick'),'Front wheel arch liners, pair','WAL',34.95+i%6*3,'Front','Wheel arch liners','12 months','Left and right plastic liners that keep water, salt and stones off the bodywork.',[['Axle','Front'],['Material','Plastic'],['Pack size','2']]);
   });
   BATTERIES.forEach(function(b,i){
@@ -2207,6 +2232,46 @@ window.FITS = {};
   put('masla','Oakmere','Brake fluid DOT 4, 1 litre','OM-DOT4',7.95,NONE,'Brake fluid','12 months','Aftermarket','Brake and clutch fluid for systems that need DOT 4. Use a fresh, sealed bottle.',[['Grade','DOT 4'],['Volume','1 litre']],U('check the grade in your handbook'));
   put('masla','Oakmere','Gear oil 75W-90 GL-4, 2 litres','OM-7590',18.95,NONE,'Gear oils','12 months','Aftermarket','For manual gearboxes that need a GL-4 75W-90 oil.',[['Viscosity','75W-90'],['API','GL-4'],['Volume','2 litres']],U('check the grade in your handbook'));
   put('masla','Holtwick','Plastic fuel can, 10 litres, child-resistant cap','FC-10',14.95,NONE,'Fuel cans and funnels','12 months','Aftermarket','Red plastic can with a child-resistant cap, for petrol.',[['Volume','10 litres'],['Colour','Red'],['Material','Plastic']],U('any petrol car'));
+  put('rashod','Clipley','Sump plug washers, copper, pack of 50','CW-50',5.49,NONE,'Washers','12 months','Aftermarket','Copper sealing washers for sump plugs and banjo bolts. Use a new one each time.',[['Pack size','50'],['Sizes','8–20 mm'],['Material','Copper']],U('match the washer to your bolt'));
+  put('rashod','Clipley','Nut and bolt set, M5 to M8, 120-piece','NB-120',9.95,NONE,'Screws','12 months','Aftermarket','Zinc-plated bolts, nuts and washers in a divided box.',[['Pieces','120'],['Sizes','M5, M6 and M8'],['Material','Zinc-plated steel']],U('general workshop use'));
+  put('rashod','Clipley','Door trim clip assortment, 100-piece','TA-100',8.45,NONE,'Trim clips','12 months','Aftermarket','The most common shapes of door card and trim clip in one box.',[['Pieces','100'],['Material','Nylon']],U('match the clip to your old one'));
+  put('rashod','Clipley','Heat-shrink tubing set, 127-piece','HT-127',5.95,NONE,'Cable ties','12 months','Aftermarket','Seals and insulates repaired wiring.',[['Pieces','127'],['Sizes','2–13 mm']],U('general workshop use'));
+  put('elektr','Voltmere','Battery charger, 12 V, 4 A','BC-4',34.95,NONE,'Battery care','24 months','Aftermarket','Charges and maintains standard and AGM batteries, then switches itself to a trickle.',[['Voltage','12 V'],['Output','4 A'],['Suits','Standard and AGM']],U('any 12 V car battery'));
+  put('elektr','Voltmere','Jump leads, 3 m, 25 mm²','JL-25',18.95,NONE,'Battery care','24 months','Aftermarket','Insulated clamps and a storage bag.',[['Length','3 m'],['Cable','25 mm²']],U('any 12 V car battery'));
+  put('elektr','Voltmere','Relay, 12 V 40 A, 4-pin','RL-40',4.25,NONE,'Fuses and relays','12 months','Aftermarket','Standard relay for lights, horn or fans.',[['Voltage','12 V'],['Rating','40 A'],['Pins','4']],U('match the pin layout to your old one'));
+  put('elektr','Voltmere','Blade fuse assortment, 120-piece','FA-120',6.95,NONE,'Fuses and relays','6 months','Aftermarket','Mini and standard blade fuses from 5 A to 30 A, with a puller.',[['Pieces','120'],['Ratings','5–30 A']],U('match the fuse type and rating to your old one'));
+  put('elektr','Voltmere','Battery terminal clamps, pair','BT-2',4.95,NONE,'Battery care','12 months','Aftermarket','Positive and negative clamps for round battery posts.',[['Pack size','2'],['Material','Brass']],U('round battery posts'));
+  put('tormoz','Stopwell','Brake pad grease, 75 ml tube','PG-75',5.45,NONE,'Brake care','12 months','Aftermarket','Ceramic grease for the backs and edges of the pads. Keep it off the discs.',[['Volume','75 ml'],['Type','Ceramic']],U('any disc brakes'));
+  put('tormoz','Stopwell','Brake bleeding kit, one-person','BB-1',8.95,NONE,'Brake care','12 months','Aftermarket','Hose with a one-way valve and a catch bottle, so one person can bleed the brakes.',[['Hose','1 m'],['Bottle','350 ml']],U('tool'));
+  put('tormoz','Ardenby','Brake pipe, copper-nickel, 7.6 m coil','BP-76',16.95,NONE,'Brake pipes','24 months','Aftermarket','Corrosion-resistant pipe for making up new brake lines.',[['Length','7.6 m'],['Diameter','4.75 mm (3/16 in)'],['Material','Copper-nickel']],U('check the pipe size against your old one'));
+  put('kpp','Gearsby','CV joint grease, 90 g sachet','CG-90',2.45,NONE,'CV joint boots','12 months','Aftermarket','Molybdenum grease for one driveshaft joint.',[['Weight','90 g'],['Type','Molybdenum']],U('any driveshaft joint'));
+  put('kpp','Gearsby','CV boot clamps, pack of 10','BC-10',4.95,NONE,'CV joint boots','12 months','Aftermarket','Stainless clamps for driveshaft boots, five large and five small.',[['Pack size','10'],['Material','Stainless steel']],U('check the size against your boot'));
+  put('kpp','Coghurst','Clutch alignment tool set, 17-piece','CA-17',16.95,NONE,'Clutch tools','12 months','Aftermarket','Centres the clutch plate before the gearbox goes back on.',[['Pieces','17'],['Packaging','Carry case']],U('tool'));
+  put('instr','Holtwick','Torque wrench, 1/2 in drive, 40–210 Nm','TW-210',39.95,NONE,'Torque wrenches','24 months','Aftermarket','Clicks when the set torque is reached. Check the setting in your handbook before tightening wheel bolts.',[['Drive','1/2 in'],['Range','40–210 Nm'],['Packaging','Case']],U('tool'));
+  put('instr','Holtwick','Axle stands, 3 tonne, pair','AS-3',29.95,NONE,'Jacks','24 months','Aftermarket','Ratchet stands that hold the car once it is jacked up.',[['Capacity','3 tonnes per pair'],['Height','280–410 mm'],['Pack size','2']],U('check your car’s weight and jacking points'));
+  put('instr','Holtwick','Socket set, 1/4 and 1/2 in drive, 94-piece','SS-94',54.95,NONE,'Sockets','24 months','Aftermarket','Metric sockets, bits, extensions and two ratchets in a case.',[['Pieces','94'],['Sizes','4–32 mm'],['Material','Chrome vanadium steel']],U('tool'));
+  put('instr','Holtwick','Oil filter wrench, adjustable strap','FW-1',7.95,NONE,'Hand tools','12 months','Aftermarket','Grips filters from 60 to 140 mm across.',[['Filter size','60–140 mm'],['Drive','1/2 in']],U('tool'));
+  put('instr','Holtwick','Brake piston wind-back set, 11-piece','BW-11',19.95,NONE,'Hand tools','12 months','Aftermarket','Winds back rear caliper pistons when you fit new pads.',[['Pieces','11'],['Packaging','Carry case']],U('tool'));
+  put('instr','Holtwick','Trim removal tools, plastic, 5-piece','TR-5',6.95,NONE,'Hand tools','12 months','Aftermarket','Lifts clips and door cards without marking the paint.',[['Pieces','5'],['Material','Nylon']],U('tool'));
+  put('instr','Holtwick','Hex and Torx key set, 18-piece','HK-18',9.45,NONE,'Spanners','12 months','Aftermarket','Long-arm keys in two holders.',[['Pieces','18'],['Hex','1.5–10 mm'],['Torx','T10–T50']],U('tool'));
+  put('instr','Lumeby','Rechargeable inspection lamp, 500 lumens','IL-500',22.95,NONE,'Workshop lighting','12 months','Aftermarket','Magnetic base and hook, charges by USB-C.',[['Output','500 lumens'],['Run time','3 hours'],['Charging','USB-C']],U('tool'));
+  put('instr','Gritstone','Wet and dry paper, assorted, 25 sheets','WD-25',5.95,NONE,'Abrasives','6 months','Aftermarket','For rubbing down paint and filler before spraying.',[['Grits','P180–P2000'],['Sheets','25']],U('tool'));
+  put('svet','Lumeby','H1 headlight bulbs, 12 V 55 W, twin pack','LB-H1',9.95,NONE,'Bulbs','6 months','Aftermarket','Pair of halogen main beam bulbs for lamps that take an H1 bulb.',[['Cap','P14.5s'],['Power','55 W'],['Voltage','12 V'],['Pack size','2']],U('only for lamps that take an H1 bulb'));
+  put('svet','Lumeby','H11 bulb, 12 V 55 W','LB-H11',7.95,NONE,'Bulbs','6 months','Aftermarket','Halogen bulb for fog lights and some dipped beams.',[['Cap','PGJ19-2'],['Power','55 W'],['Voltage','12 V']],U('only for lamps that take an H11 bulb'));
+  put('svet','Lumeby','PY21W indicator bulb, amber, 12 V 21 W','LB-PY21',1.75,NONE,'Bulbs','6 months','Aftermarket','Amber bulb for indicators behind a clear lens.',[['Cap','BAU15s'],['Power','21 W'],['Colour','Amber']],U('match the cap and voltage to your old bulb'));
+  put('svet','Lumeby','P21/5W brake and tail bulb, 12 V','LB-P215',1.65,NONE,'Bulbs','6 months','Aftermarket','Two-filament bulb for a combined brake and tail light.',[['Cap','BAY15d'],['Power','21/5 W'],['Voltage','12 V']],U('match the cap and voltage to your old bulb'));
+  put('svet','Lumeby','W5W sidelight bulbs, 12 V 5 W, pack of 10','LB-W5',4.95,NONE,'Bulbs','6 months','Aftermarket','Capless bulbs for sidelights and number plate lights.',[['Cap','W2.1x9.5d'],['Power','5 W'],['Pack size','10']],U('match the cap and voltage to your old bulb'));
+  put('svet','Lumeby','Spare bulb kit, H7, 12 V','LB-KIT7',8.95,NONE,'Bulb kits','6 months','Aftermarket','One of each common bulb and spare fuses in a case. Handy for driving in Europe.',[['Includes','H7, P21W, PY21W, P21/5W, W5W, fuses'],['Voltage','12 V']],U('only for cars with H7 headlights'));
+  put('svet','Lumeby','Headlight restoration kit','HR-1',14.95,NONE,'Lamp care','12 months','Aftermarket','Sanding discs, polish and sealant for cloudy plastic headlights.',[['Includes','Discs, pad, polish, sealant'],['Treats','2 headlights']],U('plastic headlight lenses'));
+  put('masla','Oakmere','Fully synthetic engine oil 5W-40, 5 litres','OM-540',29.95,NONE,'Engine oils','12 months','Aftermarket','Fully synthetic oil for petrol and diesel engines that need a 5W-40 grade.',[['Viscosity','5W-40'],['Base','Fully synthetic'],['Volume','5 litres']],U('check the grade and approval in your handbook'));
+  put('masla','Oakmere','Fully synthetic engine oil 0W-20, 5 litres','OM-020',38.95,NONE,'Engine oils','12 months','Aftermarket','Thin oil for newer petrol and hybrid engines that need a 0W-20 grade.',[['Viscosity','0W-20'],['Base','Fully synthetic'],['Volume','5 litres']],U('check the grade and approval in your handbook'));
+  put('masla','Oakmere','Antifreeze and coolant, ready to use, 5 litres','OM-AF5',13.95,NONE,'Coolant','12 months','Aftermarket','Protects down to −36 °C. Never open a hot cooling system.',[['Volume','5 litres'],['Protects to','−36 °C']],U('check the coolant type in your handbook'));
+  put('masla','Oakmere','Automatic gearbox fluid, 1 litre','OM-ATF1',9.95,NONE,'Gear oils','12 months','Aftermarket','For topping up automatic gearboxes and some power steering systems.',[['Volume','1 litre'],['Type','Multi-vehicle']],U('check the fluid type in your handbook'));
+  put('masla','Oakmere','Diesel exhaust fluid, 10 litres','OM-DEF10',14.95,NONE,'Diesel exhaust fluid','12 months','Aftermarket','Urea solution for diesel cars with a separate blue filler. Never pour it into the fuel tank.',[['Volume','10 litres'],['Includes','Pouring spout']],U('diesel cars with an exhaust fluid tank'));
+  put('masla','Oakmere','Brake cleaner spray, 500 ml','OM-BC500',3.95,NONE,'Workshop sprays','12 months','Aftermarket','Removes oil and brake dust and leaves no residue.',[['Volume','500 ml']],U('general workshop use'));
+  put('masla','Oakmere','Multi-purpose grease, 400 g cartridge','OM-G400',4.95,NONE,'Greases','12 months','Aftermarket','Lithium grease for hinges, joints and bearings.',[['Weight','400 g'],['Type','Lithium']],U('general workshop use'));
+  put('masla','Oakmere','De-icer spray, 600 ml','OM-DI600',3.45,NONE,'Screenwash','12 months','Aftermarket','Clears ice from the windscreen and frozen locks.',[['Volume','600 ml']],U('any windscreen'));
+  put('masla','Oakmere','Penetrating oil spray, 400 ml','OM-PO400',4.45,NONE,'Workshop sprays','12 months','Aftermarket','Frees rusted nuts and bolts.',[['Volume','400 ml']],U('general workshop use'));
 })();
 
 window.TIPS = {"dvig": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "rashod": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "podvesk": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "kuzov": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "elektr": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "tormoz": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "instr": "Check the size and the part number before you order.", "kpp": "Check the part number and the fitment list against your car before you order. If you’re not sure, send us your VIN.", "svet": "Match the cap type and the voltage to your old bulb before you order.", "masla": "Check the grade in your owner’s handbook before you order."};
@@ -2351,6 +2416,16 @@ input[type=range][data-rng]::-webkit-slider-thumb{pointer-events:auto;-webkit-ap
 input[type=range][data-rng]::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(20,20,20,.35);cursor:grab;background:#E01F26}
 input[type=range][data-rng="max"]::-webkit-slider-thumb{background:#141414}
 input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
+.hero-pic{position:absolute;left:0;top:110px;width:100%;height:470px;object-fit:cover;object-position:30% 50%;opacity:.6;-webkit-mask-image:linear-gradient(transparent,#000 22% 62%,transparent);mask-image:linear-gradient(transparent,#000 22% 62%,transparent)}
+@media(min-width:1000px){
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,500px)!important}
+  .hero-pic{left:auto;right:0;top:0;width:76%;height:100%;object-position:0 46%;opacity:1;-webkit-mask-image:linear-gradient(90deg,transparent 4%,rgba(0,0,0,.3) 20%,#000 40%);mask-image:linear-gradient(90deg,transparent 4%,rgba(0,0,0,.3) 20%,#000 40%)}
+}
+.flt-btn{display:none}
+@media(max-width:640px){.flt{max-width:none!important;flex-basis:100%!important}.flt-btn{display:inline}.flt:not(.open)>div>*:nth-child(n+2){display:none!important}}
+.tile-pic{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:#EDEDF0;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.tile:hover .tile-pic{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){.tile:hover .tile-pic{transform:none}}
 @keyframes shimmer{0%{background-position:-200px 0}100%{background-position:400px 0}}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -2372,8 +2447,9 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
 
 <header style="background:#fff;border-bottom:1px solid #E4E4E8;position:sticky;top:0;z-index:40">
   <div style="max-width:1320px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:28px;flex-wrap:wrap">
-    <button type="button" class="b" onClick="{{ goHome }}" aria-label="Cogsby Car Parts, home page" style="display:flex;align-items:stretch;gap:0;flex:none">
-      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjI2IDM2MiI+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0UwMjIyOCIgc3Ryb2tlLXdpZHRoPSIyNiI+CiAgPGNpcmNsZSBjeD0iMTgyIiBjeT0iMTgxIiByPSIxMzAiLz48Y2lyY2xlIGN4PSIxODIiIGN5PSIxODEiIHI9IjYyIi8+CjwvZz4KPHBhdGggZD0iTTE4MiA1MWExMzAgMTMwIDAgMCAwLTkyIDM4bDkyIDkyeiIgZmlsbD0iI0UwMjIyOCIvPgo8ZyBmaWxsPSIjRTAyMjI4Ij48Y2lyY2xlIGN4PSIxODIiIGN5PSIxMzkiIHI9IjE1Ii8+PGNpcmNsZSBjeD0iMTgyIiBjeT0iMjIzIiByPSIxNSIvPgo8Y2lyY2xlIGN4PSIxNDAiIGN5PSIxODEiIHI9IjE1Ii8+PGNpcmNsZSBjeD0iMjI0IiBjeT0iMTgxIiByPSIxNSIvPjwvZz4KPHRleHQgeD0iMzc0IiB5PSIxNzYiIGZpbGw9IiNFMDIyMjgiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjaywgQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIKICAgICAgZm9udC1zaXplPSIxNTIiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc3R5bGU9Iml0YWxpYyIKICAgICAgdGV4dExlbmd0aD0iNzgwIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmdBbmRHbHlwaHMiPkNPR1NCWTwvdGV4dD4KPHRleHQgeD0iMzc0IiB5PSIzMDAiIGZpbGw9IiNFMDIyMjgiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjaywgQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIKICAgICAgZm9udC1zaXplPSIxMDQiIGZvbnQtd2VpZ2h0PSI5MDAiCiAgICAgIHRleHRMZW5ndGg9Ijc4MCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nQW5kR2x5cGhzIj5DQVIgUEFSVFM8L3RleHQ+PC9zdmc+" alt="Cogsby Car Parts" style="height:46px;width:auto;display:block;flex:none">
+    <button type="button" class="b" onClick="{{ goHome }}" aria-label="Cogsby Car Parts, home page" style="display:flex;align-items:center;gap:6px;flex:none">
+      <img src="../../logo/cogsby.webp" alt="" width="173" height="176" style="height:54px;width:auto;margin:-4px 0;display:block;flex:none">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM2NiAwIDgwMCAzNjIiPgo8dGV4dCB4PSIzNzQiIHk9IjE3NiIgZmlsbD0iI0UwMjIyOCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIgogICAgICBmb250LXNpemU9IjE1MiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zdHlsZT0iaXRhbGljIgogICAgICB0ZXh0TGVuZ3RoPSI3ODAiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyI+Q09HU0JZPC90ZXh0Pgo8dGV4dCB4PSIzNzQiIHk9IjMwMCIgZmlsbD0iI0UwMjIyOCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIgogICAgICBmb250LXNpemU9IjEwNCIgZm9udC13ZWlnaHQ9IjkwMCIKICAgICAgdGV4dExlbmd0aD0iNzgwIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmdBbmRHbHlwaHMiPkNBUiBQQVJUUzwvdGV4dD48L3N2Zz4=" alt="Cogsby Car Parts" style="height:46px;width:auto;display:block;flex:none">
     </button>
     <nav style="display:flex;gap:26px;flex-wrap:wrap">
       <button type="button" class="b" onClick="{{ goHome }}" style="font:600 13.5px/1 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#141414;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .18s,color .18s" style-hover="color:#E01F26;border-bottom-color:#E01F26">Home</button>
@@ -2417,8 +2493,8 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <div>
   <section style="background:#141414;background-image:radial-gradient(circle at 18% 8%,rgba(224,31,38,.35),transparent 46%),repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px);position:relative;overflow:hidden">
-    
-    <div style="max-width:1320px;margin:0 auto;padding:52px 20px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:44px;align-items:center">
+    <img class="hero-pic" src="photos/hero.webp" width="1920" height="1120" fetchpriority="high" alt="A red car with its bonnet open, up on a lift in a workshop">
+    <div class="hero-in" style="max-width:1320px;margin:0 auto;padding:52px 20px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:44px;align-items:center;position:relative">
       <div style="max-width:520px">
         <div style="display:inline-flex;align-items:center;gap:8px;background:#E01F26;padding:5px 11px;margin-bottom:20px">
           <span style="font:600 11px 'Manrope',sans-serif;letter-spacing:.16em;color:#fff;text-transform:uppercase">Demoford · Exampleshire</span>
@@ -2426,14 +2502,14 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         
         <h1 style="font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(38px,5.2vw,64px);line-height:1.14;letter-spacing:.018em;text-transform:uppercase;color:#fff;margin:0 0 18px"><span style="color:#E01F26">Car parts</span><br><span style="white-space:nowrap">that fit your</span><br><span style="white-space:nowrap">make, model</span><br>and engine</h1><p style="font:500 16.5px/1.55 'Manrope',sans-serif;color:#b9b9c2;margin:0 0 26px;max-width:430px;text-wrap:pretty">Search by VIN, by car or by part number. Order for UK delivery, or collect from 1 Station Road, Demoford.</p>
         <div style="display:flex;flex-wrap:wrap;gap:26px">
-          <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">{{ makeCount }}</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#7d7d88;margin-top:4px">car makes</div></div>
-          <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">2–5 days</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#7d7d88;margin-top:4px">for special orders</div></div>
-          <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">14 days</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#7d7d88;margin-top:4px">to return a part</div></div>
+          <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">{{ makeCount }}</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#a9a9b4;margin-top:4px">car makes</div></div>
+          <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">2–5 days</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#a9a9b4;margin-top:4px">for special orders</div></div>
+          <div><div style="font-family:'Oswald',sans-serif;font-size:30px;color:#fff;line-height:1">14 days</div><div style="font:600 11.5px 'Manrope',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#a9a9b4;margin-top:4px">to return a part</div></div>
         </div>
       </div>
 
       <div id="poisk">
-      <div style="font:700 11px 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#b9b9c2;margin-bottom:10px">Find your parts</div>
+      <div style="font:700 11px 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:10px">Find your parts</div>
       <div style="background:#fff;border-top:4px solid #E01F26;box-shadow:0 24px 60px rgba(0,0,0,.45)">
         <div style="display:flex;border-bottom:1px solid #E4E4E8">
           <button onClick="{{ tabCar }}" aria-pressed="{{ isTabCar }}" style="flex:1;background:{{ tabCarBg }};color:{{ tabCarFg }};border:none;border-right:1px solid #E4E4E8;padding:15px 10px;cursor:pointer;font:700 12.5px 'Manrope',sans-serif;letter-spacing:.07em;text-transform:uppercase;transition:background .16s,color .16s">By car</button>
@@ -2596,7 +2672,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         </div>
       </div>
       </div>
-    </div><div style="height:26px;background:#E01F26;clip-path:polygon(0 100%,100% 0,100% 100%)"></div>
+    </div><div style="height:26px;background:#E01F26;clip-path:polygon(0 100%,100% 0,100% 100%);position:relative"></div>
   </section>
 
   <section style="max-width:1320px;margin:0 auto;padding:56px 20px 10px">
@@ -2605,11 +2681,11 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
       <span style="height:2px;flex:1;background:#E4E4E8"></span>
       <button type="button" class="b" onClick="{{ goCatalogAll }}" style="font:700 12px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#E01F26">See all parts →</button>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(236px,calc(50% - 6px)),1fr));gap:12px">
       <sc-for list="{{ categories }}" as="c" hint-placeholder-count="12">
-        <button type="button" class="b" onClick="{{ c.open }}" style="width:100%;border:1px solid #E4E4E8;background:#fff;padding:18px 16px;display:flex;flex-direction:column;gap:14px;min-height:118px;transition:border-color .18s,box-shadow .18s,transform .18s" style-hover="border-color:#E01F26;box-shadow:0 8px 20px rgba(20,20,20,.09);transform:translateY(-2px)">
-          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#E01F26" stroke-width="1.4" stroke-linecap="round"><path sc-camel-d="{{ c.icon }}"></path></svg>
-          <div>
+        <button type="button" class="b tile" onClick="{{ c.open }}" aria-label="{{ c.label }}" style="width:100%;border:1px solid #E4E4E8;background:#fff;display:flex;flex-direction:column;transition:border-color .18s,box-shadow .18s,transform .18s" style-hover="border-color:#E01F26;box-shadow:0 8px 20px rgba(20,20,20,.09);transform:translateY(-2px)">
+          <span style="display:block;position:relative;overflow:hidden">{{ c.photo }}<span style="position:absolute;left:0;bottom:0;width:40px;height:38px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#E01F26" stroke-width="1.5" stroke-linecap="round"><path sc-camel-d="{{ c.icon }}"></path></svg></span></span>
+          <div style="padding:8px 14px 15px 12px">
             <div style="font:700 14px/1.3 'Manrope',sans-serif;color:#141414">{{ c.name }}</div>
             <div style="font:500 12px 'Manrope',sans-serif;color:#8b8b95;margin-top:4px">{{ c.countLabel }}</div>
           </div>
@@ -2674,11 +2750,11 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
   </div>
 
   <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
-    <aside style="flex:1 1 250px;max-width:280px;min-width:240px">
+    <aside class="{{ filtersClass }}" style="flex:1 1 250px;max-width:280px;min-width:240px">
       <div style="border:1px solid #E4E4E8;background:#fff">
         <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #E4E4E8;background:#F4F4F6">
           <span style="font:700 12.5px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase">Filters</span>
-          <button type="button" class="b" onClick="{{ resetFilters }}" style="font:600 12px 'Manrope',sans-serif;color:#E01F26;text-decoration:underline">Clear all</button>
+          <span style="display:flex;gap:16px"><button type="button" class="b" onClick="{{ resetFilters }}" style="font:600 12px 'Manrope',sans-serif;color:#E01F26;text-decoration:underline">Clear all</button><button type="button" class="b flt-btn" onClick="{{ toggleFilters }}" aria-expanded="{{ filtersOpen }}" style="font:700 12px 'Manrope',sans-serif;text-decoration:underline">{{ filtersLabel }}</button></span>
         </div>
 
         <div style="padding:16px;border-bottom:1px solid #E4E4E8">
@@ -2777,7 +2853,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
           <sc-for list="{{ page }}" as="p" hint-placeholder-count="9">
             <div style="border:1px solid #E4E4E8;background:#fff;display:flex;flex-direction:column;animation:fadeup .22s ease both;transition:transform .18s,box-shadow .18s,border-color .18s" style-hover="transform:translateY(-4px);box-shadow:0 12px 26px rgba(20,20,20,.13);border-color:#d3d3da">
               <button type="button" class="b in" onClick="{{ p.open }}" aria-label="{{ p.openLabel }}" style="width:100%;position:relative;background:#F4F4F6;border-bottom:1px solid #E4E4E8;height:158px;display:grid;place-items:center">
-                {{ p.photo }}<sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="58" height="58" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ p.icon }}"></path></svg></sc-if>
+                {{ p.photo }}
                 <span style="position:absolute;left:0;top:0;background:#141414;color:#fff;font:700 9px 'Manrope',sans-serif;letter-spacing:.1em;padding:5px 7px;text-transform:uppercase">{{ p.catName }}</span>
               </button>
               <div style="padding:12px 13px 14px;display:flex;flex-direction:column;gap:7px;flex:1">
@@ -2803,7 +2879,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         <div style="display:flex;flex-direction:column;gap:10px">
           <sc-for list="{{ page }}" as="p" hint-placeholder-count="6">
             <div style="border:1px solid #E4E4E8;background:#fff;display:flex;gap:16px;padding:14px;flex-wrap:wrap;animation:fadeup .22s ease both;transition:border-color .18s,box-shadow .18s" style-hover="border-color:#d3d3da;box-shadow:0 8px 18px rgba(20,20,20,.09)">
-              <button type="button" class="b" onClick="{{ p.open }}" aria-label="{{ p.openLabel }}" style="flex:none;width:118px;height:100px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ p.photo }}<sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ p.icon }}"></path></svg></sc-if></button>
+              <button type="button" class="b" onClick="{{ p.open }}" aria-label="{{ p.openLabel }}" style="position:relative;flex:none;width:118px;height:100px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ p.photoSmall }}</button>
               <div style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px">
                 <div style="font:700 11px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8b8b95">{{ p.brand }} · {{ p.orig }}</div>
                 <button type="button" class="b" onClick="{{ p.open }}" style="width:100%;display:flex;align-items:flex-start;font:700 15.5px/1.3 'Manrope',sans-serif">{{ p.name }}</button>
@@ -2845,14 +2921,9 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
   <div style="display:flex;gap:34px;flex-wrap:wrap;align-items:flex-start">
     <div style="flex:1 1 420px;min-width:300px">
       <div style="border:1px solid #E4E4E8;background:#F4F4F6;aspect-ratio:4/3;display:grid;place-items:center;position:relative">
-        {{ pr.photoBig }}<sc-if value="{{ pr.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="150" height="150" fill="none" stroke="#a0a0aa" stroke-width=".9"><path sc-camel-d="{{ pr.icon }}"></path></svg></sc-if>
+        {{ pr.photoBig }}
         <span style="position:absolute;left:0;top:0;background:#141414;color:#fff;font:700 10px 'Manrope',sans-serif;letter-spacing:.1em;padding:6px 9px;text-transform:uppercase">{{ pr.catName }}</span>
-        <span style="position:absolute;right:12px;bottom:12px;font:500 11.5px 'Manrope',sans-serif;color:#9a9aa4">ask for a photo on WhatsApp</span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px">
-        <sc-for list="{{ pr.thumbs }}" as="t" hint-placeholder-count="4">
-          <div style="border:1px solid {{ t.bd }};background:#F4F4F6;aspect-ratio:1;display:grid;place-items:center">{{ t.photo }}<sc-if value="{{ t.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ t.icon }}"></path></svg></sc-if></div>
-        </sc-for>
+        <span style="position:absolute;right:12px;bottom:12px;font:500 11.5px 'Manrope',sans-serif;color:#6b6b75">{{ pr.photoHint }}</span>
       </div>
     </div>
 
@@ -2908,7 +2979,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
   <section style="margin-top:48px">
     <h2 style="font-family:'Oswald',sans-serif;font-weight:600;font-size:26px;text-transform:uppercase;margin:0 0 14px;border-bottom:3px solid #141414;padding-bottom:10px">Fits these vehicles</h2>
     <div style="border:1px solid #E4E4E8;overflow:auto">
-      <table style="width:100%;border-collapse:collapse;min-width:640px">
+      <table style="width:100%;border-collapse:collapse">
         <thead><tr style="background:#141414">
           <th style="text-align:left;padding:11px 14px;font:700 10.5px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff">Make</th>
           <th style="text-align:left;padding:11px 14px;font:700 10.5px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff">Model</th>
@@ -2962,7 +3033,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         <tbody>
           <sc-for list="{{ pr.analogs }}" as="a" hint-placeholder-count="4">
             <tr style="border-bottom:1px solid #F0F0F3">
-              <td style="padding:12px 14px"><div style="display:flex;align-items:center;gap:11px"><button type="button" class="b" onClick="{{ a.open }}" aria-label="{{ a.openLabel }}" style="flex:none;width:52px;height:44px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ a.photo }}<sc-if value="{{ a.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ a.icon }}"></path></svg></sc-if></button><div><button type="button" class="b" onClick="{{ a.open }}" aria-label="{{ a.brandLabel }}" style="font:700 13.5px 'Manrope',sans-serif">{{ a.brand }}</button><div style="font:500 12px 'Manrope',sans-serif;color:#8b8b95;margin-top:2px">{{ a.type }}</div></div></div></td>
+              <td style="padding:12px 14px"><div style="display:flex;align-items:center;gap:11px"><button type="button" class="b" onClick="{{ a.open }}" aria-label="{{ a.openLabel }}" style="position:relative;flex:none;width:52px;height:44px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ a.photoSmall }}</button><div><button type="button" class="b" onClick="{{ a.open }}" aria-label="{{ a.brandLabel }}" style="font:700 13.5px 'Manrope',sans-serif">{{ a.brand }}</button><div style="font:500 12px 'Manrope',sans-serif;color:#8b8b95;margin-top:2px">{{ a.type }}</div></div></div></td>
               <td style="padding:12px 14px;font:500 13px 'JetBrains Mono',monospace;white-space:nowrap;color:#E01F26">{{ a.oem }}</td>
               <td style="padding:12px 14px">
                 <sc-if value="{{ a.inStock }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;white-space:nowrap;font:700 11px 'Manrope',sans-serif;color:#1E9E5A;background:#E8F6EE;padding:4px 8px">{{ a.stockLabel }}</span></sc-if>
@@ -2989,7 +3060,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">
       <sc-for list="{{ pr.related }}" as="p" hint-placeholder-count="4">
         <div style="border:1px solid #E4E4E8;background:#fff;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s" style-hover="transform:translateY(-4px);box-shadow:0 12px 26px rgba(20,20,20,.13)">
-          <button type="button" class="b in" onClick="{{ p.open }}" aria-label="{{ p.openLabel }}" style="width:100%;background:#F4F4F6;border-bottom:1px solid #E4E4E8;height:130px;display:grid;place-items:center">{{ p.photo }}<sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ p.icon }}"></path></svg></sc-if></button>
+          <button type="button" class="b in" onClick="{{ p.open }}" aria-label="{{ p.openLabel }}" style="width:100%;position:relative;background:#F4F4F6;border-bottom:1px solid #E4E4E8;height:130px;display:grid;place-items:center">{{ p.photo }}</button>
           <div style="padding:12px 13px 14px;display:flex;flex-direction:column;gap:6px;flex:1">
             <div style="font:700 11px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8b8b95">{{ p.brand }}</div>
             <button type="button" class="b" onClick="{{ p.open }}" style="width:100%;display:flex;align-items:flex-start;font:600 13.5px/1.35 'Manrope',sans-serif;min-height:36px">{{ p.name }}</button>
@@ -3153,7 +3224,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
         </sc-if>
         <sc-for list="{{ cartRows }}" as="r" hint-placeholder-count="0">
           <div style="border:1px solid #E4E4E8;background:#fff;padding:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
-            <button type="button" class="b" onClick="{{ r.open }}" aria-label="{{ r.openLabel }}" style="flex:none;width:92px;height:80px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ r.photo }}<sc-if value="{{ r.noImg }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#a6a6b0" stroke-width="1.1"><path sc-camel-d="{{ r.icon }}"></path></svg></sc-if></button>
+            <button type="button" class="b" onClick="{{ r.open }}" aria-label="{{ r.openLabel }}" style="position:relative;flex:none;width:92px;height:80px;background:#F4F4F6;border:1px solid #E4E4E8;display:grid;place-items:center">{{ r.photoSmall }}</button>
             <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:5px">
               <div style="font:700 11px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8b8b95">{{ r.brand }}</div>
               <button type="button" class="b" onClick="{{ r.open }}" style="width:100%;display:flex;align-items:flex-start;font:700 14.5px/1.35 'Manrope',sans-serif">{{ r.name }}</button>
@@ -3218,8 +3289,9 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
   <div style="height:6px;background:#E01F26"></div>
   <div style="max-width:1320px;margin:0 auto;padding:44px 20px 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px">
     <div>
-      <div style="display:flex;align-items:stretch;margin-bottom:16px">
-        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjI2IDM2MiI+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0UwMjIyOCIgc3Ryb2tlLXdpZHRoPSIyNiI+CiAgPGNpcmNsZSBjeD0iMTgyIiBjeT0iMTgxIiByPSIxMzAiLz48Y2lyY2xlIGN4PSIxODIiIGN5PSIxODEiIHI9IjYyIi8+CjwvZz4KPHBhdGggZD0iTTE4MiA1MWExMzAgMTMwIDAgMCAwLTkyIDM4bDkyIDkyeiIgZmlsbD0iI0UwMjIyOCIvPgo8ZyBmaWxsPSIjRTAyMjI4Ij48Y2lyY2xlIGN4PSIxODIiIGN5PSIxMzkiIHI9IjE1Ii8+PGNpcmNsZSBjeD0iMTgyIiBjeT0iMjIzIiByPSIxNSIvPgo8Y2lyY2xlIGN4PSIxNDAiIGN5PSIxODEiIHI9IjE1Ii8+PGNpcmNsZSBjeD0iMjI0IiBjeT0iMTgxIiByPSIxNSIvPjwvZz4KPHRleHQgeD0iMzc0IiB5PSIxNzYiIGZpbGw9IiNFMDIyMjgiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjaywgQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIKICAgICAgZm9udC1zaXplPSIxNTIiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc3R5bGU9Iml0YWxpYyIKICAgICAgdGV4dExlbmd0aD0iNzgwIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmdBbmRHbHlwaHMiPkNPR1NCWTwvdGV4dD4KPHRleHQgeD0iMzc0IiB5PSIzMDAiIGZpbGw9IiNFMDIyMjgiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjaywgQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIKICAgICAgZm9udC1zaXplPSIxMDQiIGZvbnQtd2VpZ2h0PSI5MDAiCiAgICAgIHRleHRMZW5ndGg9Ijc4MCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nQW5kR2x5cGhzIj5DQVIgUEFSVFM8L3RleHQ+PC9zdmc+" alt="Cogsby Car Parts" style="height:46px;width:auto;display:block;flex:none">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:16px">
+        <img src="../../logo/cogsby.webp" alt="" width="173" height="176" style="height:54px;width:auto;margin:-4px 0;display:block;flex:none">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM2NiAwIDgwMCAzNjIiPgo8dGV4dCB4PSIzNzQiIHk9IjE3NiIgZmlsbD0iI0UwMjIyOCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIgogICAgICBmb250LXNpemU9IjE1MiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zdHlsZT0iaXRhbGljIgogICAgICB0ZXh0TGVuZ3RoPSI3ODAiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyI+Q09HU0JZPC90ZXh0Pgo8dGV4dCB4PSIzNzQiIHk9IjMwMCIgZmlsbD0iI0UwMjIyOCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIgogICAgICBmb250LXNpemU9IjEwNCIgZm9udC13ZWlnaHQ9IjkwMCIKICAgICAgdGV4dExlbmd0aD0iNzgwIiBsZW5ndGhBZGp1c3Q9InNwYWNpbmdBbmRHbHlwaHMiPkNBUiBQQVJUUzwvdGV4dD48L3N2Zz4=" alt="Cogsby Car Parts" style="height:46px;width:auto;display:block;flex:none">
       </div>
       <div style="font:700 12px 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:8px">Car parts</div>
       <p style="font:500 13px/1.6 'Manrope',sans-serif;color:#8b8b95;margin:0">matched to your make, model and engine. In stock or to order</p>
@@ -3253,6 +3325,7 @@ input[type=range][data-rng="max"]::-moz-range-thumb{background:#141414}
   <div style="border-top:1px solid #2a2a2a">
     <div style="max-width:1320px;margin:0 auto;padding:16px 20px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;font:500 12px 'Manrope',sans-serif;color:#6f6f79">
       <span>Company no. 00000000 · VAT no. GB 000 0000 00</span>
+      <a href="photos/credits.html" style="color:#9a9aa4;text-decoration:underline">Photo credits</a>
       <span>© 2026 Cogsby Car Parts. Demo shop: orders are not real</span>
     </div>
   </div>
@@ -3265,12 +3338,13 @@ const CATS=window.CATS,CATNAME=window.CATNAME,CATICON=window.CATICON,RAW=window.
 const CARS=window.CARS,POPULAR=window.POPULAR_MAKES,fitsRow=window.fitsRow,yearsOf=window.yearsOf,enginesOf=window.enginesOf;
 
 
-const IMG = {};
-
-function makeImg(id,pct){
-  const src = IMG[id];
-  if(!src) return null;
-  return React.createElement('img',{src:src,alt:'',style:{maxWidth:pct+'%',maxHeight:pct+'%',objectFit:'contain',mixBlendMode:'multiply'}});
+// a true photo of the part, or a small photo of its category that says there is no photo of the part itself
+function makeImg(p,pct,small){
+  const k = window.kindOf(p.oem), h = React.createElement;
+  const full = window.PHOTO_FULL.indexOf(k)>=0; if(full) pct = 100;
+  if(window.PHOTOS.indexOf(k)>=0) return h('img',{src:'photos/'+k+'.webp',alt:p.name,width:900,height:675,loading:'lazy',decoding:'async',style:{position:'absolute',inset:0,margin:'auto',width:pct+'%',height:pct+'%',objectFit:full?'cover':'contain',mixBlendMode:'multiply'}});
+  const pic = h('img',{key:'i',src:'photos/cat-'+p.cat+'.webp',alt:'',width:560,height:350,loading:'lazy',decoding:'async',style:{display:'block',width:'100%',height:'auto',opacity:.62,filter:'saturate(.45)'}});
+  return h('span',{style:{display:'block',width:small?'78%':'50%',maxWidth:300}},pic,small?null:h('span',{key:'t',style:{display:'block',marginTop:8,textAlign:'center',font:"600 11px 'Manrope',sans-serif",color:'#6b6b75'}},'No photo yet'));
 }
 const PRODUCTS = RAW.map(function(r){
   return {id:r[0],cat:r[1],brand:r[2],name:r[3],oem:r[4],price:r[5],old:r[6],qty:r[7],days:r[8],side:r[9],type:r[10],warranty:r[11],orig:r[12],pop:r[13],desc:r[14],specs:r[15]};
@@ -3399,7 +3473,7 @@ class Component extends DCLogic {
 
   // ——— navigation
   go(screen){ this.setState({screen:screen}); toTop(); }
-  openCat(cat){ this.setState({screen:'catalog',cat:cat,limit:12,catQ:'',catFocus:false,fBrands:[],fAvail:[],fSide:[],fType:[],fWarr:[],fOrig:[],pMin:0,pMax:PMAX}); toTop(); }
+  openCat(cat){ this.setState({screen:'catalog',fOpen:false,cat:cat,limit:12,catQ:'',catFocus:false,fBrands:[],fAvail:[],fSide:[],fType:[],fWarr:[],fOrig:[],pMin:0,pMax:PMAX}); toTop(); }
   openProduct(id){ this.setState({screen:'product',productId:id,qty:1}); toTop(); }
   add(id,n){
     const max = limitOf(byId(id));
@@ -3468,8 +3542,8 @@ class Component extends DCLogic {
     return {
       id:p.id, brand:p.brand, name:p.name, oem:p.oem, orig:p.orig,
       catName:CATNAME[p.cat], icon:CATICON[p.cat],
-      img:IMG[p.id]||null, hasImg:!!IMG[p.id], noImg:!IMG[p.id],
-      photo:makeImg(p.id,86), photoBig:makeImg(p.id,82),
+      photoHint:window.PHOTOS.indexOf(window.kindOf(p.oem))<0?'ask for a photo on WhatsApp':window.PAINTED.indexOf(window.kindOf(p.oem))<0?'':'Example picture',
+      photo:makeImg(p,88), photoSmall:makeImg(p,88,true), photoBig:makeImg(p,88),
       priceFmt:money(p.price), hasOld:p.old>0, oldFmt:p.old>0?money(p.old):'',
       inStock:p.qty>0, onOrder:p.qty===0,
       stockLabel: p.qty>0 ? (p.qty+' in stock') : ('To order: '+p.days+'–'+(p.days+1)+' days'),
@@ -3496,7 +3570,7 @@ class Component extends DCLogic {
     const base = (cq || s.cat==='all') ? POOL.slice() : catProducts;
     let results = base.filter(function(p){ return self.matches(p); });
     if(cq) results = results.filter(function(p){ return textHit(p,cq); });
-    if(s.sort==='pop') results.sort(function(a,b){ return b.pop-a.pop; });
+    results = window.shopOrder(results); // the other sorts keep this order among equals
     if(s.sort==='cheap') results.sort(function(a,b){ return a.price-b.price; });
     if(s.sort==='exp') results.sort(function(a,b){ return b.price-a.price; });
     if(s.sort==='fast') results.sort(function(a,b){ return (a.qty>0?0:a.days)-(b.qty>0?0:b.days); });
@@ -3579,14 +3653,13 @@ class Component extends DCLogic {
     const pd = this.deco(p);
     const inCart = s.items.filter(function(it){ return it.id===p.id; }).reduce(function(t,it){ return t+it.n; },0);
     const spare = Math.max(0,limitOf(p)-inCart), qty = Math.min(s.qty,Math.max(1,spare)), qtyAtMax = qty>=spare;
-    const analogs = POOL.filter(function(x){ return x.cat===p.cat && x.id!==p.id && sharesCar(p,x); }).slice(0,4).map(function(x){ return self.deco(x); });
+    const analogs = window.shopOrder(POOL.filter(function(x){ return x.cat===p.cat && x.id!==p.id && sharesCar(p,x); })).slice(0,4).map(function(x){ return self.deco(x); });
     const relCats = {dvig:'masla',rashod:'rashod',podvesk:'tormoz',kuzov:'svet',elektr:'dvig',tormoz:'podvesk',instr:'rashod',kpp:'dvig',svet:'kuzov',masla:'dvig'};
-    const related = POOL.filter(function(x){ return x.cat===(relCats[p.cat]||'rashod') && x.id!==p.id && sharesCar(p,x); }).slice(0,4).map(function(x){ return self.deco(x); });
+    const related = window.shopOrder(POOL.filter(function(x){ return x.cat===(relCats[p.cat]||'rashod') && x.id!==p.id && sharesCar(p,x); })).slice(0,4).map(function(x){ return self.deco(x); });
     const fitRows = FITS[p.id].map(function(r){
       const hit = fitsRow(r,s.car);
       return {brand:r[0],model:r[1],bg:hit?'#E8F6EE':'#fff',fg:hit?'#14663c':'#141414'};
     });
-    const thumbs = [0,1,2,3].map(function(i){ return {icon:CATICON[p.cat],img:IMG[p.id]||null,hasImg:!!IMG[p.id],noImg:!IMG[p.id],photo:makeImg(p.id,86),bd:i===0?'#E01F26':'#E4E4E8'}; });
 
     // part search suggestions
     const q = s.partQ.trim().toUpperCase();
@@ -3604,7 +3677,9 @@ class Component extends DCLogic {
     const engines = enginesOf(s.brand,s.model,s.year);
 
     const catList = CATS.map(function(c){
-      return {name:c[1],icon:c[2],countLabel:(function(n){ return n===1 ? '1 part' : n+' parts'; })(POOL.filter(function(p){ return p.cat===c[0]; }).length),open:function(){ self.openCat(c[0]); }};
+      const n = POOL.filter(function(p){ return p.cat===c[0]; }).length, countLabel = n===1 ? '1 part' : n+' parts';
+      return {name:c[1],icon:c[2],countLabel:countLabel,label:c[1]+', '+countLabel,
+        photo:React.createElement('img',{className:'tile-pic',src:'photos/cat-'+c[0]+'.webp',alt:window.CATALT[c[0]],width:560,height:350,loading:'lazy',decoding:'async'}),open:function(){ self.openCat(c[0]); }};
     });
 
     const vinLen = s.vin.length;
@@ -3690,6 +3765,8 @@ class Component extends DCLogic {
       orderNumber:s.orderNo, orderLead:s.orderLead, hasOrderLead:!!s.orderLead,
       submitOrder:function(){
         if(!(s.items.length>0 && s.orderName.trim().length>1 && s.orderPhone.replace(/\D/g,'').length>=10)) return;
+        // what was bought leaves the shelf
+        s.items.forEach(function(it){ const p = byId(it.id); if(p.qty>0){ p.qty -= it.n; if(!p.qty) p.days = 2; } });
         self.setState({ordered:true,orderLead:lead,waySwitched:false,orderNo:'CP-'+(4820+s.items.length+self.cartCount()),items:[],cartKey:s.cartKey+1,orderName:'',orderPhone:'',orderComment:''});
         toTop();
       },
@@ -3802,6 +3879,7 @@ class Component extends DCLogic {
       catSug:catSug, showCatSug:s.catFocus && catSug.length>0,
       catQAllNote:cq.length>0,
       hasCatFix:!!catFix, catFixLabel:catFix?catFix.label:'', catFixPick:catFix?catFix.pick:function(){},
+      filtersOpen:!!s.fOpen, filtersClass:s.fOpen?'flt open':'flt', filtersLabel:s.fOpen?'Hide':'Show', toggleFilters:function(){ self.setState({fOpen:!s.fOpen}); },
       resetFilters:function(){ self.setState({catQ:'',fBrands:[],fAvail:[],fSide:[],fType:[],fWarr:[],fOrig:[],pMin:0,pMax:PMAX,limit:12}); },
       pMin:s.pMin, pMax:s.pMax, pMinFmt:'£'+s.pMin, pMaxFmt:'£'+s.pMax+(s.pMax===PMAX?'+':''),
       trackLeft:(s.pMin/PMAX*100).toFixed(1)+'%', trackRight:(100-s.pMax/PMAX*100).toFixed(1)+'%',
@@ -3820,7 +3898,7 @@ class Component extends DCLogic {
       showMore:function(){ self.setState(function(st){ return {limit:st.limit+12}; }); },
 
       pr:Object.assign({},pd,{
-        fitRows:fitRows, specs:[{k:'Brand',v:p.brand},{k:'Part number',v:p.oem},{k:'Category',v:CATNAME[p.cat]},{k:'Warranty',v:p.warranty}].concat(p.specs.map(function(sp){return {k:sp[0],v:sp[1]};})), analogs:analogs, related:related, thumbs:thumbs,
+        fitRows:fitRows, specs:[{k:'Brand',v:p.brand},{k:'Part number',v:p.oem},{k:'Category',v:CATNAME[p.cat]},{k:'Warranty',v:p.warranty}].concat(p.specs.map(function(sp){return {k:sp[0],v:sp[1]};})), analogs:analogs, related:related,
         desc:p.desc, tip:TIPS[p.cat],
         hasAnalogs:analogs.length>0, hasRelated:related.length>0,
         collectLine:p.qty>0 ? 'free, same day if in stock' : 'free, once the part reaches us in '+leadOf(p),
