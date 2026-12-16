@@ -118,6 +118,7 @@ def home(r):
         ok(f'A4 {size} an offered street works and clears the mistake', 'STATION ROAD' in text(g, '#street-h').upper() and not g.locator('#pc-error').count())
         street(g, 'zz994ad')
         until(g, "/Orchard/.test(document.querySelector('#street-h').textContent) && !/Looking/.test(document.querySelector('.answers').textContent)")
+        ok(f'A1 {size} the new sign is on the screen', g.evaluate("(() => { const r = document.querySelector('#street-h').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })()"))
         t = text(g, '.answers')
         for want in ['Thursday 17 December', 'Rubbish and food waste', 'One lane closed by Upper Orchard', 'Fly-tipping by Upper Orchard', 'Moira Kettle and Ben Osei', 'Orchard ward']:
             ok(f'A2 {size} Orchard Road says {want}', want in t, t)
@@ -240,7 +241,7 @@ def mapping(r):
         g.wait_for_timeout(350)
         cover = g.evaluate("(() => { const a = document.querySelector('.map').getBoundingClientRect(), b = document.querySelector('.map-in').getBoundingClientRect(), p = document.querySelector('.you').getBoundingClientRect(); return [b.left - a.left, a.right - b.right, b.top - a.top, a.bottom - b.bottom, p.bottom - a.bottom]; })()")
         ok(f'C2 {size} the drawing always fills the frame and the pin stays on it', all(x <= 1 for x in cover), cover)
-        g.click('.send'); until(g, "document.querySelector('.problem')"); ok(f'C3 {size} out at sea is refused', 'too far from a street' in text(g, '.problem'), text(g, '.problem'))
+        g.click('.send'); until(g, "/too far/.test(document.querySelector('.problem').textContent)"); ok(f'C3 {size} out at sea is refused', 'too far from a street' in text(g, '.problem'), text(g, '.problem'))
         c.close()
 
 

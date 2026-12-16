@@ -20,7 +20,7 @@
 <main id="main" tabindex="-1">
 <section class="hero"><picture><source media="(max-width: 700px)" srcset="img/street-tall.webp" width="1000" height="1333"><img src="img/street.webp" width="2000" height="1125" fetchpriority="high" alt="A terraced street in Demoford on bin day, running down to the sea, with the Town Hall clock tower above the roofs"></picture>
 <div class="say in"><h1>What do you need to do?</h1><form id="search" role="search" action="search.html"><label class="vh" for="q">Search the council’s website</label><div class="join"><input class="input" id="q" name="q" type="search" placeholder="Try “missed bin”"><button class="button">Search</button></div></form></div></section>
-<section class="street in" id="street" aria-labelledby="street-h"><div><h2 id="street-h"></h2>
+<section class="street in" id="street" aria-labelledby="street-h"><div><h2 id="street-h" tabindex="-1"></h2>
 <form id="street-form" novalidate><label for="pc">Not your street? Enter your postcode</label><div class="join"><input class="input" id="pc" autocomplete="postal-code" autocapitalize="characters" spellcheck="false"><button class="button">Show</button></div><p class="hint">You only type it once. The whole site then shows what’s right for your street.</p><p class="hint" id="try"></p></form>
 <div class="map mini" aria-hidden="true"><div class="map-in"><img src="img/map.svg" alt=""><div class="pins" aria-hidden="true"></div></div></div></div>
 <dl class="answers"></dl></section>

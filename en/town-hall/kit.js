@@ -53,7 +53,8 @@ const makeStore = (name, seed, sweep) => {
           if (wrote) s.put(db, 'db');
         } catch (x) { err = x; t.abort(); }
       };
-      t.oncomplete = () => { if (fn) { chan?.postMessage(1); tell(); } ok(out); };
+      // Say it is saved first: a fault in something that is only watching must not hide that.
+      t.oncomplete = () => { ok(out); if (fn) { chan?.postMessage(1); tell(); } };
       t.onabort = () => no(err || t.error || new Error('The browser could not save this'));
     });
   };

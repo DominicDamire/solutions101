@@ -183,6 +183,7 @@ footer { background: var(--deep); color: var(--white); padding-block: 3.75rem 4r
 
 /* The map. --zoom grows the drawing, the pins stay the same size */
 .map { user-select: none; -webkit-user-select: none; height: min(41.25rem, 80svh); } .map[role=application] { touch-action: none; cursor: grab; } .map.dragging { cursor: grabbing; } .map:focus-visible { z-index: 3; }
+#street-h { scroll-margin-top: 8rem; } .error ~ #try { display: none; }
 .spot.under { transform: translate(-50%, .75rem); }
 .map-in { --zoom: 1; width: calc(97.5rem * var(--zoom)); } .map-in img { pointer-events: none; } .pins { position: absolute; inset: 0; pointer-events: none; }
 .zoom button:hover { background: var(--pale); }

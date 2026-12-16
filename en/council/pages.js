@@ -48,13 +48,18 @@ const PAGE = {
       if (My.get() !== s) return;
       put($('.answers'), rows(html`${list.length ? list.map(r => html`<strong><a href="${problemUrl(r)}">${C.title(r)}${placeIn(r, s.name)}</a></strong><span class="line">${nb(C.stateText(r, now))}.</span>`) : html`<strong>Nothing at the moment</strong>`} <a href="report.html">${list.length ? 'Report another' : 'Report a problem'}</a>`));
     };
-    const show = street => { My.set(street); fieldError(pc, ''); streetParts(); say(`Now showing ${street.name}`); };
+    const show = street => {
+      My.set(street); fieldError(pc, ''); streetParts(); say(`Now showing ${street.name}`);
+      // On a phone the postcode box is below the answers, so go up to the new sign.
+      const sign = $('#street-h');
+      if (sign.getBoundingClientRect().top < 0) { sign.scrollIntoView(); sign.focus({ preventScroll: true }); }
+    };
     $('#street-form').addEventListener('submit', e => {
       e.preventDefault();
       const r = C.postcode(pc.value);
       if (r.street) show(r.street); else fieldError(pc, r.message, r.code === 'unknown' ? html`<span class="more">Check it and try again, or use ${tryThese()}.</span>` : '');
     });
-    $('#street-form').addEventListener('click', e => { const b = e.target.closest('[data-street]'); if (b) { show(C.byName(b.dataset.street)); if (!b.isConnected) pc.focus(); } });
+    $('#street-form').addEventListener('click', e => { const b = e.target.closest('[data-street]'); if (b) { show(C.byName(b.dataset.street)); if (document.activeElement === document.body) pc.focus(); } });
     $('#who-form').addEventListener('submit', e => {
       e.preventDefault();
       const box = $('#pc2'), r = C.postcode(box.value), w = r.street && C.WARDS[r.street.ward];
