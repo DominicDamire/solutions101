@@ -1,13 +1,14 @@
-"""Run: python3 en/town-hall/tests/browser.py [http://127.0.0.1:8882/en/town-hall/] [group ...]
+"""Run: python3 en/town-hall/tests/browser.py [http://localhost:8899/en/town-hall/] [group ...]
 Headless bundled Chromium. Each check names the acceptance criterion it proves."""
 import csv, io, re, sys
 from playwright.sync_api import sync_playwright
-from checks import AUDIT, WIDE, until
+from checks import AUDIT, MORE, WIDE, until
 
 args = sys.argv[1:]
-BASE = args.pop(0) if args and args[0].startswith('http') else 'http://127.0.0.1:8882/en/town-hall/'
+BASE = args.pop(0) if args and args[0].startswith('http') else 'http://localhost:8899/en/town-hall/'
+ROOT = BASE.split('/town-hall/')[0] + '/'
 SIZES = {'desktop': (1440, 900), 'tablet': (820, 1180), 'phone': (390, 844), 'small': (360, 740)}
-PAGES = ['index', 'whats-on', 'whats-on.html?view=calendar', 'visit', 'rooms', 'archive', 'volunteer', 'booking', 'accessibility', 'staff', 'staff-event']
+PAGES = ['whats-on', 'whats-on.html?view=calendar', 'visit', 'rooms', 'booking', 'accessibility', 'staff', 'staff-event']
 passed, failed = 0, []
 
 
@@ -33,7 +34,7 @@ class Run:
         c = self.br.new_context(viewport={'width': w, 'height': h}, locale='en-GB', accept_downloads=True, **kw)
         c.on('weberror', lambda e: self.errors.append(str(e.error)))
         c.on('console', lambda m: self.errors.append(m.text) if m.type == 'error' else None)
-        c.on('request', lambda r: self.outside.append(r.url) if not r.url.startswith((BASE, 'data:', 'blob:')) else None)
+        c.on('request', lambda r: self.outside.append(r.url) if not r.url.startswith((ROOT, 'data:', 'blob:')) else None)
         return c
 
     def open(self, c, p):
@@ -46,7 +47,7 @@ class Run:
         self.ready(g)
 
     def ready(self, g):
-        until(g, "document.querySelector('h1') && !document.querySelector('.wait') && !/Loading/.test(document.querySelector('#count')?.textContent || '')")
+        until(g, "document.querySelector('h1') && document.querySelector('footer') && !document.querySelector('.wait') && !/Loading/.test(document.querySelector('#count')?.textContent || '')")
 
 
 def find(g, rule):
@@ -59,9 +60,9 @@ def details(g, name='Robin Test', email='robin@example.com'):
 
 
 def pages(r):
-    for size in [*SIZES, (320, 640)]:
+    for size in [*SIZES, (320, 640), (1920, 1080), (2194, 1246), (720, 450)]:
         c = r.ctx(size)
-        g = r.open(c, 'index')
+        g = r.open(c, 'whats-on')
         ids = {k: find(g, v) for k, v in {'paid': "e.title==='Saturday Night Ceilidh'", 'full': "e.status==='published' && Hall.left(db,e)===0 && !Hall.started(e,n)", 'off': "e.status==='cancelled'", 'free': "e.free && e.status==='published'"}.items()}
         every = PAGES + [f'event.html?id={ids["paid"]}', f'event.html?id={ids["full"]}', f'event.html?id={ids["off"]}', f'book.html?id={ids["paid"]}', f'book.html?id={ids["full"]}', 'booking.html?ref=TH-DEMO42', f'staff-event.html?id={ids["paid"]}', f'staff-door.html?id={ids["full"]}']
         titles = set()
@@ -69,13 +70,14 @@ def pages(r):
             r.go(g, p)
             w = g.evaluate(WIDE)
             ok(f'E5 E10 {size} {p} no sideways scroll', w <= 0, w)
-            bad = g.evaluate(AUDIT)
-            ok(f'E2 E3 E4 E6 {size} {p}', not bad, bad)
+            bad = g.evaluate(AUDIT) + g.evaluate(MORE)
+            ok(f'D3 E2 E3 E4 E6 {size} {p}', not bad, bad)
             titles.add(g.title())
             if size == 'desktop':
-                ok(f'D3 {p} notice', g.locator('.demo').inner_text().startswith('Demo: invented data') and g.locator('#reset').is_visible())
+                menu = g.eval_on_selector_all('.menu a', 'x => x.map(a => a.textContent)')
+                ok(f'D5 {p} has the council’s menu', menu == (['Reports', 'Events'] if p.startswith('staff') else ['Services', 'What’s on', 'News', 'Your council']), menu)
                 for a in g.eval_on_selector_all('a[href]', "x => [...new Set(x.map(a => a.href))]"):
-                    if a.startswith(BASE):
+                    if a.startswith(ROOT):
                         links.add(a.split('#')[0])
                         if '#' in a:
                             anchors.add(a)
@@ -83,10 +85,10 @@ def pages(r):
         if size == 'desktop':
             for a in sorted(links):
                 ok(f'D2 {a}', c.request.get(a).ok)
-            for a in sorted(x for x in anchors if 'visit.html#' in x):
-                ok(f'D2 {a}', c.request.get(a).ok and f'id="{a.split("#")[1]}"' in c.request.get(a).text())
-            for p, words in {'rooms': 'Coming next in this demo', 'archive': 'Coming later in this demo', 'volunteer': 'Coming later in this demo'}.items():
-                r.go(g, p); ok(f'D2 {p} says so', words in g.inner_text('main'))
+            for a in sorted(x for x in anchors if '/book.html' not in x):
+                ok(f'D2 {a}', f'id="{a.split("#")[1]}"' in c.request.get(a).text())
+            g.goto(at('index')); g.wait_for_url('**/whats-on.html'); r.ready(g); ok('D2 the old front page leads to What’s on', True)
+            r.go(g, 'rooms'); ok('D2 rooms says what is not built', 'isn’t built in this demo' in g.inner_text('main') and g.locator('.rooms .plate').count() == 5)
             r.go(g, 'visit'); t = g.inner_text('main')
             ok('D1 all five parts', all(h in t for h in ['Opening times', 'Getting here', 'Access', 'Toilets', 'Quiet times']))
         c.close()
@@ -96,9 +98,7 @@ links, anchors = set(), set()
 
 
 def listing(r):
-    c = r.ctx(); g = r.open(c, 'index')
-    ok('A1 home', g.locator('#next li').count() == 4 and re.search(r'Open|Closed', g.inner_text('#open')))
-    r.go(g, 'whats-on')
+    c = r.ctx(); g = r.open(c, 'whats-on')
     n = int(g.inner_text('#count').split()[0])
     ok('A2 list first', n >= 12 and g.locator('.rows .row').count() == n)
     g.check('#kind-talks')
@@ -134,7 +134,7 @@ def listing(r):
 
 
 def booking(r):
-    c = r.ctx('phone'); g = r.open(c, 'index')
+    c = r.ctx('phone'); g = r.open(c, 'whats-on')
     paid = find(g, "e.title==='Saturday Night Ceilidh'")
     r.go(g, f'event.html?id={paid}')
     ok('A6 event facts', all(x in g.inner_text('main') for x in ['7pm to 10pm', 'Assembly Room', 'Concession', '£9', 'Access', 'Essential companion']))
@@ -180,11 +180,11 @@ def booking(r):
 
 def clash(r):
     """Two windows race for the last places, then a freed place goes down the waiting list."""
-    c = r.ctx(); a = r.open(c, 'index')
+    c = r.ctx(); a = r.open(c, 'whats-on')
     # Through the staff form's own rule: leave exactly one place.
     i = a.evaluate("""async () => { const db = await Store.read(), e = db.events.find(e => e.title === 'Who Built Demoford?');
       await Store.write(d => { const x = Hall.toForm(Hall.findEvent(d, e.id)); x.capacity = Hall.sold(d, x) + 1; return Hall.saveEvent(d, x, Date.now()); }); return e.id; }""")
-    b = r.open(c, 'index')
+    b = r.open(c, 'whats-on')
     for g, n in [(a, 'Ada One'), (b, 'Bo Two')]:
         r.go(g, f'book.html?id={i}'); g.select_option('#q-full', '1'); g.click('text=Continue'); g.wait_for_selector('#name'); details(g, n, n.split()[0].lower() + '@example.com'); g.wait_for_selector('.pretend')
     press = "() => { document.querySelector('.button.big').click(); }"
@@ -200,7 +200,7 @@ def clash(r):
     ok('B4 never oversold', a.evaluate("async i => { const db = await Store.read(), e = Hall.findEvent(db, i); return Hall.sold(db, e) === e.capacity }", i))
     # Twenty writes at the same moment, ten from each window, for seven places.
     f = a.evaluate("async () => { const db = await Store.read(), e = db.events.find(e => e.title === 'Voices from the Mill'); await Store.write(d => { const x = Hall.toForm(Hall.findEvent(d, e.id)); x.capacity = Hall.sold(d, x) + 7; return Hall.saveEvent(d, x, Date.now()); }); return e.id }")
-    b2, b3 = r.open(c, 'index'), r.open(c, 'index')
+    b2, b3 = r.open(c, 'whats-on'), r.open(c, 'whats-on')
     many = "i => { window.race = Promise.allSettled(Array.from({ length: 10 }, (_, k) => Store.write(d => Hall.book(d, { eventId: i, qty: { free: 1 }, name: 'Race ' + k, email: 'r@example.com', key: crypto.randomUUID() }, Date.now())))).then(r => r.filter(x => x.status === 'fulfilled').length); }"
     b2.evaluate(many, f); b3.evaluate(many, f)
     n = b2.evaluate("() => window.race") + b3.evaluate("() => window.race")
@@ -223,7 +223,7 @@ def clash(r):
 
 def staff(r):
     c = r.ctx(); v = r.open(c, 'whats-on'); g = r.open(c, 'staff')
-    ok('C1 marked as a demo', 'staff sign in here' in g.inner_text('main') and g.locator('.demo a[aria-current]').inner_text() == 'Staff side')
+    ok('C1 marked as a demo', 'staff sign in here' in g.inner_text('main') and g.locator('.menu [aria-current]').inner_text() == 'Events')
     with g.expect_download() as d:
         g.click('#file')
     rows = list(csv.reader(io.StringIO(open(d.value.path(), newline='').read())))
@@ -233,12 +233,13 @@ def staff(r):
     ok('C10 no names', not re.search('example.com|Sam', str(rows)))
     g.click('main >> text=Add an event'); r.ready(g); g.click('text=Publish'); g.wait_for_selector('.problem')
     ok('C2 empty form explains itself', g.locator('.problem li').count() >= 5 and g.evaluate("document.activeElement.className") == 'problem', g.inner_text('.problem'))
-    bad = g.evaluate(AUDIT); ok('E2 E3 E4 form with errors', not bad, bad)
+    bad = g.evaluate(AUDIT) + g.evaluate(MORE); ok('E2 E3 E4 form with errors', not bad, bad)
     evil = '"><script>window.hacked=1</script><img src=x onerror="window.hacked=1">'
     day = g.evaluate("() => { let d = Hall.addDays(Hall.uk(Date.now()).date, 9); while (!Hall.hours(d)) d = Hall.addDays(d, 1); return d }")
     for k, t in {'title': 'Owl Night ' + evil, 'strap': evil, 'about': 'Look up.\n\n' + evil, 'age': evil, 'date': day, 'start': '05:10', 'end': '06:20', 'capacity': '2', 'full': '7.50', 'conc': '5'}.items():
         g.fill('#' + k, t)
-    g.select_option('#room', 'workshop'); g.check('#a-bsl'); g.select_option('#art', 'lamp'); g.select_option('#inks', 'green')
+    g.select_option('#room', 'workshop'); g.check('#a-bsl')
+    g.select_option('#room', 'chamber'); ok('C3 the picture follows the room', 'chamber' in g.get_attribute('#preview img', 'src') and 'COUNCIL CHAMBER' in g.inner_text('#preview .plate').upper()); g.select_option('#room', 'workshop')
     ok('C3 preview', 'Owl Night' in g.inner_text('#preview') and '£5 to £7.50' in g.inner_text('#preview') and 'BSL' in g.inner_text('#preview'), g.inner_text('#preview'))
     n = v.locator('.row').count()
     g.click('button:has-text("Save as a draft")'); g.wait_for_selector('#done p'); ok('C4 draft is private', v.locator('.row').count() == n and 'can’t see it' in g.inner_text('#done'))
@@ -255,17 +256,19 @@ def staff(r):
     r.go(g, f'staff-event.html?id={new}'); g.click('#cancel'); g.wait_for_selector('#ask[open]'); ok('C7 says what it costs', '£15' in g.inner_text('#ask')); g.click('#ask [value=yes]'); g.wait_for_selector('#done p'); ok('C7 cancelled', 'refunds made' in g.inner_text('#done'))
     until(v, "[...document.querySelectorAll('.row')].some(r => /Owl Night/.test(r.textContent) && /Cancelled/.test(r.textContent))")
     r.go(g, f'staff-event.html?copy={new}'); ok('C2 copy', g.input_value('#title').startswith('Owl Night') and g.input_value('#date') == '')
-    g.evaluate("window.onbeforeunload = null"); g.click('#reset'); g.click('#ask [value=yes]'); g.wait_for_url('**/staff.html'); r.ready(g)
-    ok('D3 reset', 'Owl Night' not in g.inner_text('main'))
+    g.evaluate("window.onbeforeunload = null"); r.go(g, 'staff'); ok('D3 the new event is there before', 'Owl Night' in g.inner_text('main'))
+    g.evaluate("() => Reports.write(d => { d.reports.length = 0; })")
+    g.click('#restart'); g.click('#ask [value=yes]'); until(g, "!document.querySelector('main').textContent.includes('Owl Night')")
+    ok('D3 back to the start, the council’s reports too', g.evaluate("async () => (await Reports.read()).reports.length") == 12)
     c.close()
 
 
 def keyboard(r):
     """Book with the keyboard alone, at phone size, and look at focus on every stop."""
-    c = r.ctx('small', reduced_motion='reduce'); g = r.open(c, 'index')
+    c = r.ctx('small', reduced_motion='reduce'); g = r.open(c, 'whats-on')
     g.keyboard.press('Tab'); ok('E2 skip link first', g.evaluate("document.activeElement.textContent") == 'Skip to main content' and g.evaluate("document.activeElement.getBoundingClientRect().top") >= 0)
     g.keyboard.press('Enter'); ok('E2 skip link works', g.evaluate("document.activeElement.id") == 'main')
-    for p in ['index', 'whats-on', 'booking.html?ref=TH-DEMO42', 'staff-event']:
+    for p in ['visit', 'whats-on', 'booking.html?ref=TH-DEMO42', 'staff-event']:
         r.go(g, p); seen, bad = 0, []
         for _ in range(90):
             g.keyboard.press('Tab')
@@ -275,7 +278,7 @@ def keyboard(r):
             seen += 1
             if not (s['ring'] and s['inView'] and s['clear']): bad.append(s)
         ok(f'E1 {p} focus seen at {seen} stops', seen > 5 and not bad, bad)
-    r.go(g, 'index'); g.focus('.burger'); g.keyboard.press('Enter'); ok('E1 menu opens', g.get_attribute('.burger', 'aria-expanded') == 'true' and g.locator('#menu').is_visible())
+    r.go(g, 'whats-on'); g.focus('.phone-menu summary'); g.keyboard.press('Enter'); ok('E1 menu opens', g.is_visible('.phone-menu a:has-text("Services")')); g.keyboard.press('Escape'); ok('E1 Escape closes it', not g.is_visible('.phone-menu a:has-text("Services")'))
     i = find(g, "e.title==='Saturday Night Ceilidh'"); r.go(g, f'book.html?id={i}')
     g.focus('#q-full'); g.keyboard.type('1'); g.keyboard.press('Tab')
     for _ in range(3): g.keyboard.press('Tab')
@@ -307,10 +310,10 @@ def opening(r):
         ('2027-10-31T10:30:00Z', 'Opens today at 11am'),
     ]:
         c = r.ctx(timezone_id='America/New_York'); g = c.new_page(); g.clock.set_fixed_time(at_time)
-        for p in ['index', 'visit']:
+        for p in ['visit']:
             r.go(g, p); ok(f'A1 {p} at {at_time}', g.inner_text('#open') == text, g.inner_text('#open'))
         c.close()
-    c = r.ctx(); g = c.new_page(); g.clock.install(time='2026-12-15T16:59:50Z'); r.go(g, 'index')
+    c = r.ctx(); g = c.new_page(); g.clock.install(time='2026-12-15T16:59:50Z'); r.go(g, 'visit')
     ok('A1 open just before five', g.inner_text('#open') == 'Open now until 5pm')
     g.clock.run_for(30000); ok('A1 turns to closed while the page is open', g.inner_text('#open').startswith('Closed now'), g.inner_text('#open'))
     c.close()

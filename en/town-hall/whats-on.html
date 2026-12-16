@@ -4,25 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
-<title>What’s on - Demoford Town Hall</title>
-<meta name="description" content="Events at the invented Demoford Town Hall, as a list or a calendar.">
+<title>What’s on at the Town Hall - Demoford Council</title>
+<meta name="description" content="Concerts, talks, family shows and workshops at an invented town hall. Find one and book.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23CF3620' d='M0 0h40v40H0z'/%3E%3Cpath fill='%23F2B233' d='M0 0h20A20 20 0 0 1 0 20zM40 0v20A20 20 0 0 1 20 0zM40 40H20a20 20 0 0 1 20-20zM0 40V20a20 20 0 0 1 20 20z'/%3E%3Cpath fill='%2312332B' d='M20 10l10 10-10 10-10-10z'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/bricolage-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a4f3d' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M9 7h7.500c5 0 8 3.500 8 9s-3 9-8 9H9zm4.500 4v10h2.700c2.500 0 3.700-1.800 3.700-5s-1.200-5-3.700-5z'/%3E%3C/svg%3E">
+<link rel="preload" href="../council/fonts/schibsted-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../council/style.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-page="whats-on" data-nav="whats-on">
-<noscript><p class="noscript">This demo keeps its events and bookings in your browser, so it needs JavaScript. <a href="visit.html">Plan a visit</a> works without it.</p></noscript>
+<body data-page="whats-on">
+<noscript><p class="demo in">Demo website. Demoford is not a real place. It keeps its events and bookings in your browser, so it needs JavaScript. <a href="visit.html">Plan a visit</a> works without it.</p></noscript>
 <script src="logic.js"></script>
 <script src="kit.js"></script>
+<script src="../council/rules.js"></script>
+<script src="../council/site.js"></script>
 <script src="ui.js"></script>
 <main id="main" tabindex="-1">
-<div class="wide"><h1>What’s on</h1>
-<form id="filters" aria-label="Filter events"><details id="fold" open><summary>Filter events</summary><fieldset><legend>Kind of event</legend><div id="kinds"></div></fieldset>
-<div class="picks"><div class="field"><label for="when">Date</label><select id="when" name="when"><option value="">Any date</option><option value="week">Next 7 days</option><option value="weekend">This weekend</option><option value="month">Next 30 days</option></select></div>
-<div class="field"><label for="access">Access</label><select id="access" name="access"><option value="">Any</option></select></div>
+<nav class="crumb in" aria-label="Breadcrumb"><ol><li><a href="../council/index.html">Home</a></li><li aria-current="page">What’s on</li></ol></nav>
+<div class="opener in"><div><h1>What’s on at the Town Hall</h1><p>Music, talks, family shows and workshops on Market Place. Book here, with no booking fee.</p><nav aria-label="Town Hall"><ul class="views"><li><a href="whats-on.html" aria-current="page">What’s on</a></li><li><a href="visit.html">Plan a visit</a></li><li><a href="rooms.html">Rooms to hire</a></li><li><a href="booking.html">Your booking</a></li></ul></nav></div><img src="../council/img/tea-dance.webp" width="1300" height="975" alt="Couples dancing in the Assembly Room, with tables laid for tea"></div>
+<div class="on in"><form id="filters" aria-label="Filter events"><details id="fold" open><summary>Filter events</summary><fieldset><legend>Kind of event</legend><div id="kinds"></div></fieldset>
+<div class="picks"><div class="field"><label for="when">Date</label><select class="input" id="when" name="when"><option value="">Any date</option><option value="week">Next 7 days</option><option value="weekend">This weekend</option><option value="month">Next 30 days</option></select></div>
+<div class="field"><label for="access">Access</label><select class="input" id="access" name="access"><option value="">Any</option></select></div>
 <div class="tick"><input type="checkbox" id="free" name="free" value="1"><label for="free">Free events only</label></div></div></details></form>
-<div class="bar"><h2 id="count">Loading events</h2><nav aria-label="Show events as"><ul id="views"></ul></nav></div>
+<div class="bar"><h2 id="count">Loading events</h2><nav aria-label="Show events as"><ul class="views" id="views"></ul></nav></div>
 <div id="results"></div></div>
 </main>
 <script src="visitor.js"></script>

@@ -1,9 +1,12 @@
-/* Council page parts: header, footer, the street this device remembers, and the map. */
+/* Parts every page of the website shares, the council's and the Town Hall's: header, footer, the street this device remembers, and the map. */
 'use strict';
 
-const C = Council, Store = makeStore('demoford-council', C.seed, C.sweep);
-const today = () => Hall.uk(Date.now()).date;
+const C = Council, Reports = makeStore('demoford-council', C.seed, C.sweep), Events = makeStore('demoford-town-hall', Hall.seed, Hall.sweep);
 const onPage = document.body.dataset.page, staff = onPage.startsWith('staff');
+// The Town Hall's pages live in the folder next door. Addresses in rules.js are written from the council's folder.
+const inHall = document.currentScript.getAttribute('src').startsWith('..'), Store = inHall ? Events : Reports;
+const at = href => inHall && !href.startsWith('../') ? '../council/' + href : href;
+const today = () => Hall.uk(Date.now()).date;
 const HALL = '../town-hall/';
 
 // The street is kept apart from the reports, so putting the demo back to the start doesn't lose it.
@@ -23,19 +26,19 @@ const problemUrl = r => url('problem', { ref: r.ref });
 
 (() => {
   const menu = staff
-    ? [['staff.html', 'Reports'], ['index.html', 'Public site']]
-    : [['index.html#services', 'Services'], [HALL + 'whats-on.html', 'What’s on'], ['index.html#news', 'News'], ['index.html#council', 'Your council']];
-  const links = list => list.map(([href, t]) => html`<li><a href="${href}"${onPage === 'staff' && href === 'staff.html' ? new Safe(' aria-current="page"') : ''}>${t}</a></li>`);
-  const account = [C.toPage('My account'), 'My account'];
+    ? [['staff.html', 'Reports', !inHall], [HALL + 'staff.html', 'Events', inHall]]
+    : [['index.html#services', 'Services'], [HALL + 'whats-on.html', 'What’s on', inHall && onPage !== 'accessibility'], ['index.html#news', 'News'], ['index.html#council', 'Your council']];
+  const side = staff ? ['index.html', 'Public site'] : [C.toPage('My account'), 'My account'];
+  const links = list => list.map(([href, t, here]) => html`<li><a href="${at(href)}"${here ? new Safe(' aria-current="true"') : ''}>${t}</a></li>`);
   document.currentScript.insertAdjacentHTML('beforebegin', part(html`
     <a class="skip" href="#main">Skip to main content</a>
     <p class="demo in">Demo website. Demoford is not a real place.</p>
     <header class="top in">
-      <a class="plate logo" href="${staff ? 'staff' : 'index'}.html">Demoford<span>Council${staff ? ' staff' : ''}</span></a>
+      <a class="plate logo" href="${at(staff ? 'staff.html' : 'index.html')}">Demoford<span>Council${staff ? ' staff' : ''}</span></a>
       <nav aria-label="Main"><ul class="menu">${links(menu)}</ul></nav>
-      ${staff ? '' : html`<a class="find" href="index.html#q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3a7.500 7.500 0 1 1 0 15 7.500 7.500 0 0 1 0-15zM16 16l5.500 5.500" fill="none" stroke="currentColor" stroke-width="2.600"/></svg><span>Search</span></a>
-      <a class="button line small account" href="${account[0]}">${account[1]}</a>`}
-      <details class="phone-menu"><summary>Menu</summary><ul>${links(staff ? menu : [...menu, account])}</ul></details>
+      ${staff ? '' : html`<a class="find" href="${at('index.html#q')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3a7.500 7.500 0 1 1 0 15 7.500 7.500 0 0 1 0-15zM16 16l5.500 5.500" fill="none" stroke="currentColor" stroke-width="2.600"/></svg><span>Search</span></a>`}
+      <a class="button line small account" href="${at(side[0])}">${side[1]}</a>
+      <details class="phone-menu"><summary>Menu</summary><ul>${links([...menu, side])}</ul></details>
     </header>
     <div id="say" class="vh" role="status"></div>`));
   const details = $('.phone-menu');
@@ -43,14 +46,24 @@ const problemUrl = r => url('problem', { ref: r.ref });
   document.addEventListener('click', e => { if (!details.contains(e.target)) details.open = false; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && details.open) { details.open = false; $('summary', details).focus(); } });
 
-  const to = (title, label) => { const p = C.PAGES.find(x => x.title === title); return html`<li><a href="${p.href}"${p.lang ? new Safe(` lang="${p.lang}"`) : ''}>${label || title}</a></li>`; };
+  const to = (title, label) => { const p = C.PAGES.find(x => x.title === title); return html`<li><a href="${at(p.href)}"${p.lang ? new Safe(` lang="${p.lang}"`) : ''}>${label || title}</a></li>`; };
   addEventListener('DOMContentLoaded', () => document.body.insertAdjacentHTML('beforeend', part(html`<footer class="in"><div class="foot">
     <div><h2>Contact us</h2><p><a class="tel" href="tel:+441632960100">01632 960 100</a></p><p>Monday to Friday, 8.30am to 5pm</p><p>At night and weekends, for dangerous roads, trees or buildings: <a href="tel:+441632960199">01632 960 199</a></p></div>
-    <div><h2>Come and see us</h2><p>Help desk, Town Hall<br>1 Market Place, Demoford ZZ99&nbsp;1AA</p><p>Tuesday to Saturday, 10am to 5pm<br>Closed 24 to 28&nbsp;December, 31&nbsp;December and 1&nbsp;January</p></div>
-    <div><h2>This website</h2><ul>${to('Accessibility')}${to('Privacy')}${to('Cookies')}${to('Jobs', 'Jobs with the council')}${to('Reports for staff')}</ul></div>
+    <div><h2>Come and see us</h2><p>Help desk, Town Hall<br>1 Market Place, Demoford ZZ99&nbsp;1AA</p><p>Tuesday to Saturday, 10am to 5pm<br>Closed 24 to 28&nbsp;December, 31&nbsp;December and 1&nbsp;January</p><ul>${to('Visit the Town Hall', 'Plan a visit')}${to('Change or cancel a booking')}</ul></div>
+    <div><h2>This website</h2><ul>${to('Accessibility')}${to('Privacy')}${to('Cookies')}${to('Jobs', 'Jobs with the council')}${to('Reports for staff', 'For staff')}</ul></div>
     <div><h2>Languages</h2><ul>${to('Polski')}${to('Română')}${to('Português')}${to('British Sign Language')}${to('Large print and braille')}</ul></div>
   </div></footer>`)));
 })();
+
+const crumbs = (...way) => html`<nav class="crumb in" aria-label="Breadcrumb"><ol>${way.map((w, i) => Array.isArray(w) ? html`<li><a href="${w[0]}">${w[1]}</a></li>` : html`<li aria-current="page">${w}</li>`)}</ol></nav>`;
+
+// Staff pages can put the whole demo back, reports and bookings together.
+const restart = async () => {
+  if (!await ask('Put the demo back to the start?', 'This removes every report, event and booking you have added in this browser, and puts the invented ones back.', 'Put it back')) return;
+  await Promise.all([Reports.reset(), Events.reset()]);
+  sessionStorage.clear(); // half-finished bookings
+  say('The demo is back to the start'); focusOn($('h1'));
+};
 
 // One message beside one field, for forms that have only one.
 const fieldError = (input, message, more = '') => {
@@ -82,7 +95,7 @@ const makeMap = (el, { onmove, label = true } = {}) => {
     view = pin ? { ...pin } : view;
     inner.style.transform = `translate(${(-at.x / 12).toFixed(3)}%, ${(-at.y / 10).toFixed(3)}%)`;
     put($('.pins', el), html`${others.map((r, i) => html`<span class="pin" style="${spotAt(r)}">${PIN('#fff', '#14211c')}<b>${'ABCD'[i]}</b></span>`)}${
-      pin ? html`<span class="pin you" style="${spotAt(pin)}">${PIN('#0a4f3d', '#fff')}</span>${label ? html`<span class="plate spot ${pin.y / 1000 * inner.offsetHeight < parseFloat(getComputedStyle(document.documentElement).fontSize) * 9 ? 'under' : ''}" style="${spotAt(pin)}">${C.nearest(pin.x, pin.y).street.name}</span>` : ''}` : ''}`);
+      pin ? html`<span class="pin you" style="${spotAt(pin)}">${PIN('#0a4f3d', '#fff')}</span>${label ? html`<span class="plate spot ${pin.y / 1000 * inner.offsetHeight < parseFloat(getComputedStyle(document.documentElement).fontSize) * 9 ? 'under' : ''}" style="${spotAt(pin)}">${label === true ? C.nearest(pin.x, pin.y).street.name : label}</span>` : ''}` : ''}`);
   };
   const go = (p, done = true) => { pin = { x: limit(p.x, 0, 1200), y: limit(p.y, 0, 1000) }; draw(); if (onmove) onmove(pin, done); };
   if (onmove) {

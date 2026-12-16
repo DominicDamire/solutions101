@@ -4,23 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
-<title>Accessibility - Demoford Town Hall</title>
-<meta name="description" content="How this demo was built and tested for access.">
+<title>Accessibility - Demoford Council</title>
+<meta name="description" content="How accessible this demo website is, and what has not been tested.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23CF3620' d='M0 0h40v40H0z'/%3E%3Cpath fill='%23F2B233' d='M0 0h20A20 20 0 0 1 0 20zM40 0v20A20 20 0 0 1 20 0zM40 40H20a20 20 0 0 1 20-20zM0 40V20a20 20 0 0 1 20 20z'/%3E%3Cpath fill='%2312332B' d='M20 10l10 10-10 10-10-10z'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/bricolage-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a4f3d' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M9 7h7.500c5 0 8 3.500 8 9s-3 9-8 9H9zm4.500 4v10h2.700c2.500 0 3.700-1.800 3.700-5s-1.200-5-3.700-5z'/%3E%3C/svg%3E">
+<link rel="preload" href="../council/fonts/schibsted-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../council/style.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="accessibility">
-<noscript><p class="noscript">This demo keeps its events and bookings in your browser, so it needs JavaScript. <a href="visit.html">Plan a visit</a> works without it.</p></noscript>
+<noscript><p class="demo in">Demo website. Demoford is not a real place. It keeps its events and bookings in your browser, so it needs JavaScript.</p></noscript>
 <script src="logic.js"></script>
 <script src="kit.js"></script>
+<script src="../council/rules.js"></script>
+<script src="../council/site.js"></script>
 <script src="ui.js"></script>
 <main id="main" tabindex="-1">
-<div class="plain"><h1>Accessibility</h1><p class="lead">This demo is built to meet WCAG 2.2 at level AA. It has been checked by its makers. It has not had an independent audit.</p>
-<h2>What we check</h2><ul><li>Everything works with a keyboard, and you can always see where you are.</li><li>Every field, button and link has a name that a screen reader can read out.</li><li>Pages work at 400% zoom without scrolling sideways.</li><li>Text and the edges of controls have enough contrast.</li><li>Mistakes in forms are listed at the top, and the list links to each field.</li><li>The calendar has a list beside it with the same events.</li><li>There are no time limits, and nothing moves by itself.</li></ul>
-<h2>What we have not done yet</h2><ul><li>Tests with disabled people.</li><li>Tests by a person using a screen reader on a phone and a computer.</li></ul><p>Both would happen before a real site went live.</p>
-<h2>Visiting the hall</h2><p>For ramps, lifts, toilets and quiet times, see <a href="visit.html#access">Plan a visit</a>.</p></div>
+<nav class="crumb in" aria-label="Breadcrumb"><ol><li><a href="../council/index.html">Home</a></li><li aria-current="page">Accessibility</li></ol></nav>
+<div class="intro in solo"><h1>Accessibility</h1><p>We built this website to meet level AA of the Web Content Accessibility Guidelines, version 2.2. We check it ourselves, with automatic tests and by hand. Nobody outside has audited it.</p></div>
+<div class="guide in"><section aria-labelledby="do-h"><h2 id="do-h">What we check</h2><div><ul><li>Everything works with a keyboard, and you can always see where you are.</li><li>Every field, button and link has a name that a screen reader can read out.</li><li>Pages work at 400% zoom without scrolling sideways.</li><li>Text and the edges of controls have enough contrast.</li><li>Mistakes in forms are listed at the top, and the list links to each field.</li><li>The events calendar has a list beside it with the same events.</li><li>The map on “Report a problem” can be skipped. Typing a street or postcode does the same job.</li><li>There are no time limits, and nothing moves by itself.</li></ul></div></section>
+<section aria-labelledby="not-h"><h2 id="not-h">What we have not done</h2><div><ul><li>Tests with disabled people.</li><li>Tests by a person who uses a screen reader every day, on a phone and a computer.</li></ul><p>Both would happen before a real council’s site went live.</p></div></section>
+<section aria-labelledby="come-h"><h2 id="come-h">Coming to the Town Hall</h2><div><p>For ramps, lifts, toilets and quiet times, see <a href="visit.html#access">Plan a visit</a>.</p></div></section></div>
 </main>
 <script src="visitor.js"></script>
 </body>

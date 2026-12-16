@@ -2,25 +2,24 @@
 
 A demo of a website for an invented town hall. Demoford does not exist. Every event, person, price and phone number is made up.
 
-The demo has four parts. This file covers the first. The others have real pages that say what is coming.
+These pages are part of the Demoford Council website and share its header, menu, footer, type, colours and forms (`../council/style.css` and `../council/site.js`). `style.css` here holds only the Town Hall's own parts.
 
 | Part | State |
 |---|---|
-| Events and tickets | This slice |
-| Rooms and desks | Next. `rooms.html` is a real page, and the rooms already exist in the data |
-| The archive | Later. `archive.html` is a real page |
-| Staff editing for rooms, archive and pages | Later. Event editing is in this slice |
+| Events and tickets | Built |
+| Staff pages for events, sales and the door | Built |
+| Rooms | `rooms.html` shows the five rooms and says that booking one isn't built |
 
 Tests carry the same letters as the criteria: `tests/logic.test.js` for the rules, `tests/browser.py` for the pages.
 
 ## A. Finding something to do
 
-- A1. The home page shows what's on next, today's opening times, and ways to plan a visit, see the rooms, the archive and volunteering.
+- A1. The council's home page shows what's on next. Plan a visit says whether the hall is open now. What's on, the visit page, the rooms and a visitor's booking are one step apart.
 - A2. What's on can be read as a list or as a month calendar. The list is the default and is always one step away.
 - A3. Filters for the kind of event, the date, free events and access apply to both views. The number of results is shown and announced.
 - A4. Filters are kept in the address, so a filtered page can be linked to, and the Back button works.
 - A5. If nothing matches, the page says so and offers to clear the filters.
-- A6. An event page shows the date, time, room, prices, places left, access and age guidance, and one clear action.
+- A6. An event page shows the date, time, room, prices, places left, access and age guidance, a picture of the room it is in, and one clear action.
 - A7. A draft never appears on the visitor side, not even by typing its address. A cancelled event says so and can't be booked. A past event can't be booked.
 
 ## B. Booking
@@ -39,9 +38,9 @@ Tests carry the same letters as the criteria: `tests/logic.test.js` for the rule
 
 ## C. Staff
 
-- C1. A switch marked as part of the demo moves between the visitor side and the staff side. The page says that a real site would ask staff to sign in.
+- C1. The footer leads to the staff side, and the staff header leads back. The page says that a real site would ask staff to sign in.
 - C2. Staff can add an event, edit one, or copy one for another date, in one form.
-- C3. The form shows a preview using the same parts as the visitor side.
+- C3. The form shows a preview using the same parts as the visitor side. The picture follows the room.
 - C4. Staff can save a draft or publish. A published event appears at once, including in another open window.
 - C5. Staff can't set fewer places than are already sold. They are told how many are sold. More places go to the waiting list first.
 - C6. Once tickets are sold, changing a price affects new bookings only.
@@ -54,9 +53,10 @@ Tests carry the same letters as the criteria: `tests/logic.test.js` for the rule
 ## D. Pages and visit information
 
 - D1. Plan a visit covers opening times, getting here, access, toilets and quiet times, in full.
-- D2. Rooms, Archive and Volunteer are real pages with a short, honest "coming next in this demo" line. There are no dead links.
-- D3. Every page shows "Demo: invented data" and a way to reset. Reset asks first.
+- D2. The rooms page says plainly that booking a room isn't built. There are no dead links.
+- D3. "Demo website. Demoford is not a real place." is the first line of every page. Staff can put the whole demo back to the start, the council's reports included. It asks first.
 - D4. "Today" follows the real clock in the UK. Seeded events always fall on sensible days in the coming weeks.
+- D5. Every page has the council's menu. Staff pages have Reports and Events.
 
 ## E. Access (WCAG 2.2 AA)
 
@@ -65,7 +65,7 @@ Tests carry the same letters as the criteria: `tests/logic.test.js` for the rule
 - E3. Every control has a name that matches its visible text. Every picture is either described or hidden.
 - E4. Text contrast is at least 4.5 to 1, or 3 to 1 for large text and for the edges of controls.
 - E5. At 320 pixels wide, which is 400% zoom on a 1280-pixel screen, nothing scrolls sideways and nothing is lost. The calendar becomes a list of days.
-- E6. Every target is at least 24 by 24 pixels, or is a link inside a sentence.
+- E6. Every target is at least 44 pixels tall, or is a link inside a sentence. Body text is at least 18 pixels.
 - E7. Movement stops when the visitor asks for reduced motion.
 - E8. Colour is never the only signal.
 - E9. There is no time limit on booking.
@@ -76,11 +76,3 @@ Tests carry the same letters as the criteria: `tests/logic.test.js` for the rule
 - F1. Anything a person types is shown as plain text everywhere, on both sides.
 - F2. Pages ask for nothing from any other site.
 - F3. All data stays in this browser.
-
-## Where the look comes from
-
-- **THE1, Amsterdam** (read through Refero) leads: poster-sized lettering at regular weight, flat blocks of colour, square corners, one bright practical band. Its colours, typeface, pictures and layouts are not used.
-- **Battersea Arts Centre**: a plain what's on list with kind and date filters, and a note when places are limited.
-- **Barbican**: short date choices such as the next 7 days, and "Free" said up front.
-- **Encaustic tile floors**: the shapes. The logo, posters, hall drawing and footer are all built from squares and quarter circles.
-- **Typeface**: Bricolage Grotesque, under the Open Font License in `fonts/OFL.txt`.

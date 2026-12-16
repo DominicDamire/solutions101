@@ -4,22 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
-<title>Rooms - Demoford Town Hall</title>
-<meta name="description" content="The five rooms at the invented Demoford Town Hall.">
+<title>Rooms to hire at the Town Hall - Demoford Council</title>
+<meta name="description" content="Five rooms in an invented town hall.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23CF3620' d='M0 0h40v40H0z'/%3E%3Cpath fill='%23F2B233' d='M0 0h20A20 20 0 0 1 0 20zM40 0v20A20 20 0 0 1 20 0zM40 40H20a20 20 0 0 1 20-20zM0 40V20a20 20 0 0 1 20 20z'/%3E%3Cpath fill='%2312332B' d='M20 10l10 10-10 10-10-10z'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/bricolage-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a4f3d' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M9 7h7.500c5 0 8 3.500 8 9s-3 9-8 9H9zm4.500 4v10h2.700c2.500 0 3.700-1.800 3.700-5s-1.200-5-3.700-5z'/%3E%3C/svg%3E">
+<link rel="preload" href="../council/fonts/schibsted-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../council/style.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-page="rooms" data-nav="rooms">
-<noscript><p class="noscript">This demo keeps its events and bookings in your browser, so it needs JavaScript. <a href="visit.html">Plan a visit</a> works without it.</p></noscript>
+<body data-page="rooms">
+<noscript><p class="demo in">Demo website. Demoford is not a real place. It keeps its events and bookings in your browser, so it needs JavaScript. <a href="visit.html">Plan a visit</a> works without it.</p></noscript>
 <script src="logic.js"></script>
 <script src="kit.js"></script>
+<script src="../council/rules.js"></script>
+<script src="../council/site.js"></script>
 <script src="ui.js"></script>
 <main id="main" tabindex="-1">
-<div class="wide"><h1>Rooms</h1><p class="lead">Five rooms for meetings, classes, parties, weddings and work.</p>
-<p class="soon"><strong>Coming next in this demo:</strong> booking a room or a desk, with prices by the hour and by who is asking.</p>
-<ul class="rooms" id="rooms"></ul><p>Until then, you can <a href="whats-on.html">see what’s on</a> in these rooms.</p></div>
+<nav class="crumb in" aria-label="Breadcrumb"><ol><li><a href="../council/index.html">Home</a></li><li><a href="whats-on.html">What’s on</a></li><li aria-current="page">Rooms to hire</li></ol></nav>
+<div class="intro in solo"><h1>Rooms to hire</h1><p>Five rooms for meetings, classes, parties, weddings and work.</p><nav aria-label="Town Hall"><ul class="views"><li><a href="whats-on.html">What’s on</a></li><li><a href="visit.html">Plan a visit</a></li><li><a href="rooms.html" aria-current="page">Rooms to hire</a></li><li><a href="booking.html">Your booking</a></li></ul></nav></div>
+<ul class="rooms in" id="rooms"></ul>
+<section class="next in" aria-labelledby="hire-h"><h2 id="hire-h">How to hire one</h2><p>Booking a room online isn’t built in this demo. A real site would show the free days and the price here. For now, it’s a phone call to the help desk: <a href="tel:+441632960150">01632 960 150</a>.</p></section>
 </main>
 <script src="visitor.js"></script>
 </body>

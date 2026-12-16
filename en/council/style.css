@@ -108,10 +108,10 @@ textarea.input { min-height: 8.25rem; resize: vertical; }
 .council { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3.5rem 4.5rem; padding-block: 5.25rem; }
 .meet li { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr) auto; gap: 4px 1.375rem; align-items: center; border-top: 1px solid var(--rule); padding: 1rem 0; }
 .council h2 { margin-bottom: 1.5rem; } .council .who { margin-bottom: 1.375rem; } .council label { display: block; margin-bottom: 6px; }
-.hall img { width: 100%; aspect-ratio: 24 / 9; object-fit: cover; object-position: 50% 12%; }
+.hall img { width: 100%; aspect-ratio: 24 / 9; object-fit: cover; object-position: 50% 62%; }
 
 footer { background: var(--deep); color: var(--white); padding-block: 3.75rem 4rem; } footer a { color: inherit; }
-.foot { display: grid; grid-template-columns: 1.25fr 1.25fr 1fr 1fr; gap: 2.25rem 3rem; } .foot h2 { font-size: 1.375rem; letter-spacing: -.015em; margin-bottom: .625rem; } .foot p + p { margin-top: .625rem; } .foot li a, .foot p > a { display: inline-block; padding: 4px 0; } a[href^=tel], .bins p a { white-space: nowrap; }
+.foot { display: grid; grid-template-columns: 1.25fr 1.25fr 1fr 1fr; gap: 2.25rem 3rem; } .foot h2 { font-size: 1.375rem; letter-spacing: -.015em; margin-bottom: .625rem; } .foot :is(p, ul) + :is(p, ul) { margin-top: .625rem; } .foot li a, .foot p > a { display: inline-block; padding: 4px 0; } a[href^=tel], .bins p a { white-space: nowrap; }
 .tel { font-size: 1.75rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; text-decoration: none; }
 
 /* Report a problem */
@@ -152,10 +152,10 @@ footer { background: var(--deep); color: var(--white); padding-block: 3.75rem 4r
   .street { padding-bottom: 3.5rem; } .street h2 { margin-top: -2.75rem; } .street .plate { padding: .9375rem 1.125rem .75rem; font-size: 2.6rem; } .street .plate small { font-size: 1.125rem; }
   .street > div { display: contents; } .street form { order: 3; margin-top: 1.375rem; max-width: none; } .street h2 { justify-self: start; } .answers { padding-top: 1.75rem; } .answers > div { grid-template-columns: 1fr; gap: 2px; padding: .875rem 0; } .answers .now dt { padding-top: 0; } .answers .now strong { font-size: 2.25rem; }
   .services { padding-block: 3rem 3.25rem; } .index { columns: 1; margin-top: 1.125rem; } .index li { padding: .75rem 0 .8125rem; } .index h3 { font-size: 1.4375rem; } .index p { gap: 0 1.125rem; }
-  .bins > div { padding-block: 2.25rem 2.625rem; } .news, .council { padding-block: 3.25rem; } .news li + li { grid-template-columns: 1fr; gap: .875rem; } .news li:first-child h3 { font-size: 1.625rem; } .head { margin-bottom: 1.25rem; }
+  .bins > div { padding-block: 2.25rem 2.625rem; } .news, .council { padding-block: 3.25rem; } .news ul { gap: 1.75rem; } .news li + li { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; } .news li + li img { aspect-ratio: 1; } .news li:first-child h3 { font-size: 1.625rem; } .head { margin-bottom: 1.25rem; }
   .events > div { padding-block: 2.5rem 3rem; } .listing li { grid-template-columns: 4.4rem minmax(0, 1fr); align-items: start; } .act { grid-column: 2; text-align: left; display: flex; align-items: center; gap: 1.125rem; margin-top: .5rem; } .act b { margin: 0; }
-  .meet li { grid-template-columns: 4.4rem minmax(0, 1fr) auto; } .hall img { aspect-ratio: 4 / 3; object-position: 70% 50%; }
-  .foot { grid-template-columns: 1fr; }
+  .meet li { grid-template-columns: 4.4rem minmax(0, 1fr) auto; } .hall img { aspect-ratio: 16 / 9; }
+  .foot { gap: 2rem 1.5rem; } .foot > div:nth-child(-n + 2) { grid-column: 1 / -1; }
   .intro { padding-bottom: 2rem; } .intro > p, .intro .danger { font-size: 1.125rem; } .q { padding-bottom: 2.25rem; } .q legend, .q h2, .near h2 { font-size: 1.5rem; } .kinds { gap: 1.25rem .875rem; } .kind span { grid-template-columns: 1fr; gap: .5rem; } .map { height: 30rem; } .map-in { width: 62.5rem; transform: translate(-58%, -55%); } .map.mini { display: none; } .spot { font-size: 1.25rem; }
   .near li { grid-template-columns: 1.7rem minmax(0, 1fr); } .near .state { grid-column: 2; } .added { grid-template-columns: 7.5rem 1fr; gap: 1rem; } .added img { width: 7.5rem; } .q .button.send { width: 100%; }
 }
@@ -170,6 +170,9 @@ footer { background: var(--deep); color: var(--white); padding-block: 3.75rem 4r
 :is(.index, .foot, .head, .meet, .who, .crumb, .listing, .views, .links, .results, .near, .answers, .news h3, .problem, .found, .collections) a:not(.button), .textlink { position: relative; }
 :is(.index, .foot, .head, .meet, .who, .crumb, .listing, .views, .links, .results, .near, .answers, .news h3, .problem, .found, .collections) a:not(.button)::after, .textlink::after { content: ''; position: absolute; inset: -.65rem -.25rem; }
 .links a, .links .textlink, .near strong a, .problem a, .collections p a { display: inline-block; }
+
+/* On a phone the home page lists the services, and a button opens the jobs under them */
+#jobs { display: none; } @media (max-width: 700px) { #jobs { display: inline-block; } .services:not(.open) .index p { display: none; } .services:not(.open) .index li { padding: 0; } .services:not(.open) .index h3 a { display: block; padding: .6875rem 0; } }
 
 /* A long street name gets a smaller sign, not a longer one */
 .street h2 { container-type: inline-size; } .street .plate { font-size: min(clamp(2.6rem, 5vw, 4.5rem), calc((100cqi - 3.9rem) / (var(--len, 4) * .69))); }
@@ -211,7 +214,7 @@ footer { background: var(--deep); color: var(--white); padding-block: 3.75rem 4r
 dialog { border: 3px solid var(--ink); border-radius: 7px; padding: 1.75rem; max-width: 32rem; color: var(--ink); } dialog::backdrop { background: rgb(6 52 40 / .6); } dialog h2 { font-size: 1.75rem; margin-bottom: .75rem; } .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; } .button.plain { background: var(--white); color: var(--green); } .button.plain:hover { background: var(--pale); }
 
 @media (max-width: 1000px) {
-  .phone-menu summary { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0 .875rem; border: 2px solid var(--ink); border-radius: 4px; font-weight: 600; cursor: pointer; list-style: none; } .phone-menu summary::-webkit-details-marker { display: none; } .top .find { margin-left: auto; } .top nav { margin-left: 0; display: none; } .find + .phone-menu, .account + .phone-menu { margin-left: 0; } .phone-menu { margin-left: auto; }
+  .phone-menu summary { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0 .875rem; border: 2px solid var(--ink); border-radius: 4px; font-weight: 600; cursor: pointer; list-style: none; } .phone-menu summary::-webkit-details-marker { display: none; } .top .find { margin-left: auto; } .top nav { margin-left: 0; display: none; } .phone-menu { margin-left: auto; } .find ~ .phone-menu { margin-left: 0; }
   .told, .collections { grid-template-columns: 1fr; } .report { grid-template-rows: none; } .report > .where, .report > .problem ~ .where { grid-row: auto; } .report > .problem { margin-right: 0; }
 }
 @media (max-width: 700px) {
@@ -220,6 +223,6 @@ dialog { border: 3px solid var(--ink); border-radius: 7px; padding: 1.75rem; max
   .desk .listing li { align-items: start; } .next, .desk, .plain, .one, .collections { padding-bottom: 3.25rem; } .missed { padding-block: 3.25rem; } .shots img { width: 100%; max-width: 20rem; } .problem { padding: 1rem 1.125rem; }
 }
 @media print {
-  body > :not(main), main > :not(.bins, .collections), .bins img, .textlink, .collections a { display: none !important; } .bins, .collections { display: block; background: none; color: #000; } .bins > div { padding: 0; } .dates th, .dates td { border-color: #000; } body[data-page=home] .collections { display: none; }
+  body > :not(main), main:has(> .bins, > .collections) > :not(.bins, .collections), .bins img, .textlink, .collections a { display: none !important; } .bins, .collections { display: block; background: none; color: #000; } .bins > div { padding: 0; } .dates th, .dates td { border-color: #000; } body[data-page=home] .collections { display: none; }
 }
 @media (max-width: 370px) { .top .find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .top .find svg { margin: 0; } .top .find { min-width: 2.875rem; justify-content: center; } }

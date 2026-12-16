@@ -4,40 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
-<title>Plan a visit - Demoford Town Hall</title>
-<meta name="description" content="Opening times, getting here, access, toilets and quiet times at the invented Demoford Town Hall.">
+<title>Plan a visit to the Town Hall - Demoford Council</title>
+<meta name="description" content="Opening times, directions, access, toilets and quiet times at an invented town hall.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23CF3620' d='M0 0h40v40H0z'/%3E%3Cpath fill='%23F2B233' d='M0 0h20A20 20 0 0 1 0 20zM40 0v20A20 20 0 0 1 20 0zM40 40H20a20 20 0 0 1 20-20zM0 40V20a20 20 0 0 1 20 20z'/%3E%3Cpath fill='%2312332B' d='M20 10l10 10-10 10-10-10z'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/bricolage-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a4f3d' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M9 7h7.500c5 0 8 3.500 8 9s-3 9-8 9H9zm4.500 4v10h2.700c2.500 0 3.700-1.800 3.700-5s-1.200-5-3.700-5z'/%3E%3C/svg%3E">
+<link rel="preload" href="../council/fonts/schibsted-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../council/style.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-page="visit" data-nav="visit">
-<noscript><p class="noscript">This demo keeps its events and bookings in your browser, so it needs JavaScript. <a href="visit.html">Plan a visit</a> works without it.</p></noscript>
+<body data-page="visit">
+<noscript><p class="demo in">Demo website. Demoford is not a real place. It keeps its events and bookings in your browser, so it needs JavaScript.</p></noscript>
 <script src="logic.js"></script>
 <script src="kit.js"></script>
+<script src="../council/rules.js"></script>
+<script src="../council/site.js"></script>
 <script src="ui.js"></script>
 <main id="main" tabindex="-1">
-<div class="wide guide"><h1>Plan a visit</h1><p class="open" id="open"></p>
-<nav class="toc" aria-label="On this page"><ul><li><a href="#opening">Opening times</a></li><li><a href="#getting-here">Getting here</a></li><li><a href="#access">Access</a></li><li><a href="#toilets">Toilets</a></li><li><a href="#quiet">Quiet times</a></li><li><a href="#food">Food and drink</a></li></ul></nav>
-<section id="opening"><h2>Opening times</h2><div><div id="hours"><table class="hours"><caption class="vh">Opening times</caption><tbody><tr><th scope="row">Monday</th><td>Closed</td></tr><tr><th scope="row">Tuesday to Saturday</th><td>10am to 5pm</td></tr><tr><th scope="row">Sunday</th><td>11am to 4pm</td></tr></tbody></table></div>
+<nav class="crumb in" aria-label="Breadcrumb"><ol><li><a href="../council/index.html">Home</a></li><li><a href="whats-on.html">What’s on</a></li><li aria-current="page">Plan a visit</li></ol></nav>
+<div class="opener in"><div><h1>Plan a visit</h1><p class="open" id="open"></p><nav aria-label="Town Hall"><ul class="views"><li><a href="whats-on.html">What’s on</a></li><li><a href="visit.html" aria-current="page">Plan a visit</a></li><li><a href="rooms.html">Rooms to hire</a></li><li><a href="booking.html">Your booking</a></li></ul></nav></div><img src="../council/img/town-hall.webp" width="1200" height="675" alt="The Town Hall on Market Place, in red brick and pale stone, with its green doors open"></div>
+<nav class="toc in" aria-label="On this page"><ul class="views"><li><a href="#opening">Opening times</a></li><li><a href="#getting-here">Getting here</a></li><li><a href="#access">Access</a></li><li><a href="#toilets">Toilets</a></li><li><a href="#quiet">Quiet times</a></li><li><a href="#food">Food and drink</a></li></ul></nav>
+<div class="guide in"><section id="opening" aria-labelledby="opening-h"><h2 id="opening-h">Opening times</h2><div><div id="hours"><table class="hours"><caption class="vh">Opening times</caption><tbody><tr><th scope="row">Monday</th><td>Closed</td></tr><tr><th scope="row">Tuesday to Saturday</th><td>10am to 5pm</td></tr><tr><th scope="row">Sunday</th><td>11am to 4pm</td></tr></tbody></table></div>
 <p>It’s free to come in and look round. The Assembly Room may be closed when an event is being set up, so call first if that’s what you’re coming to see.</p>
 <p>For evening events, doors open 45 minutes before the start.</p>
 <p>We close from 24 to 28 December, on 31 December and on 1 January.</p></div></section>
-<section id="getting-here" class="sky"><h2>Getting here</h2><div><p class="lead">1 Market Place, Demoford, ZZ99 1AA</p>
-<svg class="map" viewBox="0 0 480 330" role="img" aria-label="A simple map. The hall is on Market Place, between Station Road and Mill Lane. The written directions below say the same thing."><path class="road" d="M0 210H480M250 0V330M90 210V330M390 60V210M250 60H480"/><path class="rail" d="M0 296H480"/><path class="spot" d="M262 118h96v80h-96z"/><path class="stop" d="M212 140h28v28h-28zM404 84h52v52h-52zM60 270h60v34H60z"/><text x="268" y="106">Town hall</text><text x="150" y="161">Buses</text><text x="120" y="30">Market Place</text><text x="386" y="164">Car park</text><text x="128" y="276">Station</text><text x="10" y="202">Station Road</text><text x="262" y="50">Mill Lane</text></svg>
-<h3>On foot from the station</h3><p>Turn right out of the station and follow Station Road for 300 metres. The hall is on the left, with a clock tower. The pavement is flat and wide, and there is one crossing, with sound and a turning cone.</p>
+<section id="getting-here" aria-labelledby="getting-here-h"><h2 id="getting-here-h">Getting here</h2><div><p class="big">1 Market Place, Demoford, ZZ99 1AA</p>
+<div class="map" role="img" aria-label="Map. The Town Hall is on Market Place, south of Station Road. The directions below say the same thing."><div class="map-in"><img src="../council/img/map.svg" alt=""><div class="pins" aria-hidden="true"></div></div></div>
+<h3>On foot from the station</h3><p>It takes about six minutes. Turn left out of the station and follow Station Road for 400 metres, then turn right into Market Place. The Town Hall is on the left, with a clock tower. The pavement is flat and wide, and there is one crossing, with sound and a turning cone.</p>
 <h3>By bus</h3><p>Buses 4, 11 and 27 stop outside, at Market Place. All three lower to the kerb and have a wheelchair space.</p>
 <h3>By bike</h3><p>There are 12 bike stands under cover beside the main door.</p>
-<h3>By car</h3><p>The hall has no car park of its own. The nearest is Mill Lane, two minutes away. There are four Blue Badge bays on Market Place, 20 metres from the ramp. You can’t book them, so for a busy event call us and we will help.</p></div></section>
-<section id="access"><h2>Access</h2><div><p class="lead">If something here doesn’t cover what you need, call <a href="tel:+441632960150">01632 960150</a>. We’d rather know before you come.</p>
+<h3>By car</h3><p>The hall has no car park of its own. The nearest is the Mill Lane car park, about six minutes away. There are four Blue Badge bays on Market Place, 20 metres from the ramp. You can’t book them, so for a busy event call us and we will help.</p></div></section>
+<section id="access" aria-labelledby="access-h"><h2 id="access-h">Access</h2><div><p class="big">If something here doesn’t cover what you need, call <a href="tel:+441632960150">01632 960 150</a>. We’d rather know before you come.</p>
 <h3>Getting in and around</h3><ul><li>The main door has a ramp on the left and opens by itself. It is 1 metre wide.</li><li>A lift goes to every public floor. It is 1.1 metres wide and 1.4 metres deep, with spoken floor names and raised buttons.</li><li>The old police cells are the only part with no lift. There are nine steps down, with a handrail on both sides.</li><li>We have two wheelchairs and a stool to borrow. Ask at the desk.</li><li>There are seats with arms on every floor.</li></ul>
 <h3>Hearing</h3><ul><li>There is a hearing loop in the Assembly Room, the Council Chamber and at the desk.</li><li>Some events have a British Sign Language interpreter or live captions. <a href="whats-on.html?access=bsl">See BSL events</a> or <a href="whats-on.html?access=captioned">captioned events</a>.</li></ul>
 <h3>Sight</h3><ul><li>Large print programmes and song sheets are at the desk.</li><li>Staff can walk with you to your seat.</li><li>Assistance dogs are welcome everywhere, and there is water for them by the desk.</li></ul>
 <h3>Bringing someone with you</h3><p>If you need someone with you, their ticket is free. Choose “Essential companion” when you book. You don’t have to prove anything.</p></div></section>
-<section id="toilets" class="gold"><h2>Toilets</h2><div><ul><li><strong>Changing Places toilet</strong>, ground floor. It has a hoist, an adult-sized changing bench and room for two carers. Ask at the desk for the key and a sling clip guide.</li><li><strong>Wheelchair-accessible toilets</strong> on the ground and first floors. The ground floor one has space to the right, and the first floor one has space to the left.</li><li><strong>All-gender cubicles</strong> on every floor, each with its own basin.</li><li><strong>Baby changing</strong> on the ground floor, in a room anyone can use.</li></ul><p>You don’t have to be visiting anything to use them.</p></div></section>
-<section id="quiet"><h2>Quiet times</h2><div><p class="lead">The calmest times are Tuesday from 10am to 11am, and Sunday from 3pm to 4pm.</p><p>In those hours we turn off the music in the café, dim the lights in the Entrance Hall and don’t take group tours.</p>
+<section id="toilets" aria-labelledby="toilets-h"><h2 id="toilets-h">Toilets</h2><div><ul><li><strong>Changing Places toilet</strong>, ground floor. It has a hoist, an adult-sized changing bench and room for two carers. Ask at the desk for the key and a sling clip guide.</li><li><strong>Wheelchair-accessible toilets</strong> on the ground and first floors. The ground floor one has space to the right, and the first floor one has space to the left.</li><li><strong>All-gender cubicles</strong> on every floor, each with its own basin.</li><li><strong>Baby changing</strong> on the ground floor, in a room anyone can use.</li></ul><p>You don’t have to be visiting anything to use them.</p></div></section>
+<section id="quiet" aria-labelledby="quiet-h"><h2 id="quiet-h">Quiet times</h2><div><p class="big">The calmest times are Tuesday from 10am to 11am, and Sunday from 3pm to 4pm.</p><p>In those hours we turn off the music in the café, dim the lights in the Entrance Hall and don’t take group tours.</p>
 <ul><li>The quiet room is next to the Garden Room. It has soft light, two armchairs and a door that shuts. You don’t need to ask.</li><li>We have ear defenders to borrow, in adult and child sizes.</li><li>The clock strikes every hour. It’s loud in the Entrance Hall and can just be heard elsewhere.</li><li>The busiest times are Saturday from 11am to 2pm, and half an hour before any evening event.</li><li><a href="whats-on.html?access=relaxed">Relaxed events</a> have softer sound and light, and you can come and go.</li></ul></div></section>
-<section id="food"><h2>Food and drink</h2><div><p>The café by the main stairs is open until half an hour before we close. There is a step-free counter, a microwave for baby food, and free tap water. You can eat your own food in the courtyard.</p></div></section></div>
+<section id="food" aria-labelledby="food-h"><h2 id="food-h">Food and drink</h2><div><p>The café by the main stairs is open until half an hour before we close. There is a step-free counter, a microwave for baby food, and free tap water. You can eat your own food in the courtyard.</p></div></section></div>
 </main>
 <script src="visitor.js"></script>
 </body>

@@ -2,7 +2,7 @@
 
 A demo of a council website for an invented town. Demoford does not exist. Every street, person, phone number and report is made up.
 
-The look was approved by the owner. This file says what has to work. Tests carry the same letters: `tests/rules.test.js` for the rules, `tests/browser.py` for the pages.
+The look was approved by the owner. This file says what has to work. The Town Hall's pages are part of the same website and have their own list in `../town-hall/ACCEPTANCE.md`. Tests carry the same letters: `tests/rules.test.js` for the rules, `tests/browser.py` for the pages.
 
 ## A. My street
 
@@ -17,9 +17,9 @@ The look was approved by the owner. This file says what has to work. Tests carry
 
 - B1. Bin days are worked out from today's date in the UK, so they are right whenever the page is opened.
 - B2. Each street has a day, Monday to Friday. Recycling one week, rubbish and food waste the next.
-- B3. Crews don't work on 25 December, 26 December, 1 January or the bank holidays that stand in for them. Each collection moves to the next day with a free crew, weekends included. For 2026 this gives exactly the table in the approved design.
+- B3. Crews don't work on any bank holiday in England, or on 25 December, 26 December and 1 January whatever day those fall on. The days are worked out, Easter included, and were checked against gov.uk for 2021 to 2029. Each collection moves to the next day with a free crew, weekends included. For Christmas 2026 this gives exactly the table in the approved design.
 - B4. The Christmas notice and table show from 1 December until days are back to normal. For the rest of the year the same place on the page shows the street's next dates.
-- B5. A moved day says which day it replaces. The dates can be printed.
+- B5. A moved day says which day it replaces. The dates can be printed. The bins page says that a one-off holiday, such as a coronation, would be added by hand.
 
 ## C. Report a problem
 
@@ -38,7 +38,7 @@ The look was approved by the owner. This file says what has to work. Tests carry
 - D2. A report opens on its own page with everything the resident sent.
 - D3. Staff can change the state to reported, booked or fixed. Booked needs a date that isn't in the past.
 - D4. The resident's page, the home page and the report page show the new state, at once if they are open in another window.
-- D5. The page says that a real site would ask staff to sign in. The demo can be put back to the start, and asks first.
+- D5. The page says that a real site would ask staff to sign in. The demo can be put back to the start, events and bookings included, and asks first.
 
 ## E. Search and links
 
@@ -47,6 +47,7 @@ The look was approved by the owner. This file says what has to work. Tests carry
 - E3. Nothing found: the page says so and shows all services.
 - E4. A service without a page opens one plain page: "This part isn't built in the demo." It links to the parts that work.
 - E5. There are no dead links. "What's on" and "Book tickets" open the town hall pages that already exist, with the town hall's own events.
+- E6. The header, the menu and the footer are the same on every page of the website. Staff have one menu: Reports, Events.
 
 ## F. Access (WCAG 2.2 AA)
 
@@ -58,6 +59,7 @@ The look was approved by the owner. This file says what has to work. Tests carry
 - F6. Nothing scrolls sideways at 320, 390, 820, 1440, 1920 or 2194 pixels, or at 200% zoom.
 - F7. Movement stops when the visitor asks for reduced motion.
 - F8. Changes on the page are announced. State is always said in words.
+- F9. On a phone 390 pixels wide the home page is under 7,000 pixels tall. The jobs under each service open with one button.
 
 ## G. Safety and honesty
 

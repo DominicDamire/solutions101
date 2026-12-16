@@ -25,6 +25,8 @@ const PAGE = {
   home() {
     const now = today(), mini = makeMap($('.map.mini'), { label: false }), pc = $('#pc');
     put($('.index'), servicesIndex());
+    // On a phone the services come as ten lines. This button, hidden on wider screens, opens the jobs under them.
+    $('#jobs').addEventListener('click', e => { e.target.textContent = $('.services').classList.toggle('open') ? 'Hide common jobs' : 'Show common jobs'; });
 
     const x = C.christmas(now);
     if (x) $('#main').insertAdjacentHTML('afterbegin', part(html`<p class="notice in"><strong>Bin days change over Christmas,</strong> from ${full(x.rows[0].usual)}. <a href="#bins">See the new days</a></p>`));
@@ -75,7 +77,7 @@ const PAGE = {
 
     // The town hall's own events, from its own records, so a price or a sold-out night is the same on both.
     const events = async () => {
-      const db = await makeStore('demoford-town-hall', Hall.seed, Hall.sweep).read(), t = Date.now();
+      const db = await Events.read(), t = Date.now();
       const next = db.events.filter(e => e.status === 'published' && !Hall.started(e, t) && Hall.left(db, e)).sort((a, b) => a.date + a.start < b.date + b.start ? -1 : 1).slice(0, 4);
       const to = (p, e) => `${HALL}${p}.html?id=${encodeURIComponent(e.id)}`;
       put($('.listing'), next.map(e => html`<li>${dayBlock(e.date)}<div><h3><a href="${to('event', e)}">${e.title}</a></h3><p>${e.strap}</p><p class="soft">${Hall.time(e.start)}, ${Hall.ROOMS[e.room].name}</p></div><p class="act"><b>${e.free ? 'Free' : Hall.money(e.full)}</b><a class="button small" href="${to('book', e)}">Book tickets<span class="vh"> for ${e.title}</span></a></p></li>`));
@@ -232,9 +234,7 @@ const PAGE = {
       put($('.listing'), list.length ? list.map(r => html`<li>${dayBlock(Hall.uk(r.at).date)}<div><h2><a href="${url('staff-report', { ref: r.ref })}">${C.title(r)}</a></h2><p>${r.place}</p><p class="soft">${r.ref}${r.photos.length ? ', with a photo' : ''}</p></div><p class="act"><b>${nb(C.stateText(r, now))}</b></p></li>`) : html`<li class="none">Nothing here.</li>`);
     };
     Store.watch(draw);
-    $('#restart').addEventListener('click', async () => {
-      if (await ask('Put the demo back to the start?', 'This removes every report you have sent in this browser, and puts the invented ones back.', 'Put it back')) { await Store.reset(); say('The demo is back to the start'); focusOn($('h1')); }
-    });
+    $('#restart').addEventListener('click', () => restart());
     await draw();
   },
 
@@ -295,7 +295,7 @@ const PAGE = {
         <li><h3><a href="report.html">Report a problem</a></h3><p>Choose what’s wrong, mark the place and get a reference</p></li>
         <li><h3><a href="bins.html">Bin days for ${My.get().name}</a></h3><p>The next eight collections, with any changes</p></li>
         <li><h3><a href="${C.toPage('What’s on at the Town Hall')}">What’s on at the Town Hall</a></h3><p>Book, change or cancel tickets</p></li>
-        <li><h3><a href="staff.html">Reports for staff</a></h3><p>See what residents sent and change its state</p></li></ul></div>`);
+        <li><h3><a href="staff.html">The staff side</a></h3><p>Book repairs, add events and run the door</p></li></ul></div>`);
   },
 
   async about() {},

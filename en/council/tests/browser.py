@@ -4,7 +4,7 @@ import pathlib, re, sys
 from playwright.sync_api import sync_playwright
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'town-hall' / 'tests'))
-from checks import AUDIT, WIDE, until
+from checks import AUDIT, MORE, WIDE, until
 
 args = sys.argv[1:]
 BASE = args.pop(0) if args and args[0].startswith('http') else 'http://localhost:8899/en/council/'
@@ -25,18 +25,6 @@ def ok(name, cond, info=''):
 def at(p): return BASE + (p if '.html' in p else p + '.html')
 
 
-# On top of the shared checks: text of 18px or more, and something at least 44px tall to press. Links inside a sentence are let off.
-MORE = r"""() => { const out = [], vis = e => e.checkVisibility() && e.getBoundingClientRect().width > 1 && !e.closest('.vh'), tag = e => e.tagName + ' "' + e.textContent.trim().slice(0, 30) + '"';
-  const px = parseFloat(getComputedStyle(document.body).fontSize); if (px < 18) out.push('body text ' + px);
-  if (document.querySelector('.demo').textContent !== 'Demo website. Demoford is not a real place.' || document.querySelector('.demo').getBoundingClientRect().top + scrollY > 1) out.push('demo line');
-  for (const e of document.querySelectorAll('a,button,summary,.input,label.other,label.kind')) { if (!vis(e) || e.classList.contains('skip')) continue;
-    const r = e.getBoundingClientRect(), after = getComputedStyle(e, '::after'), grow = after.position === 'absolute' && after.content !== 'none' ? -parseFloat(after.top) * 2 : 0;
-    const sentence = getComputedStyle(e).display === 'inline' && e.parentElement.textContent.trim().length > e.textContent.trim().length + 8;
-    if (!sentence && r.height + grow < 43.5) out.push(`press ${Math.round(r.height + grow)} ` + tag(e)); }
-  for (const e of document.querySelectorAll('[href="#"],a:not([href])')) out.push('dead ' + tag(e));
-  const w = document.documentElement.clientWidth; for (const e of document.querySelectorAll('main *, header *, footer *')) { const r = e.getBoundingClientRect(); if (vis(e) && !e.closest('.map') && e.children.length === 0 && e.textContent.trim() && (r.right > w + 1 || r.left < -1)) out.push('off the side ' + tag(e)); }
-  for (const e of document.querySelectorAll('.plate')) if (vis(e) && e.scrollWidth > e.clientWidth + 1) out.push('sign too narrow ' + tag(e));
-  return [...new Set(out)]; }"""
 READY = """document.querySelector('h1') && document.querySelector('footer') && !/Looking/.test(document.querySelector('.answers')?.textContent || '')
   && !(['home', 'staff'].includes(document.body.dataset.page) && !document.querySelector('.listing li')) && !(document.body.dataset.page === 'report' && !document.querySelector('#near p'))"""
 
@@ -86,6 +74,11 @@ def pages(r):
             titles.add(g.title())
             if size[0] == 1440:
                 for h in g.eval_on_selector_all('a[href]', 'a => a.map(x => x.href)'): links.setdefault(h, p)
+        r.go(g, 'index')
+        if size[0] <= 390:
+            tall = g.evaluate('document.documentElement.scrollHeight'); ok(f'F9 {size} the home page is not endless', tall < (7000 if size[0] == 390 else 8200), tall)
+            ok(f'F9 {size} jobs are behind a button', not g.is_visible('.index p >> nth=0')); g.click('#jobs'); ok(f'F9 {size} and it opens them', g.is_visible('.index p >> nth=0') and g.is_visible('.index a:has-text("Get a permit")')); bad = g.evaluate(AUDIT) + g.evaluate(MORE); ok(f'F9 {size} open list passes the checks', not bad and g.evaluate(WIDE) <= 0, bad)
+        else: ok(f'F9 {size} jobs are shown', g.is_visible('.index p >> nth=0') and not g.is_visible('#jobs'))
         ok(f'F2 {size} own titles', len(titles) >= len(PAGES) - 1, titles)
         c.close()
     c = r.ctx(); g = r.open(c, 'index')

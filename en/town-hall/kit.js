@@ -70,7 +70,7 @@ const say = t => { const s = $('#say'); s.textContent = ''; setTimeout(() => { s
 
 // A yes or no question. The browser's own dialog keeps the keyboard inside and closes on Escape.
 const ask = (title, text, yes) => new Promise(done => {
-  if (!$('#ask')) document.body.insertAdjacentHTML('beforeend', '<dialog id="ask" aria-labelledby="ask-title"><h2 id="ask-title"></h2><p></p><div class="actions"><button type="button" class="button" value="yes"></button><button type="button" class="button plain" value="">Go back</button></div></dialog>');
+  if (!$('#ask')) document.body.insertAdjacentHTML('beforeend', '<dialog id="ask" aria-labelledby="ask-title"><h2 id="ask-title"></h2><p></p><div class="actions"><button type="button" class="button" value="yes"></button><button type="button" class="button line" value="">Go back</button></div></dialog>');
   const d = $('#ask'), [ok, back] = $$('button', d);
   $('h2', d).textContent = title; $('p', d).textContent = text; ok.textContent = yes;
   let answer = false;
@@ -85,9 +85,9 @@ const opts = (list, value) => list.map(([v, label]) => html`<option value="${v}"
 const field = ({ id, label, hint, value = '', type = 'text', optional, list, rows, ...attrs }) => {
   const a = new Safe(Object.entries(attrs).filter(([, v]) => v != null && v !== false).map(([k, v]) => ` ${k}="${v === true ? '' : esc(v)}"`).join('') + (hint ? ` aria-describedby="${id}-hint"` : ''));
   return html`<div class="field" data-field="${id}"><label for="${id}">${label}${optional ? html` <span>(optional)</span>` : ''}</label>${hint ? html`<p class="hint" id="${id}-hint">${hint}</p>` : ''}${
-    list ? html`<select id="${id}" name="${id}"${a}>${opts(list, value)}</select>`
-      : rows ? html`<textarea id="${id}" name="${id}" rows="${rows}"${a}>${value}</textarea>`
-        : html`<input id="${id}" name="${id}" type="${type}" value="${value ?? ''}"${a}>`}</div>`;
+    list ? html`<select class="input" id="${id}" name="${id}"${a}>${opts(list, value)}</select>`
+      : rows ? html`<textarea class="input" id="${id}" name="${id}" rows="${rows}"${a}>${value}</textarea>`
+        : html`<input class="input" id="${id}" name="${id}" type="${type}" value="${value ?? ''}"${a}>`}</div>`;
 };
 const tick = ({ id, name = id, label, hint, value = '1', checked, type = 'checkbox' }) => html`<div class="tick"><input type="${type}" id="${id}" name="${name}" value="${value}"${checked ? new Safe(' checked') : ''}${hint ? html` aria-describedby="${id}-hint"` : ''}><label for="${id}">${label}</label>${hint ? html`<p class="hint" id="${id}-hint">${hint}</p>` : ''}</div>`;
 // errors is { fieldId: message }. The list at the top takes focus, and each item links to its field.
