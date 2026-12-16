@@ -2050,9 +2050,9 @@ a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}a:hover{c
 
   <header style="flex:none;min-height:76px;display:flex;align-items:stretch;flex-wrap:{{ L.hdrWrap }};gap:0;background:var(--paper)">
     <div style="display:flex;align-items:center;gap:11px;padding:{{ L.brandPad }};border-right:var(--rule-w) solid var(--rule)">
-      <div style="flex:none;width:12px;height:12px;background:var(--ink)"></div>
-      <div style="font:900 16px/1 system-ui;letter-spacing:.14em;text-transform:uppercase;display:{{ L.dDesk }}">СКЛАДСКОЙ СКАНЕР</div>
-      <div style="font:700 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:var(--ink-2);padding-top:2px">WMS 2.4</div>
+      <img src="../logo/warehouse.webp" alt="" width="185" height="176" style="flex:none;width:auto;height:{{ L.logoH }}">
+      <div style="font:900 16px/1 system-ui;letter-spacing:.14em;text-transform:uppercase;width:{{ L.nameW }};display:{{ L.dDesk }}">СКЛАДСКОЙ СКАНЕР</div>
+      <div style="font:700 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:var(--ink-2);padding-top:2px;white-space:nowrap;display:{{ L.dWms }}">WMS 2.4</div>
     </div>
     <button onClick="{{ goTerm }}" style-active="{{ press }}" style="min-height:{{ L.tabH }};padding:{{ L.tabPad }};font:900 19px/1 system-ui;letter-spacing:.16em;text-transform:uppercase;border-right:var(--rule-w) solid var(--rule);background:{{ tabTermBg }};color:{{ tabTermCol }}">ТЕРМИНАЛ</button>
     <button onClick="{{ goOffice }}" style-active="{{ press }}" style="min-height:{{ L.tabH }};padding:{{ L.tabPad }};font:900 19px/1 system-ui;letter-spacing:.16em;text-transform:uppercase;border-right:var(--rule-w) solid var(--rule);background:{{ tabOffBg }};color:{{ tabOffCol }}">ОФИС</button>
@@ -4214,7 +4214,7 @@ class Component extends DCLogic {
       kpiCols: vw < 1100 ? 'repeat(2,1fr)' : 'repeat(4,1fr)',
       dPaneBar: full ? 'none' : 'flex',
       dDesk: full ? 'inline-block' : 'none',
-      brandPad: mob ? '0 10px' : '0 18px',
+      brandPad: mob ? '0 10px' : '0 18px', logoH: mob ? '50px' : '60px', dWms: mob || (full && vw < 1440) ? 'none' : 'block', nameW: vw < 1700 ? 'min-content' : 'auto',
       tabPad: mob ? '0 18px' : '0 40px',
       hdrPad: mob ? '0 8px' : '0 16px',
       hdrGap: mob ? '7px' : '14px',

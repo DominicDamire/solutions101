@@ -79,9 +79,7 @@ button{font:inherit;color:inherit}
 /* РЕЛЬС БЫЛ ХОЛОДНО-СИНИМ - ровно тот подтон, от которого уходит весь этот рестайл.
    Тёплый графит, одна ступень поверхности, без стекла. */
 #nav{width:var(--rail);flex:none;background:var(--panel);border-right:var(--line);padding:14px 0 20px;display:flex;flex-direction:column;align-items:center;gap:4px;position:sticky;top:0;height:100vh;z-index:40}
-.brand{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:7px;margin-bottom:10px;
-  font:800 13px/1 var(--ui);letter-spacing:.03em;color:var(--acc);
-  background:rgba(245,165,36,.10);box-shadow:inset 0 0 0 1px rgba(245,165,36,.45)}
+.brand{height:60px;width:auto;flex:none;margin-bottom:10px}
 .navadd{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:7px;border:0;cursor:pointer;
   background:var(--acc);color:#17130A;margin-bottom:14px}
 .navadd:hover{background:#FFB63F}
@@ -268,6 +266,7 @@ tr.clk:hover td:first-child{box-shadow:inset 2px 0 0 var(--acc)}
   /* Рельс остаётся слева на всех ширинах — не превращаем его в верхнюю полосу с горизонтальным скроллом */
   :root{--rail:56px}
   #nav{padding:10px 0 14px}
+  .brand{height:52px}
   .navb{width:42px;height:40px}
   #top{padding:11px 13px;gap:10px}
   #top h1{font-size:16px}
@@ -1356,7 +1355,7 @@ function histUI(){ document.body.insertAdjacentHTML('beforeend',
 
 function renderNav(){
   const alerts=issues().filter(i=>i.lvl==='dgr').length;
-  $('#nav').innerHTML='<div class="brand" title="Арендный парк">АП</div>'+'<button class="navadd" id="quickAdd" title="Новая бронь">'+ico('plus',20)+'</button>'+
+  $('#nav').innerHTML='<img class="brand" src="../logo/hire-fleet.webp" width="141" height="176" title="Арендный парк" alt="Арендный парк">'+'<button class="navadd" id="quickAdd" title="Новая бронь">'+ico('plus',20)+'</button>'+
     NAV.map(([v,t,i])=>'<button class="navb" data-t="'+t+'" data-nav="'+v+'" aria-current="'+(route.v===v||(route.v==='unit'&&v==='park')||(route.v==='contract'&&v==='contracts')||(route.v==='client'&&v==='clients'))+'">'+ico(i,19)+'<span>'+t+'</span>'+
       (v==='analytics'&&alerts?'<span class="badge">'+alerts+'</span>':'')+'</button>').join('');
   $$('#nav [data-nav]').forEach(b=>b.onclick=()=>go(b.dataset.nav));
