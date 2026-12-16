@@ -22,3 +22,8 @@ test('open documents add up to each balance, and none is dated after today', () 
     assert.ok(docs.every(d => d.date <= TODAY), cp.name);
   }
 });
+test('the dashboard opens on a healthy figure: owed to us is more than we owe', () => {
+  const net = CUSTOMERS.concat(SUPPLIERS).reduce((s, c) => s + (c.acc_1100_dt || 0) + (c.acc_1103_dt || 0) - (c.acc_2100_kt || 0) - (c.acc_2110_kt || 0), 0);
+  assert.ok(net > 40000, 'net position ' + net.toFixed(2));
+  if (process.env.SHOW) console.log('net position', net.toFixed(2));
+});
